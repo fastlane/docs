@@ -187,6 +187,25 @@ bundle exec fastlane add_plugin ascii_art
 
 The `fastlane/swift/Plugins.swift` file should now contain the function `asciiArt()`, and you can access it in your lanes in `fastlane/Fastlane.swift`.
 
+#### Plugins and custom actions in a Swift package
+
+A Swift package doesn't get `Plugins.swift`. Call a plugin action or one of your [own actions](/create-action/#local-actions) through `runner`, the way the generated functions do, and read its result with `parseArray`, `parseDictionary`, `parseBool` or `parseInt`:
+
+```swift
+import Fastlane
+
+class Fastfile: LaneFile {
+    func greetLane() {
+        let command = RubyCommand(commandID: "", methodName: "my_action", className: nil,
+                                  args: [RubyCommand.Argument(name: "name", value: "example")])
+        let result: [String: String] = parseDictionary(fromString: runner.executeCommand(command))
+        print(result["greeting"] ?? "")
+    }
+}
+```
+
+`methodName` is the action's name, and each `RubyCommand.Argument` is one of its options.
+
 ### Run Parallel
 
 `Fastlane Swift` uses socket internally. Therefore, for several `Lane`s to run in parallel at the same time, each `Lane` must be specified different `socket port` (lane's default `socket port` is `2000`)
