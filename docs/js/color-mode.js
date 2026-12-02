@@ -99,7 +99,10 @@
 
   function handleStoredPreferenceChange(event) {
     if (event.key === storageKey) {
-      applyPreference(isValidPreference(event.newValue) ? event.newValue : 'auto');
+      // Use the current stored value, not the event's newValue: a queued event
+      // can be older than a choice this tab has made since.
+      var storedPreference = readStoredPreference();
+      applyPreference(storedPreference !== null ? storedPreference : 'auto');
     }
   }
 
