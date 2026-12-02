@@ -30,7 +30,7 @@ end
 
 private_lane :build_site do
   UI.message("🕗  Building page...")
-  sh("mkdocs build --strict") # to make sure building is successful
+  sh("properdocs build --strict") # to make sure building is successful
   UI.success("✅  Build successful")
 end
 
