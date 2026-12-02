@@ -21,7 +21,7 @@ _fastlane_ is an open platform and we enable every developer to extend it to fit
 })();
 </script>
 
-For more info see the dedicated [Local Actions page](/create-action/#local-actions).
+This content now lives in [Local actions](../create-action.md#local-actions).
 
 ## Find a plugin
 
