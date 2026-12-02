@@ -10,5 +10,8 @@ def copy_generated_files(*args, **kwargs):
         shutil.rmtree(actions_dir)
     shutil.copytree("docs/generated/actions", actions_dir)
 
+def on_startup(**kwargs):
+    copy_generated_files()
+
 if __name__ == "__main__":
     copy_generated_files()
