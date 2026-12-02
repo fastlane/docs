@@ -59,88 +59,88 @@ This file is not used any more and its content was moved to subpages. Please fol
 
 # Passing Parameters
 
-This content was moved and now lives [here](/advanced/lanes/#passing-parameters).
+This content now lives in [Passing Parameters](advanced/lanes.md#passing-parameters).
 
 # Switching lanes
 
-This content was moved and now lives [here](/advanced/lanes/#switching-lanes).
+This content now lives in [Switching lanes](advanced/lanes.md#switching-lanes).
 
 # Output environment variables
 
-This content was moved and now lives [here](/advanced/fastlane/#output-environment-variables).
+This content now lives in [Output environment variables](advanced/fastlane.md#output-environment-variables).
 
 # Interacting with the user
 
-This content was moved and now lives [here](/advanced/actions/#interacting-with-the-user).
+This content now lives in [Interacting with the user](advanced/actions.md#interacting-with-the-user).
 
 # Run actions directly
 
-This content was moved and now lives [here](/advanced/actions/#run-actions-directly).
+This content now lives in [Run actions directly](advanced/actions.md#run-actions-directly).
 
 # Shell values
 
-This content was moved and now lives [here](/advanced/actions/#shell-values).
+This content now lives in [Shell values](advanced/actions.md#shell-values).
 
 # Priorities of parameters and options
 
-This content was moved and now lives [here](/advanced/fastlane/#priorities-of-parameters-and-options).
+This content now lives in [Priorities of parameters and options](advanced/fastlane.md#priorities-of-parameters-and-options).
 
 # Importing another Fastfile
 
-This content was moved and now lives [here](/advanced/Fastfile/#importing-another-fastfile).
+This content now lives in [Importing another Fastfile](advanced/Fastfile.md#importing-another-fastfile).
 
 # Using fastlane_require
 
-This content was moved and now lives [here](/advanced/Fastfile/#using-fastlane_require).
+This content now lives in [Using fastlane_require](advanced/Fastfile.md#using-fastlane_require).
 
 # Environment Variables
 
-This content was moved and now lives [here](/advanced/other/#environment-variables).
+This content now lives in [Environment Variables](advanced/other.md#environment-variables).
 
 # Lane Properties
 
-This content was moved and now lives [here](/advanced/lanes/#lane-properties).
+This content now lives in [Lane Properties](advanced/lanes.md#lane-properties).
 
 # Lane Context
 
-This content was moved and now lives [here](/advanced/lanes/#lane-context).
+This content now lives in [Lane Context](advanced/lanes.md#lane-context).
 
 # Private Lanes
 
-This content was moved and now lives [here](/advanced/lanes/#private-lanes).
+This content now lives in [Private lanes](advanced/lanes.md#private-lanes).
 
 # Load own actions from external folder
 
-This content was moved and now lives [here](/advanced/Fastfile/#load-own-actions-from-external-folder).
+This content now lives in [Load own actions from external folder](advanced/Fastfile.md#load-own-actions-from-external-folder).
 
 # Skip update check when launching _fastlane_
 
-This content was moved and now lives [here](/advanced/fastlane/#skip-update-check-when-launching-fastlane).
+This content now lives in [Skip update check when launching _fastlane_](advanced/fastlane.md#skip-update-check-when-launching-fastlane).
 
 # Hide changelog information at the end of running _fastlane_
 
-This content was moved and now lives [here](/advanced/fastlane/#hide-changelog-information-at-the-end-of-running-fastlane).
+This content now lives in [Hide changelog information at the end of running _fastlane_](advanced/fastlane.md#hide-changelog-information-at-the-end-of-running-fastlane).
 
 # Adding Credentials
 
-This content was moved and now lives [here](/advanced/other/#adding-credentials).
+This content now lives in [Adding Credentials](advanced/other.md#adding-credentials).
 
 # Control configuration by lane and by platform
 
-This content was moved and now lives [here](/advanced/lanes/#control-configuration-by-lane-and-by-platform).
+This content now lives in [Control configuration by lane and by platform](advanced/lanes.md#control-configuration-by-lane-and-by-platform).
 
 # Manually Manage the fastlane match Repo
 
-This content was moved and now lives [here](/advanced/other/#manually-manage-the-fastlane-match-repo).
+This content now lives in [Manually manage the fastlane match Repo](advanced/other.md#manually-manage-the-fastlane-match-repo).
 
 # Directory behavior
 
-This content was moved and now lives [here](/advanced/fastlane/#directory-behavior).
+This content now lives in [Directory behavior](advanced/fastlane.md#directory-behavior).
 
 # Appfile
 
-This content was moved and now lives [here](/advanced/Appfile/#appfile).
+This content now lives in [Appfile](advanced/Appfile.md#appfile).
 
 # Building Actions
 
-This content was moved and now lives [here](/advanced/actions/#building-actions).
+This content now lives in [Building Actions](advanced/actions.md#building-actions).

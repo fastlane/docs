@@ -32,7 +32,7 @@ If everything works, you should have a `[ProductName].ipa` file in the current d
 
 ### Codesigning
 
-Chances are that something went wrong because of code signing at the previous step. We prepared our own [Code Signing Guide](/codesigning/getting-started/) that helps you setting up the right code signing approach for your project.
+Chances are that something went wrong because of code signing at the previous step. We prepared our own [Code Signing Guide](../../codesigning/getting-started.md) that helps you setting up the right code signing approach for your project.
 
 ## Uploading your app
 
@@ -165,7 +165,7 @@ fastlane action testfairy
 More information about the service on [TestFairy.com](https://testfairy.com).
 </details>
 
-More information about additional supported beta testing services can be found in the [list of "Beta" actions](https://docs.fastlane.tools/actions/#beta)
+More information about additional supported beta testing services can be found in the [list of "Beta" actions](../../actions.md#beta)
 
 # Release Notes
 
@@ -262,7 +262,7 @@ _fastlane_ supports automatically registering devices using different approaches
 
 [boarding](https://github.com/fastlane/boarding#readme) allows you set up a registration page for your beta testers, so they can enter their email address and start testing your application.
 
-![/img/getting-started/ios/boarding-screenshot.png](/img/getting-started/ios/boarding-screenshot.png)
+![boarding screenshot](../../img/getting-started/ios/boarding-screenshot.png)
 
 Check out the [boarding GitHub repo](https://github.com/fastlane/boarding#readme) for more information.
 
@@ -363,7 +363,7 @@ fastlane action [action_name]
 
 #### Use the number of commits
 
-This isn't recommended, however some teams prefer this approach. You can use the number of commits of the current branch (via [`number_of_commits`](https://docs.fastlane.tools/actions/number_of_commits/)) as the build number. This will only work if you always run the build on the same branch.
+This isn't recommended, however some teams prefer this approach. You can use the number of commits of the current branch (via [`number_of_commits`](../../actions/number_of_commits.md)) as the build number. This will only work if you always run the build on the same branch.
 
 ```ruby
 lane :beta do

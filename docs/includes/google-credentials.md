@@ -41,7 +41,7 @@ _fastlane_ supports two ways to authenticate the service account:
 1. Make sure **JSON** is selected as the `Key type`, and click **CREATE**
 1. Save the file on your computer when prompted and remember where it was saved at
 
-You can use [`fastlane run validate_play_store_json_key json_key:/path/to/your/downloaded/file.json`](https://docs.fastlane.tools/actions/validate_play_store_json_key/) to test the connection to Google Play Store with the downloaded private key. Once that works, add the path to the JSON file to your [Appfile](/advanced/Appfile):
+You can use [`fastlane run validate_play_store_json_key json_key:/path/to/your/downloaded/file.json`](/actions/validate_play_store_json_key/) to test the connection to Google Play Store with the downloaded private key. Once that works, add the path to the JSON file to your [Appfile](/advanced/Appfile):
 
 ```ruby
 json_key_file("path/to/your/play-store-credentials.json")

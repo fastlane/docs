@@ -38,7 +38,7 @@ ENV["DELIVER_USER"] = "felix@krausefx.com"
 
 # Adding Credentials
 
-You can add credentials for use by _fastlane_ to your keychain using the [CredentialsManager](https://github.com/fastlane/fastlane/tree/master/credentials_manager) command line interface. Any program running as you can read a password stored this way, so prefer an [App Store Connect API key](https://docs.fastlane.tools/app-store-connect-api/), or the `FASTLANE_PASSWORD` environment variable.
+You can add credentials for use by _fastlane_ to your keychain using the [CredentialsManager](https://github.com/fastlane/fastlane/tree/master/credentials_manager) command line interface. Any program running as you can read a password stored this way, so prefer an [App Store Connect API key](../app-store-connect-api.md), or the `FASTLANE_PASSWORD` environment variable.
 
 **Adding a Credential**
 ```no-highlight

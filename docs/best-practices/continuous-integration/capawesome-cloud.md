@@ -9,7 +9,7 @@ You can combine it with *fastlane* in both directions:
 
 ## Running *fastlane* in a Capawesome Cloud build
 
-Capawesome Cloud runs an npm script from your `package.json` to produce the web assets before it compiles the native project. It uses the `capawesome:build` script when present and falls back to `build` otherwise. Add your lane to that script to run it before the build. If your repository has a `Gemfile`, use `bundle exec`; Bundler is pre-installed as well. You can find the pre-installed *fastlane* version for each build stack [here](https://capawesome.io/docs/cloud/native-builds/build-stacks/).
+Capawesome Cloud runs an npm script from your `package.json` to produce the web assets before it compiles the native project. It uses the `capawesome:build` script when present and falls back to `build` otherwise. Add your lane to that script to run it before the build. If your repository has a `Gemfile`, use `bundle exec`; Bundler is pre-installed as well. Capawesome lists the pre-installed *fastlane* version for each [build stack](https://capawesome.io/docs/cloud/native-builds/build-stacks/).
 
 ```json
 {

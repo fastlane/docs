@@ -28,19 +28,19 @@ A [workflow](https://docs.appcircle.io/build/build-process-management/build-work
     - **Fastlane lane** (`AC_FASTLANE_LANE`): the lane to run, including the platform if you use one, for example `ios beta` or `android deploy`.
 4. Click **Save**.
 
-If a `Gemfile` exists in the _fastlane_ directory, the step runs `bundle install` and then `bundle exec fastlane <lane>`, so the _fastlane_ version and [plugins](/plugins/using-plugins/) from your `Gemfile` and `Pluginfile` are used. Without a `Gemfile`, the step installs the latest _fastlane_ release. Committing a `Gemfile` and `Gemfile.lock` is recommended (see [Setting up _fastlane_](/getting-started/ios/setup/#use-a-gemfile)).
+If a `Gemfile` exists in the _fastlane_ directory, the step runs `bundle install` and then `bundle exec fastlane <lane>`, so the _fastlane_ version and [plugins](../../plugins/using-plugins.md) from your `Gemfile` and `Pluginfile` are used. Without a `Gemfile`, the step installs the latest _fastlane_ release. Committing a `Gemfile` and `Gemfile.lock` is recommended (see [Setting up _fastlane_](../../getting-started/ios/setup.md#use-a-gemfile)).
 
 The step's source code is available on [GitHub](https://github.com/appcircleio/appcircle-fastlane-component).
 
 ### Environment Variables and Secrets
 
-Store credentials such as `MATCH_PASSWORD`, an [App Store Connect API key](/app-store-connect-api/) or a Google Play service account JSON in an [environment variable group](https://docs.appcircle.io/environment-variables), mark sensitive values as secret, and select the group in the build profile configuration. Your lanes can read these values with `ENV["NAME"]`.
+Store credentials such as `MATCH_PASSWORD`, an [App Store Connect API key](../../app-store-connect-api.md) or a Google Play service account JSON in an [environment variable group](https://docs.appcircle.io/environment-variables), mark sensitive values as secret, and select the group in the build profile configuration. Your lanes can read these values with `ENV["NAME"]`.
 
 Appcircle also provides [built-in variables](https://docs.appcircle.io/environment-variables/appcircle-specific-environment-variables) such as `AC_REPOSITORY_DIR`, `AC_OUTPUT_DIR`, `AC_GIT_BRANCH`, `AC_BUILD_NUMBER` and `AC_TRIGGER_REASON` that you can use in your lanes.
 
 ### Code Signing
 
-You can sign your app in your lanes, for example with [_match_](/actions/match/) or by providing certificates and provisioning profiles yourself.
+You can sign your app in your lanes, for example with [_match_](../../actions/match.md) or by providing certificates and provisioning profiles yourself.
 
 As an alternative, you can store certificates, provisioning profiles and Android keystores in Appcircle's [Signing Identities](https://docs.appcircle.io/signing-identities) module, select them in the build profile [configuration](https://docs.appcircle.io/build/build-process-management/configurations), and let Appcircle's build and sign steps handle signing. These steps can be used alongside the Fastlane step in the same workflow.
 

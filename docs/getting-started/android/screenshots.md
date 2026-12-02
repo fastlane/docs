@@ -10,7 +10,7 @@ Your app screenshots are probably the most important thing when it comes to conv
 
 _fastlane_ tools can automate this process, making it fast and consistent while giving you beautiful results!
 
-![running screengrab](/img/getting-started/android/running-screengrab.gif)
+![running screengrab](../../img/getting-started/android/running-screengrab.gif)
 
 ## Capture Screenshots Automatically
 
@@ -23,7 +23,7 @@ _screengrab_ works with _fastlane_ to automate the process of capturing screensh
 
 After _screengrab_ completes, it will show you summary of the screenshots you captured:
 
-![screengrab results](/img/getting-started/android/screengrab-results.png)
+![screengrab results](../../img/getting-started/android/screengrab-results.png)
 
 ### Getting Started Using Espresso
 

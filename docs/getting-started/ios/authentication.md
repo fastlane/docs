@@ -6,7 +6,7 @@ There are 4 ways to connect to Apple services:
 
 ### Method 1: App Store Connect API key (recommended)
 
-This is the recommended and official way of authenticating with Apple services. However, it doesn't support all of the _fastlane_ features yet. Check out [App Store Connect API](/app-store-connect-api) for more information.
+This is the recommended and official way of authenticating with Apple services. However, it doesn't support all of the _fastlane_ features yet. Check out [App Store Connect API](../../app-store-connect-api.md) for more information.
 
 ### Method 2: Two-step or two-factor authentication
 

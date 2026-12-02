@@ -34,7 +34,7 @@ If you experience slow launch times of _fastlane_, try this to solve this proble
 
 This is usually caused when running Jenkins as its own user. While this is possible, you'll have to take care of creating a temporary Keychain, filling it and then using it when building your application. 
 
-For more information about the recommended setup with Jenkins open the [Jenkins Guide](/best-practices/continuous-integration/#jenkins-integration).
+For more information about the recommended setup with Jenkins open the [Jenkins Guide](best-practices/continuous-integration.md#jenkins-integration).
 
 ### Code signing issues
 
@@ -92,7 +92,7 @@ end
 And you can combine multiple envs in one go
 Ex: `fastlane build --env app1,env1,env2` will use `.env.app1` `.env.env1` and `.env.env2`
 
-More on the `.env` file can be found [here](https://github.com/bkeepers/dotenv).
+More on the `.env` file can be found in the [dotenv README](https://github.com/bkeepers/dotenv).
 
 ### Disable colored output
 
@@ -122,4 +122,4 @@ This error can occur when you run _fastlane_ via SSH. To fix it check out [this 
 
 ### Some fastlane commands like _deliver_, _scan_, _gym_, or _pilot_ hang indefinitely or produce strange errors and symbols 
 
-Make sure your `LC_ALL` and `LANG` variables are set up correctly. _fastlane_ requires an UTF-8 environment, so setting those variables to `en_US.UTF-8` should fix your issues. Refer to the _fastlane_ [setup instructions](/getting-started/ios/setup/#set-up-environment-variables) for details.
+Make sure your `LC_ALL` and `LANG` variables are set up correctly. _fastlane_ requires an UTF-8 environment, so setting those variables to `en_US.UTF-8` should fix your issues. Refer to the _fastlane_ [setup instructions](getting-started/ios/setup.md#set-up-environment-variables) for details.
