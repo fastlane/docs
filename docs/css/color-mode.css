@@ -52,6 +52,13 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 
+/* The theme's search-input rules set `outline: 0` with higher specificity
+   than the generic rule above, so restore the focus ring explicitly. */
+.wy-breadcrumbs input[type="text"]:focus-visible {
+  outline: 3px solid #9b6cff;
+  outline-offset: 2px;
+}
+
 .fastlane-wordmark {
   display: inline-block;
   max-width: 100%;
@@ -135,7 +142,8 @@ html[data-color-mode="dark"] button:focus-visible,
 html[data-color-mode="dark"] input:focus-visible,
 html[data-color-mode="dark"] select:focus-visible,
 html[data-color-mode="dark"] summary:focus-visible,
-html[data-color-mode="dark"] .rst-content .headeranchor-link:focus-visible {
+html[data-color-mode="dark"] .rst-content .headeranchor-link:focus-visible,
+html[data-color-mode="dark"] .wy-breadcrumbs input[type="text"]:focus-visible {
   outline-color: var(--fl-dark-focus);
 }
 
@@ -393,7 +401,9 @@ html[data-color-mode="dark"] .hljs-bullet {
 html[data-color-mode="dark"] .n,
 html[data-color-mode="dark"] .nn,
 html[data-color-mode="dark"] .hljs-variable,
-html[data-color-mode="dark"] .hljs-params {
+html[data-color-mode="dark"] .hljs-params,
+html[data-color-mode="dark"] .hljs-subst,
+html[data-color-mode="dark"] .hljs-tag {
   color: var(--fl-dark-text);
 }
 

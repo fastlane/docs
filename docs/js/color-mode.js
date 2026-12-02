@@ -6,12 +6,19 @@
   var root = document.documentElement;
   var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   var reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  // The most recently requested preference. It can be ahead of the DOM while a
+  // crossfade is waiting to apply it.
+  var latestPreference = null;
 
   function isValidPreference(preference) {
     return preferenceCycle.indexOf(preference) !== -1;
   }
 
   function getPreference() {
+    if (latestPreference !== null) {
+      return latestPreference;
+    }
+
     var preference = root.getAttribute('data-color-mode-preference');
     return isValidPreference(preference) ? preference : 'auto';
   }
@@ -34,6 +41,7 @@
 
   function applyPreference(preference) {
     var safePreference = isValidPreference(preference) ? preference : 'auto';
+    latestPreference = safePreference;
     root.setAttribute('data-color-mode', resolveColorMode(safePreference));
     root.setAttribute('data-color-mode-preference', safePreference);
 
@@ -52,8 +60,13 @@
     if (colorModeChanges &&
         typeof document.startViewTransition === 'function' &&
         !(reducedMotionQuery && reducedMotionQuery.matches)) {
+      latestPreference = preference;
       document.startViewTransition(function () {
-        applyPreference(preference);
+        // Another click, tab or system change may have superseded this one
+        // while the transition was waiting to run.
+        if (latestPreference === preference) {
+          applyPreference(preference);
+        }
       });
       return;
     }
