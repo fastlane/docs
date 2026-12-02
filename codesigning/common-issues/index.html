@@ -388,8 +388,6 @@
 <p>It's not immediately obvious what this error is or what it's caused by, so hopefully these simple steps will help you find the root cause faster.</p>
 <h2 id="not-just-fastlane">Not just <em>fastlane</em></h2>
 <p>This error happens to all projects built with <code>xcodebuild</code> / <code>xcrun</code>, so it's likely not caused by <em>fastlane</em>. <em>fastlane</em> might help alleviate it with some env var unsetting / setting or other tricks, but this is an error from the new export APIs that Xcode uses.</p>
-<h2 id="legacy-export-api">Legacy export API</h2>
-<p>As of Xcode 8.3, the deprecated / legacy export api (e.g. <code>use_legacy_build_api</code>) is removed, so you have to use the latest Xcode export API, which unfortunately still has some issues.</p>
 <h2 id="misleading-errors">Misleading errors</h2>
 <p>The error message, <code>"No applicable devices found."</code>, is actually misleading: it's not the real error. Something else is erroring out at a lower level so you'll need to dig in to find out what.</p>
 <h2 id="the-archive-built-successfully-but-the-export-step-failed">The archive built successfully, but the export step failed</h2>

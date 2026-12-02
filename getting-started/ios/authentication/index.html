@@ -357,6 +357,9 @@
 <h4 id="manual-verification">Manual verification</h4>
 <p>With 2-factor authentication (or 2-step verification) enabled, you will be asked to verify your identity by entering a security code. If you already have a trusted device configured for your account, then the code will appear on the device. If you don't have any devices configured, but have trusted a phone number, then the code will be sent to your phone.</p>
 <p>The resulting session will be stored in <code>~/.fastlane/spaceship/[email]/cookie</code>.</p>
+<h4 id="receiving-the-code-by-sms">Receiving the code by SMS</h4>
+<p>If you have trusted phone numbers added to your Apple ID, you can exit the normal input of the security code by typing <code>sms</code>. This will let you choose one of your trusted phone numbers to receive the security code.</p>
+<p>If you always want to do this and select the same phone number, set the environment variable <code>SPACESHIP_2FA_SMS_DEFAULT_PHONE_NUMBER</code> to your phone number. The phone number should be specified in the same format as it is displayed in your <a href="https://appleid.apple.com/">Apple ID console</a> under <code>TRUSTED PHONE NUMBERS</code>, e.g. <code>+49 123 4567890</code>, <code>+1-555-123-4567</code> or similar. Do not leave off the country code or add or remove any numbers, otherwise <em>fastlane</em> will not be able to match the masked value from Apple's API and select the correct number.</p>
 <h4 id="storing-a-manually-verified-session-using-spaceauth">Storing a manually verified session using <code>spaceauth</code></h4>
 <p>As your CI machine will not be able to prompt you for your two-factor authentication or two-step verification information, you can generate a login session for your Apple ID in advance by running:</p>
 <pre><code>fastlane spaceauth -u user@email.com

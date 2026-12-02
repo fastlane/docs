@@ -443,9 +443,8 @@ end
 <h2 id="using-xcodes-code-signing-feature">Using Xcode's code signing feature</h2>
 <p>Occasionally the <code>Automatic</code> setting as the provisioning profile doesn't work reliably as it will just select the most recently updated provisioning profile, no matter if the certificate is installed. </p>
 <p>That's why it is recommended to specify a specific provisioning profile somehow:</p>
-<h4 id="xcode-8-and-up">Xcode 8 and up</h4>
 <p>The instructions below are more advanced, and take more time to setup than other approaches.</p>
-<h5 id="automatic-manual-signing">Automatic &amp; Manual Signing</h5>
+<h3 id="automatic-manual-signing">Automatic &amp; Manual Signing</h3>
 <p>To simplify development workflow you could use <code>Automatic</code> code signing for development, and <code>Manual</code> for release builds.
 You have to configure your Xcode project to use automatic code signing, and on the release configuration specify the <code>$()</code> match env variable.</p>
 <p>e.g: 
@@ -460,10 +459,6 @@ You have to configure your Xcode project to use automatic code signing, and on t
 end
 </code></pre>
 <p>this way you can profit off of the automatic code signing on development machines, and also stay in control on release builds to be sure the right cert/provisioning profiles are used.</p>
-<h4 id="xcode-7-and-lower">Xcode 7 and lower</h4>
-<p>You should avoid clicking the <code>Fix Issue</code> button (There is an <a href="https://github.com/neonichu/FixCode#readme">Xcode plugin</a> that disables the button), as it sometimes revokes existing certificates, and with it the provisioning profiles.</p>
-<p>Unfortunately you can't specify the name of the provisioning profile in Xcode 7. Instead you can specify the UUID of the profile, which changes every time the profile gets re-generated (e.g. when you add a new device).</p>
-<p>To work around this issue, check out <a href="../xcode-project/">Setting up your Xcode Project</a> on how to pass a provisioning profile to Xcode when building your app.</p>
 <h2 id="manually">Manually</h2>
 <p>You can always manually create and manage your certificates and provisioning profiles using the Apple Developer Portal. Make sure to store the private key (<code>.p12</code>) of your certificates in a safe place, as they can't be restored if you lose them. </p>
 <p>You can always download the certificate (<code>.cer</code>) and provisioning profile (<code>.mobileprovision</code>) from the Apple Developer Portal.</p>
@@ -472,7 +467,6 @@ end
 <li><a href="../xcode-project/">Setting up your Xcode Project</a></li>
 <li><a href="../troubleshooting/">Debugging codesigning issues</a></li>
 <li><a href="../common-issues/">Common code signing issues</a></li>
-<li><a href="../xcode-project/#xcode-9-and-up">Upgrading to Xcode 9</a></li>
 </ul>
               
             </div>
