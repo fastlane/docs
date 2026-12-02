@@ -61,13 +61,18 @@
         typeof document.startViewTransition === 'function' &&
         !(reducedMotionQuery && reducedMotionQuery.matches)) {
       latestPreference = preference;
-      document.startViewTransition(function () {
+      var transition = document.startViewTransition(function () {
         // Another click, tab or system change may have superseded this one
         // while the transition was waiting to run.
         if (latestPreference === preference) {
           applyPreference(preference);
         }
       });
+      // Starting a new transition skips this one and rejects `ready` with an
+      // AbortError. The mode is still applied, so the rejection is expected.
+      if (transition && transition.ready) {
+        transition.ready.catch(function () {});
+      }
       return;
     }
 
