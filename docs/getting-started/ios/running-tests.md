@@ -20,7 +20,7 @@ lane :tests do
 end
 ```
 
-Check out the [list of all available parameters](/actions/run_tests/#parameters)
+Check out the [list of all available parameters](../../actions/run_tests.md#parameters)
 
 To use the newly created lane, just run
 ```no-highlight
@@ -29,7 +29,7 @@ fastlane tests
 
 ### Setting up _fastlane_ to run on CI
 
-To run iOS tests using _fastlane_ on a Continuous Integration service, check out [the Continuous Integration docs](/best-practices/continuous-integration/).
+To run iOS tests using _fastlane_ on a Continuous Integration service, check out [the Continuous Integration docs](../../best-practices/continuous-integration.md).
 
 Since _fastlane_ stores all configuration in simple configuration files, and runs via the command line, it supports every kind of CI system.
 
@@ -37,15 +37,15 @@ We also prepared some docs to help you get started with some of the popular CI s
 
 **Self-Hosted CIs**
 
-- [Jenkins](/best-practices/continuous-integration/#jenkins-integration)
-- [Bamboo](/best-practices/continuous-integration/#bamboo-integration)
-- [GitLab](/best-practices/continuous-integration/#gitlab-ci-integration)
+- [Jenkins](../../best-practices/continuous-integration.md#jenkins-integration)
+- [Bamboo](../../best-practices/continuous-integration.md#bamboo-integration)
+- [GitLab](../../best-practices/continuous-integration.md#gitlab-ci-integration)
 
 **Hosted CIs**
 
-- [Circle](/best-practices/continuous-integration/#circleci-integration)
-- [Travis](/best-practices/continuous-integration/#travis-integration)
-- [Visual Studio](/best-practices/continuous-integration/#visual-studio-team-services)
+- [Circle](../../best-practices/continuous-integration.md#circleci-integration)
+- [Travis](../../best-practices/continuous-integration.md#travis-integration)
+- [Visual Studio](../../best-practices/continuous-integration.md#visual-studio-team-services)
 
 If your CI system isn't listed here, no problem, _fastlane_ runs on any CI. To trigger _fastlane_, just add the command you would usually run from your terminal:
 
@@ -55,12 +55,12 @@ fastlane tests
 
 #### Setting up the environment
 
-- [Support for Two-step or Two-factor auth](/best-practices/continuous-integration/#two-step-or-two-factor-auth)
-- [Environment variables to set](/best-practices/continuous-integration/#environment-variables-to-set)
+- [Support for Two-step or Two-factor auth](authentication.md#method-2-two-step-or-two-factor-authentication)
+- [Environment variables to set](../../best-practices/continuous-integration.md#environment-variables-to-set)
 
 ### Posting build results
 
-If you want to post test results on Slack or other team chat client, check out the available [fastlane actions](/actions/#notifications).
+If you want to post test results on Slack or other team chat client, check out the available [fastlane actions](../../actions.md#notifications).
 
 #### Build failures
 
@@ -72,4 +72,4 @@ error do |lane, exception|
 end
 ```
 
-For a full list of the available notification actions, check out the [notifications section](/actions/#notifications).
+For a full list of the available notification actions, check out the [notifications section](../../actions.md#notifications).

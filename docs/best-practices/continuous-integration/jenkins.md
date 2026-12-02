@@ -14,7 +14,7 @@ From now on start `Jenkins` by running:
 brew services start jenkins-lts
 ```
 
-Give _fastlane_ its credentials through Jenkins credentials exposed as environment variables: an [App Store Connect API key](https://docs.fastlane.tools/app-store-connect-api/) (or `FASTLANE_PASSWORD`), and `MATCH_PASSWORD` for _match_.
+Give _fastlane_ its credentials through Jenkins credentials exposed as environment variables: an [App Store Connect API key](../../app-store-connect-api.md) (or `FASTLANE_PASSWORD`), and `MATCH_PASSWORD` for _match_.
 
 ## Ruby Environment
 We recommend using [rbenv](https://github.com/rbenv/rbenv) for installing Ruby, though [rvm](https://rvm.io/) and the version of Ruby that comes bundled on macOS are fine too.
@@ -84,4 +84,4 @@ To show the **generated screenshots** right in `Jenkins`
 
 Save and run. The result should look like this:
 
-![/img/best-practices/JenkinsIntegration.png](/img/best-practices/JenkinsIntegration.png)
+![/img/best-practices/JenkinsIntegration.png](../../img/best-practices/JenkinsIntegration.png)

@@ -2,7 +2,7 @@
 
 # Deploy to Beta distribution services using _fastlane_
 
-If you would like to distribute your beta builds to Google Play, please make sure you've done the steps from [Setting up _supply_](/getting-started/android/setup/#setting-up-supply) before continuing.
+If you would like to distribute your beta builds to Google Play, please make sure you've done the steps from [Setting up _supply_](setup.md#setting-up-supply) before continuing.
 
 ## Building your app
 
@@ -51,7 +51,7 @@ end
 <details markdown="1">
 <summary>Google Play</summary>
 
-In order to distribute to Google Play with _upload_to_play_store_ you will need to have your Google credentials set up. Make sure you've gone through [Setting up _supply_](/getting-started/android/setup/#setting-up-supply) before continuing!
+In order to distribute to Google Play with _upload_to_play_store_ you will need to have your Google credentials set up. Make sure you've gone through [Setting up _supply_](setup.md#setting-up-supply) before continuing!
 
 ```ruby
 lane :beta do
@@ -112,7 +112,7 @@ For more information and options (such as adding release notes) see the full [Ge
 ---
 </details>
 
-More information about additional supported beta testing services can be found in the [list of "Beta" actions](https://docs.fastlane.tools/actions/#beta)
+More information about additional supported beta testing services can be found in the [list of "Beta" actions](../../actions.md#beta)
 
 ## Release Notes
 

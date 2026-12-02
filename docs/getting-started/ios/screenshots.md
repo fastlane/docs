@@ -146,7 +146,7 @@ cd fastlane/snapshot/example                    # Navigate to the example projec
 fastlane snapshot                               # Generate screenshots for the sample app
 ```
 
-![/img/getting-started/ios/snapshot.gif](/img/getting-started/ios/snapshot.gif)
+![/img/getting-started/ios/snapshot.gif](../../img/getting-started/ios/snapshot.gif)
 
 ## Upload Screenshots to the App Store
 
@@ -208,7 +208,7 @@ fastlane frameit
 
 This will only add a device frame around the screenshots, not the background and title. Those images can be used for your website, email newsletter and similar.
 
-If you want to implement the custom titles and background, you'll have to setup a `Framefile.json`, more information can be found [here](https://docs.fastlane.tools/actions/frameit/#titles-and-background-optional).
+If you want to implement the custom titles and background, you'll have to setup a `Framefile.json`, see [Text and Background](../../actions/frameit.md#text-and-background) in the _frameit_ docs.
 
 If you want to upload the screenshots to the App Store, you **have** to provide a `Framefile.json`, with titles and background, otherwise the resolution of the framed screenshots doesn't match the requirements of App Store Connect.
 
@@ -388,7 +388,7 @@ to update your `SnapshotHelper.swift` files. In case you modified your `Snapshot
 <details markdown="1">
 <summary>Clean status bar</summary>
 
-To clean the status bar (9:41, full battery and full signal), use [the `override_status_bar` parameter](https://docs.fastlane.tools/actions/capture_ios_screenshots/#use-a-clean-status-bar).
+To clean the status bar (9:41, full battery and full signal), use [the `override_status_bar` parameter](../../actions/capture_ios_screenshots.md#use-a-clean-status-bar).
 
 </details>
 

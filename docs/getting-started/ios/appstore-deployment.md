@@ -32,7 +32,7 @@ If everything works, you should have a `[ProductName].ipa` file in the current d
 
 ### Codesigning
 
-Chances are that something went wrong because of code signing at the previous step. We prepared our own [Code Signing Guide](/codesigning/getting-started/) that helps you setting up the right code signing approach for your project.
+Chances are that something went wrong because of code signing at the previous step. We prepared our own [Code Signing Guide](../../codesigning/getting-started.md) that helps you setting up the right code signing approach for your project.
 
 ## Submitting your app
 
@@ -60,7 +60,7 @@ For a list of all options for each of the steps run `fastlane action [action_nam
 
 ### More details
 
-For more details on how `upload_to_app_store` works, how you can define more options, check out [upload_to_app_store](/actions/upload_to_app_store/).
+For more details on how `upload_to_app_store` works, how you can define more options, check out [upload_to_app_store](../../actions/upload_to_app_store.md).
 
 ## Best Practices
 

@@ -6,7 +6,7 @@ Fastlane.swift is currently in beta. Please provide feedback by opening an issue
 
 ### Currently Supported
 
-Fastlane.swift currently supports all built-in [fastlane actions](https://docs.fastlane.tools/actions/) and 3rd party [plugins](https://docs.fastlane.tools/plugins/available-plugins/). Make sure to update to the most recent _fastlane_ release to try these features.
+Fastlane.swift currently supports all built-in [fastlane actions](../../actions.md) and 3rd party [plugins](../../plugins/available-plugins.md). Make sure to update to the most recent _fastlane_ release to try these features.
 
 ### Get Started (Xcode)
 
@@ -177,7 +177,7 @@ class Fastfile: LaneFile {
 
 ### Using Plugins
 
-Once you [add a plugin](https://docs.fastlane.tools/plugins/using-plugins/#add-a-plugin-to-your-project), _fastlane_ will automatically generate the corresponding API and make it available in `fastlane/swift/Plugins.swift`.
+Once you [add a plugin](../../plugins/using-plugins.md#add-a-plugin-to-your-project), _fastlane_ will automatically generate the corresponding API and make it available in `fastlane/swift/Plugins.swift`.
 
 Example:
 
