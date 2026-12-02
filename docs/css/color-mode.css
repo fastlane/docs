@@ -70,6 +70,15 @@ summary:focus-visible {
   max-width: 100%;
 }
 
+/* Light mode: give native controls and scrollbars a light scheme even on a
+   dark OS. `only` also stops browsers' automatic dark mode from darkening the
+   page when the reader has explicitly chosen (or resolved to) light. The
+   color-scheme meta stays `light dark` so the site still advertises its own
+   dark mode. */
+html[data-color-mode="light"] {
+  color-scheme: light only;
+}
+
 /* Dark mode */
 @media screen {
 html[data-color-mode="dark"] {
