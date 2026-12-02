@@ -353,7 +353,7 @@
 </code></pre>
 <h3 id="error-when-running-fastlane-with-jenkins">Error when running <em>fastlane</em> with Jenkins</h3>
 <p>This is usually caused when running Jenkins as its own user. While this is possible, you'll have to take care of creating a temporary Keychain, filling it and then using it when building your application. </p>
-<p>For more information about the recommended setup with Jenkins open the <a href="/best-practices/continuous-integration/#jenkins-integration">Jenkins Guide</a>.</p>
+<p>For more information about the recommended setup with Jenkins open the <a href="../best-practices/continuous-integration/#jenkins-integration">Jenkins Guide</a>.</p>
 <h3 id="code-signing-issues">Code signing issues</h3>
 <p>Check out the <a href="https://codesigning.guide">codesigning.guide</a> website for more information on how to properly setup code-signing in your team using <a href="https://github.com/fastlane/fastlane/tree/master/match"><em>match</em></a>.</p>
 <h3 id="when-should-i-use-cert-sigh-and-match">When should I use <em>cert</em>, <em>sigh</em> and <em>match</em>?</h3>
@@ -394,7 +394,7 @@ end
 </code></pre>
 <p>And you can combine multiple envs in one go
 Ex: <code>fastlane build --env app1,env1,env2</code> will use <code>.env.app1</code> <code>.env.env1</code> and <code>.env.env2</code></p>
-<p>More on the <code>.env</code> file can be found <a href="https://github.com/bkeepers/dotenv">here</a>.</p>
+<p>More on the <code>.env</code> file can be found in the <a href="https://github.com/bkeepers/dotenv">dotenv README</a>.</p>
 <h3 id="disable-colored-output">Disable colored output</h3>
 <p>Set the <code>FASTLANE_DISABLE_COLORS</code> or  the <code>NO_COLOR</code> environment variable to disable ANSI colors (e.g. for CI machines)</p>
 <pre><code class="language-no-highlight">export FASTLANE_DISABLE_COLORS=1
@@ -409,7 +409,7 @@ Ex: <code>fastlane build --env app1,env1,env2</code> will use <code>.env.app1</c
 <h3 id="user-interaction-is-not-allowed-when-using-fastlane-via-ssh">"User interaction is not allowed" when using <em>fastlane</em> via SSH</h3>
 <p>This error can occur when you run <em>fastlane</em> via SSH. To fix it check out <a href="https://stackoverflow.com/a/22637896/445598">this reply on StackOverflow</a>.</p>
 <h3 id="some-fastlane-commands-like-deliver-scan-gym-or-pilot-hang-indefinitely-or-produce-strange-errors-and-symbols">Some fastlane commands like <em>deliver</em>, <em>scan</em>, <em>gym</em>, or <em>pilot</em> hang indefinitely or produce strange errors and symbols</h3>
-<p>Make sure your <code>LC_ALL</code> and <code>LANG</code> variables are set up correctly. <em>fastlane</em> requires an UTF-8 environment, so setting those variables to <code>en_US.UTF-8</code> should fix your issues. Refer to the <em>fastlane</em> <a href="/getting-started/ios/setup/#set-up-environment-variables">setup instructions</a> for details.</p>
+<p>Make sure your <code>LC_ALL</code> and <code>LANG</code> variables are set up correctly. <em>fastlane</em> requires an UTF-8 environment, so setting those variables to <code>en_US.UTF-8</code> should fix your issues. Refer to the <em>fastlane</em> <a href="../getting-started/ios/setup/#set-up-environment-variables">setup instructions</a> for details.</p>
               
             </div>
           </div>

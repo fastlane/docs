@@ -451,7 +451,7 @@ end
 </code></pre>
 <p>This behavior isn't great, and has been like this since the very early days of <em>fastlane</em>. As much as we'd like to change it, there is no good way to do so, without breaking thousands of production setups, so we decided to keep it as is for now.</p>
 <h2 id="passing-parameters-to-fastlane-command-line-tools">Passing parameters to <em>fastlane</em> command line tools</h2>
-<p><em>fastlane</em> contains several command line tools, e.g. <a href="/actions/deliver/"><code>fastlane deliver</code></a> or <a href="/actions/snapshot/"><code>fastlane snapshot</code></a>. To pass parameters to these tools, append the option names and values as you would for a normal shell command:</p>
+<p><em>fastlane</em> contains several command line tools, e.g. <a href="../../actions/deliver/"><code>fastlane deliver</code></a> or <a href="../../actions/snapshot/"><code>fastlane snapshot</code></a>. To pass parameters to these tools, append the option names and values as you would for a normal shell command:</p>
 <pre><code class="language-shell">fastlane [tool] --[option]=[value]
 
 fastlane deliver --skip_screenshots=true

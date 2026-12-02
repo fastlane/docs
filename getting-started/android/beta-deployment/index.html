@@ -404,7 +404,7 @@ brew install fastlane
 </details>
 
 <h1 id="deploy-to-beta-distribution-services-using-fastlane">Deploy to Beta distribution services using <em>fastlane</em></h1>
-<p>If you would like to distribute your beta builds to Google Play, please make sure you've done the steps from <a href="/getting-started/android/setup/#setting-up-supply">Setting up <em>supply</em></a> before continuing.</p>
+<p>If you would like to distribute your beta builds to Google Play, please make sure you've done the steps from <a href="../setup/#setting-up-supply">Setting up <em>supply</em></a> before continuing.</p>
 <h2 id="building-your-app">Building your app</h2>
 <p><em>fastlane</em> takes care of building your app by delegating to your existing Gradle build. Just add the following to your <code>Fastfile</code>:</p>
 <pre><code class="language-ruby">lane :beta do
@@ -435,7 +435,7 @@ end
 <h3 id="supported-beta-testing-services">Supported beta testing services</h3>
 <details>
 <summary>Google Play</summary>
-<p>In order to distribute to Google Play with <em>upload_to_play_store</em> you will need to have your Google credentials set up. Make sure you've gone through <a href="/getting-started/android/setup/#setting-up-supply">Setting up <em>supply</em></a> before continuing!</p>
+<p>In order to distribute to Google Play with <em>upload_to_play_store</em> you will need to have your Google credentials set up. Make sure you've gone through <a href="../setup/#setting-up-supply">Setting up <em>supply</em></a> before continuing!</p>
 <pre><code class="language-ruby">lane :beta do
   # ...
   gradle(
@@ -477,7 +477,7 @@ end
 <p>For more information and options (such as adding release notes) see the full <a href="https://firebase.google.com/docs/app-distribution/android/distribute-fastlane">Getting Started</a> guide.</p>
 <hr />
 </details>
-<p>More information about additional supported beta testing services can be found in the <a href="https://docs.fastlane.tools/actions/#beta">list of "Beta" actions</a></p>
+<p>More information about additional supported beta testing services can be found in the <a href="../../../actions/#beta">list of "Beta" actions</a></p>
 <h2 id="release-notes">Release Notes</h2>
 <details>
 <summary>Generate based on Git commits</summary>

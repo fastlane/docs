@@ -407,7 +407,7 @@ brew install fastlane
 <p><em>fastlane</em> works very well in Continuous Integration setups. It for example automatically generates a JUnit report for you that allows Continuous Integration systems, like <code>Jenkins</code>, access the results of your deployment.</p>
 <ul>
 <li><a href="#integrations">Integrations</a></li>
-<li><a href="#authentication-with-apple-services">Authentication with Apple services</a></li>
+<li><a href="../../getting-started/ios/authentication/">Authentication with Apple services</a></li>
 <li><a href="#environment-variables-to-set">Environment variables to set</a></li>
 <li><a href="#prompts">Prompts</a></li>
 <li><a href="#deploy-strategy">Deploy Strategy</a></li>
@@ -415,30 +415,30 @@ brew install fastlane
 <h2 id="integrations">Integrations</h2>
 <p>Multiple CI products and services offer integrations with <em>fastlane</em>:</p>
 <ul>
-<li><a href="/best-practices/continuous-integration/appcircle/">Appcircle</a></li>
-<li><a href="/best-practices/continuous-integration/azure-devops/">Azure DevOps</a> (formerly known as: Visual Studio Team Services)</li>
-<li><a href="/best-practices/continuous-integration/bamboo/">Bamboo</a></li>
-<li><a href="/best-practices/continuous-integration/bitrise/">Bitrise</a></li>
-<li><a href="/best-practices/continuous-integration/capawesome-cloud/">Capawesome Cloud</a></li>
-<li><a href="/best-practices/continuous-integration/circle-ci/">CircleCI</a></li>
-<li><a href="/best-practices/continuous-integration/codemagic/">Codemagic</a></li>
-<li><a href="/best-practices/continuous-integration/github/">GitHub Actions</a></li>
-<li><a href="/best-practices/continuous-integration/gitlab/">GitLab CI</a></li>
-<li><a href="/best-practices/continuous-integration/jenkins/">Jenkins</a></li>
-<li><a href="/best-practices/continuous-integration/semaphore/">Semaphore</a></li>
-<li><a href="/best-practices/continuous-integration/travis/">Travis</a></li>
-<li><a href="/best-practices/continuous-integration/codebuild/">AWS CodeBuild</a></li>
+<li><a href="appcircle/">Appcircle</a></li>
+<li><a href="azure-devops/">Azure DevOps</a> (formerly known as: Visual Studio Team Services)</li>
+<li><a href="bamboo/">Bamboo</a></li>
+<li><a href="bitrise/">Bitrise</a></li>
+<li><a href="capawesome-cloud/">Capawesome Cloud</a></li>
+<li><a href="circle-ci/">CircleCI</a></li>
+<li><a href="codemagic/">Codemagic</a></li>
+<li><a href="github/">GitHub Actions</a></li>
+<li><a href="gitlab/">GitLab CI</a></li>
+<li><a href="jenkins/">Jenkins</a></li>
+<li><a href="semaphore/">Semaphore</a></li>
+<li><a href="travis/">Travis</a></li>
+<li><a href="codebuild/">AWS CodeBuild</a></li>
 </ul>
 <h2 id="authenticating-with-apple-services">Authenticating with Apple services</h2>
-<p>Check out <a href="/getting-started/ios/authentication">Authenticating with Apple services</a> to learn the best ways to authenticate, catered for your specific use case.</p>
+<p>Check out <a href="../../getting-started/ios/authentication/">Authenticating with Apple services</a> to learn the best ways to authenticate, catered for your specific use case.</p>
 <h2 id="environment-variables-to-set">Environment variables to set</h2>
 <p>Most setups will need the following environment variables</p>
 <ul>
 <li><code>FASTLANE_USER</code>: Your App Store Connect / Apple Developer Portal user, if your <em>fastlane</em> setup accesses App Store Connect or the Apple Developer Portal (e.g. submit a TestFlight build, create a profile, ...)</li>
 <li><code>FASTLANE_PASSWORD</code>: Your App Store Connect / Apple Developer Portal password, usually only needed if you also set the <code>FASTLANE_USER</code> variable</li>
 <li><code>MATCH_PASSWORD</code>: You need to provide the password of your <em>match</em> encryption if you use <em>match</em></li>
-<li><code>FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD</code>: You need to provide an <a href="#application-specific-passwords">application specific password</a> if you have 2-factor enabled and use <em>pilot</em> or <em>deliver</em> to upload a binary to App Store Connect</li>
-<li><code>FASTLANE_SESSION</code>: You need to provide a <a href="#spaceauth">pregenerated session via <code>fastlane spaceauth</code></a> if you have 2-factor authentication enabled and want to use any actions that communicates with App Store Connect.</li>
+<li><code>FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD</code>: You need to provide an <a href="../../getting-started/ios/authentication/#method-3-application-specific-passwords">application specific password</a> if you have 2-factor enabled and use <em>pilot</em> or <em>deliver</em> to upload a binary to App Store Connect</li>
+<li><code>FASTLANE_SESSION</code>: You need to provide a <a href="../../getting-started/ios/authentication/#storing-a-manually-verified-session-using-spaceauth">pregenerated session via <code>fastlane spaceauth</code></a> if you have 2-factor authentication enabled and want to use any actions that communicates with App Store Connect.</li>
 <li><code>LANG</code> and <code>LC_ALL</code>: These set up the locale your shell and all the commands you execute run at. <em>fastlane</em> needs these to be set to an UTF-8 locale to work correctly, for example <code>en_US.UTF-8</code>. Many CI systems come with a locale that is unset or set to ASCII by default, so make sure to double-check whether yours is set correctly.</li>
 <li><code>SPACESHIP_ONLY_ALLOW_INTERACTIVE_2FA</code>: Explicitly prevents being prompted for 2FA in non-interactive mode.</li>
 </ul>
@@ -459,7 +459,7 @@ brew install fastlane
         "bamboo-integration": "/best-practices/continuous-integration/bamboo/",
         "gitlab-ci-integration": "/best-practices/continuous-integration/gitlab/",
         "visual-studio-team-services": "/best-practices/continuous-integration/azure-devops/",
-        "nevercode-integration": "/best-practices/continuous-integration/nevercode/",
+        "nevercode-integration": "/best-practices/continuous-integration/codemagic/",
         "codebuild-integration": "/best-practices/continuous-integration/codebuild/",
     }
     /*
@@ -482,21 +482,21 @@ brew install fastlane
 
 <p>The following tool- and service-specific content was moved:</p>
 <h4 id="jenkins-integration">Jenkins Integration</h4>
-<p>This content was moved and now lives <a href="/best-practices/continuous-integration/jenkins/">here</a>.</p>
+<p>This content now lives in <a href="jenkins/">Jenkins Integration</a>.</p>
 <h4 id="circleci-integration">CircleCI Integration</h4>
-<p>This content was moved and now lives <a href="/best-practices/continuous-integration/circle-ci/">here</a>.</p>
+<p>This content now lives in <a href="circle-ci/">CircleCI Integration</a>.</p>
 <h4 id="travis-integration">Travis Integration</h4>
-<p>This content was moved and now lives <a href="/best-practices/continuous-integration/travis/">here</a>.</p>
+<p>This content now lives in <a href="travis/">Travis Integration</a>.</p>
 <h4 id="bamboo-integration">Bamboo Integration</h4>
-<p>This content was moved and now lives <a href="/best-practices/continuous-integration/bamboo/">here</a>.</p>
+<p>This content now lives in <a href="bamboo/">Bamboo Integration</a>.</p>
 <h4 id="gitlab-ci-integration">GitLab CI Integration</h4>
-<p>This content was moved and now lives <a href="/best-practices/continuous-integration/gitlab/">here</a>.</p>
+<p>This content now lives in <a href="gitlab/">GitLab CI Integration</a>.</p>
 <h4 id="visual-studio-team-services">Visual Studio Team Services</h4>
-<p>This content was moved and now lives <a href="/best-practices/continuous-integration/azure-devops/">here</a>.</p>
+<p>This content now lives in <a href="azure-devops/">Azure DevOps</a>.</p>
 <h4 id="nevercode-integration">Nevercode Integration</h4>
-<p>This content was moved and now lives <a href="/best-practices/continuous-integration/nevercode/">here</a>.</p>
+<p>This page was removed. See <a href="codemagic/">Codemagic Integration</a>.</p>
 <h4 id="aws-codebuild-integration">AWS CodeBuild Integration</h4>
-<p>This content was moved and now lives <a href="/best-practices/continuous-integration/codebuild/">here</a>.</p>
+<p>This content now lives in <a href="codebuild/">AWS CodeBuild Integration</a>.</p>
               
             </div>
           </div>

@@ -379,7 +379,7 @@
 <li>Make sure <strong>JSON</strong> is selected as the <code>Key type</code>, and click <strong>CREATE</strong></li>
 <li>Save the file on your computer when prompted and remember where it was saved at</li>
 </ol>
-<p>You can use <a href="https://docs.fastlane.tools/actions/validate_play_store_json_key/"><code>fastlane run validate_play_store_json_key json_key:/path/to/your/downloaded/file.json</code></a> to test the connection to Google Play Store with the downloaded private key. Once that works, add the path to the JSON file to your <a href="/advanced/Appfile">Appfile</a>:</p>
+<p>You can use <a href="/actions/validate_play_store_json_key/"><code>fastlane run validate_play_store_json_key json_key:/path/to/your/downloaded/file.json</code></a> to test the connection to Google Play Store with the downloaded private key. Once that works, add the path to the JSON file to your <a href="/advanced/Appfile">Appfile</a>:</p>
 <pre><code class="language-ruby">json_key_file(&quot;path/to/your/play-store-credentials.json&quot;)
 package_name(&quot;my.package.name&quot;)
 </code></pre>

@@ -374,7 +374,7 @@ gem &quot;fastlane&quot;
 </ul>
 <h4 id="homebrew-macos">Homebrew (macOS)</h4>
 <p>This way, you don't have to install Ruby separately, and instead <em>homebrew</em> installs the adequate Ruby version for <em>fastlane</em>.
-See <a href="https://formulae.brew.sh/formula/fastlane">this page</a> for details.</p>
+See the <a href="https://formulae.brew.sh/formula/fastlane">Homebrew formula</a> for details.</p>
 <pre><code class="language-sh">brew install fastlane
 </code></pre>
 <h4 id="system-ruby-rubygems-macoslinuxwindows">System Ruby + RubyGems (macOS/Linux/Windows)</h4>
@@ -388,11 +388,11 @@ See <a href="https://formulae.brew.sh/formula/fastlane">this page</a> for detail
 <p>Note that if you want to create your first app on your App Store Connect account, you need to set the developer name (<code>company_name</code>) with <code>PRODUCE_COMPANY_NAME</code> environment variable:</p>
 <pre><code class="language-no-highlight">PRODUCE_COMPANY_NAME=&quot;YOUR COMPANY NAME&quot; fastlane init
 </code></pre>
-<p>To get more information check <code>company_name</code> description in the <a href="/actions/create_app_online/#parameters_1">Create app documentation</a>.</p>
+<p>To get more information check <code>company_name</code> description in the <a href="../../../actions/create_app_online/#parameters_1">Create app documentation</a>.</p>
 <p>To have your <code>Fastfile</code> configuration written in Swift (Beta)</p>
 <pre><code class="language-no-highlight">fastlane init swift
 </code></pre>
-<p><strong>Swift setup is still in beta. See <a href="https://docs.fastlane.tools/getting-started/ios/fastlane-swift/">Fastlane.swift docs</a> for more information.</strong></p>
+<p><strong>Swift setup is still in beta. See <a href="../fastlane-swift/">Fastlane.swift docs</a> for more information.</strong></p>
 <p>Depending on what kind of setup you choose, different files will be set up for you. If you chose to download the existing app metadata, you'll end up with new folders that look like this:</p>
 <p><img src="/img/getting-started/ios/fastlane-init.png" width="800" /></p>
 <p>The most interesting file is <code>fastlane/Fastfile</code>, which contains all the information that is needed to distribute your app.</p>
@@ -402,7 +402,7 @@ See <a href="https://formulae.brew.sh/formula/fastlane">this page</a> for detail
 <li><a href="../screenshots/">Generate localized iOS screenshots for the App Store</a></li>
 <li><a href="../beta-deployment/">Automatic iOS Beta deployment</a></li>
 <li><a href="../appstore-deployment/">Automatic iOS App Store deployment</a></li>
-<li>Discover all <a href="/actions"><em>fastlane</em> actions</a></li>
+<li>Discover all <a href="../../../actions/"><em>fastlane</em> actions</a></li>
 </ul>
 <p>Do note that if the automation you're building requires connectivity with Apple's servers, such as for code signing when building your app, or uploading your app to the App Store Connect, and so on, you will need to authenticate. Check out <a href="../authentication/">Authenticating with Apple services</a> to learn the best ways to authenticate, catered for your specific use case.</p>
 <h4 id="set-up-environment-variables">Set up environment variables</h4>

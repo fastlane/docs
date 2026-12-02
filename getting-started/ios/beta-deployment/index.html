@@ -420,7 +420,7 @@ end
 </code></pre>
 <p>If everything works, you should have a <code>[ProductName].ipa</code> file in the current directory. To get a list of all available parameters for <em>build_app</em>, run <code>fastlane action build_app</code>.</p>
 <h3 id="codesigning">Codesigning</h3>
-<p>Chances are that something went wrong because of code signing at the previous step. We prepared our own <a href="/codesigning/getting-started/">Code Signing Guide</a> that helps you setting up the right code signing approach for your project.</p>
+<p>Chances are that something went wrong because of code signing at the previous step. We prepared our own <a href="../../../codesigning/getting-started/">Code Signing Guide</a> that helps you setting up the right code signing approach for your project.</p>
 <h2 id="uploading-your-app">Uploading your app</h2>
 <p>After building your app, it's ready to be uploaded to a beta testing service of your choice. The beauty of <em>fastlane</em> is that you can easily switch beta provider, or even upload to multiple at once, without any extra work.</p>
 <p>All you have to do is to put the name of the beta testing provider of your choice after building the app using <em>build_app</em>:</p>
@@ -510,7 +510,7 @@ end
 </code></pre>
 <p>More information about the service on <a href="https://testfairy.com">TestFairy.com</a>.</p>
 </details>
-<p>More information about additional supported beta testing services can be found in the <a href="https://docs.fastlane.tools/actions/#beta">list of "Beta" actions</a></p>
+<p>More information about additional supported beta testing services can be found in the <a href="../../../actions/#beta">list of "Beta" actions</a></p>
 <h1 id="release-notes">Release Notes</h1>
 <details>
 <summary>Automatically based on git commits</summary>
@@ -581,7 +581,7 @@ end
 <p><em>fastlane</em> supports automatically registering devices using different approaches</p>
 <h5 id="boarding"><a href="https://github.com/fastlane/boarding#readme">boarding</a></h5>
 <p><a href="https://github.com/fastlane/boarding#readme">boarding</a> allows you set up a registration page for your beta testers, so they can enter their email address and start testing your application.</p>
-<p><img alt="/img/getting-started/ios/boarding-screenshot.png" src="/img/getting-started/ios/boarding-screenshot.png" /></p>
+<p><img alt="boarding screenshot" src="../../../img/getting-started/ios/boarding-screenshot.png" /></p>
 <p>Check out the <a href="https://github.com/fastlane/boarding#readme">boarding GitHub repo</a> for more information.</p>
 <h5 id="pilot">pilot</h5>
 <p><em>pilot</em> is automatically installed with <em>fastlane</em>, you can use it to register individual testers to TestFlight</p>
@@ -652,7 +652,7 @@ end
 <pre><code class="language-no-highlight">fastlane action [action_name]
 </code></pre>
 <h4 id="use-the-number-of-commits">Use the number of commits</h4>
-<p>This isn't recommended, however some teams prefer this approach. You can use the number of commits of the current branch (via <a href="https://docs.fastlane.tools/actions/number_of_commits/"><code>number_of_commits</code></a>) as the build number. This will only work if you always run the build on the same branch.</p>
+<p>This isn't recommended, however some teams prefer this approach. You can use the number of commits of the current branch (via <a href="../../../actions/number_of_commits/"><code>number_of_commits</code></a>) as the build number. This will only work if you always run the build on the same branch.</p>
 <pre><code class="language-ruby">lane :beta do
   increment_build_number(build_number: number_of_commits)
 end

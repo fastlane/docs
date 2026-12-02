@@ -526,7 +526,7 @@ languages([
 cd fastlane/snapshot/example                    # Navigate to the example project
 fastlane snapshot                               # Generate screenshots for the sample app
 </code></pre>
-<p><img alt="/img/getting-started/ios/snapshot.gif" src="/img/getting-started/ios/snapshot.gif" /></p>
+<p><img alt="/img/getting-started/ios/snapshot.gif" src="../../../img/getting-started/ios/snapshot.gif" /></p>
 <h2 id="upload-screenshots-to-the-app-store">Upload Screenshots to the App Store</h2>
 <p>After generating your screenshots using <code>fastlane snapshot</code>, you usually want to upload them to App Store Connect.</p>
 <p>If you followed the setup guide, you already ran <code>fastlane init</code> before, so you should have your existing screenshots and metadata inside the <code>fastlane/screenshots</code> and <code>fastlane/metadata</code> directory. Running <code>fastlane snapshot</code> will store the screenshots in the <code>fastlane/screenshots</code> directory by default.</p>
@@ -566,7 +566,7 @@ fastlane action upload_to_app_store
 <pre><code class="language-no-highlight">fastlane frameit
 </code></pre>
 <p>This will only add a device frame around the screenshots, not the background and title. Those images can be used for your website, email newsletter and similar.</p>
-<p>If you want to implement the custom titles and background, you'll have to setup a <code>Framefile.json</code>, more information can be found <a href="https://docs.fastlane.tools/actions/frameit/#titles-and-background-optional">here</a>.</p>
+<p>If you want to implement the custom titles and background, you'll have to setup a <code>Framefile.json</code>, see <a href="../../../actions/frameit/#text-and-background">Text and Background</a> in the <em>frameit</em> docs.</p>
 <p>If you want to upload the screenshots to the App Store, you <strong>have</strong> to provide a <code>Framefile.json</code>, with titles and background, otherwise the resolution of the framed screenshots doesn't match the requirements of App Store Connect.</p>
 <h3 id="dependencies">Dependencies</h3>
 <details>
@@ -670,7 +670,7 @@ launch_arguments([
 </details>
 <details>
 <summary>Clean status bar</summary>
-<p>To clean the status bar (9:41, full battery and full signal), use <a href="https://docs.fastlane.tools/actions/capture_ios_screenshots/#use-a-clean-status-bar">the <code>override_status_bar</code> parameter</a>.</p>
+<p>To clean the status bar (9:41, full battery and full signal), use <a href="../../../actions/capture_ios_screenshots/#use-a-clean-status-bar">the <code>override_status_bar</code> parameter</a>.</p>
 </details>
 <details>
 <summary>How does _snapshot_ work?</summary>

@@ -410,43 +410,43 @@ end
             scheme: &quot;MyAppTests&quot;)
 end
 </code></pre>
-<p>Check out the <a href="/actions/run_tests/#parameters">list of all available parameters</a></p>
+<p>Check out the <a href="../../../actions/run_tests/#parameters">list of all available parameters</a></p>
 <p>To use the newly created lane, just run</p>
 <pre><code class="language-no-highlight">fastlane tests
 </code></pre>
 <h3 id="setting-up-fastlane-to-run-on-ci">Setting up <em>fastlane</em> to run on CI</h3>
-<p>To run iOS tests using <em>fastlane</em> on a Continuous Integration service, check out <a href="/best-practices/continuous-integration/">the Continuous Integration docs</a>.</p>
+<p>To run iOS tests using <em>fastlane</em> on a Continuous Integration service, check out <a href="../../../best-practices/continuous-integration/">the Continuous Integration docs</a>.</p>
 <p>Since <em>fastlane</em> stores all configuration in simple configuration files, and runs via the command line, it supports every kind of CI system.</p>
 <p>We also prepared some docs to help you get started with some of the popular CI systems.</p>
 <p><strong>Self-Hosted CIs</strong></p>
 <ul>
-<li><a href="/best-practices/continuous-integration/#jenkins-integration">Jenkins</a></li>
-<li><a href="/best-practices/continuous-integration/#bamboo-integration">Bamboo</a></li>
-<li><a href="/best-practices/continuous-integration/#gitlab-ci-integration">GitLab</a></li>
+<li><a href="../../../best-practices/continuous-integration/#jenkins-integration">Jenkins</a></li>
+<li><a href="../../../best-practices/continuous-integration/#bamboo-integration">Bamboo</a></li>
+<li><a href="../../../best-practices/continuous-integration/#gitlab-ci-integration">GitLab</a></li>
 </ul>
 <p><strong>Hosted CIs</strong></p>
 <ul>
-<li><a href="/best-practices/continuous-integration/#circleci-integration">Circle</a></li>
-<li><a href="/best-practices/continuous-integration/#travis-integration">Travis</a></li>
-<li><a href="/best-practices/continuous-integration/#visual-studio-team-services">Visual Studio</a></li>
+<li><a href="../../../best-practices/continuous-integration/#circleci-integration">Circle</a></li>
+<li><a href="../../../best-practices/continuous-integration/#travis-integration">Travis</a></li>
+<li><a href="../../../best-practices/continuous-integration/#visual-studio-team-services">Visual Studio</a></li>
 </ul>
 <p>If your CI system isn't listed here, no problem, <em>fastlane</em> runs on any CI. To trigger <em>fastlane</em>, just add the command you would usually run from your terminal:</p>
 <pre><code class="language-no-highlight">fastlane tests
 </code></pre>
 <h4 id="setting-up-the-environment">Setting up the environment</h4>
 <ul>
-<li><a href="/best-practices/continuous-integration/#two-step-or-two-factor-auth">Support for Two-step or Two-factor auth</a></li>
-<li><a href="/best-practices/continuous-integration/#environment-variables-to-set">Environment variables to set</a></li>
+<li><a href="../authentication/#method-2-two-step-or-two-factor-authentication">Support for Two-step or Two-factor auth</a></li>
+<li><a href="../../../best-practices/continuous-integration/#environment-variables-to-set">Environment variables to set</a></li>
 </ul>
 <h3 id="posting-build-results">Posting build results</h3>
-<p>If you want to post test results on Slack or other team chat client, check out the available <a href="/actions/#notifications">fastlane actions</a>.</p>
+<p>If you want to post test results on Slack or other team chat client, check out the available <a href="../../../actions/#notifications">fastlane actions</a>.</p>
 <h4 id="build-failures">Build failures</h4>
 <p>To post a message when <em>fastlane</em> encounters a test or build failure, add the following to your <code>Fastfile</code>:</p>
 <pre><code class="language-ruby">error do |lane, exception|
   # Call here an action to post a message to your team chat.
 end
 </code></pre>
-<p>For a full list of the available notification actions, check out the <a href="/actions/#notifications">notifications section</a>.</p>
+<p>For a full list of the available notification actions, check out the <a href="../../../actions/#notifications">notifications section</a>.</p>
               
             </div>
           </div>

@@ -353,7 +353,7 @@
 <li><a href="#calling-capawesome-cloud-from-a-lane">Call Capawesome Cloud from a lane</a>. Keep <em>fastlane</em> as your release orchestrator and let Capawesome Cloud run the native build, the store upload or a Live Update.</li>
 </ul>
 <h2 id="running-fastlane-in-a-capawesome-cloud-build">Running <em>fastlane</em> in a Capawesome Cloud build</h2>
-<p>Capawesome Cloud runs an npm script from your <code>package.json</code> to produce the web assets before it compiles the native project. It uses the <code>capawesome:build</code> script when present and falls back to <code>build</code> otherwise. Add your lane to that script to run it before the build. If your repository has a <code>Gemfile</code>, use <code>bundle exec</code>; Bundler is pre-installed as well. You can find the pre-installed <em>fastlane</em> version for each build stack <a href="https://capawesome.io/docs/cloud/native-builds/build-stacks/">here</a>.</p>
+<p>Capawesome Cloud runs an npm script from your <code>package.json</code> to produce the web assets before it compiles the native project. It uses the <code>capawesome:build</code> script when present and falls back to <code>build</code> otherwise. Add your lane to that script to run it before the build. If your repository has a <code>Gemfile</code>, use <code>bundle exec</code>; Bundler is pre-installed as well. Capawesome lists the pre-installed <em>fastlane</em> version for each <a href="https://capawesome.io/docs/cloud/native-builds/build-stacks/">build stack</a>.</p>
 <pre><code class="language-json">{
   &quot;scripts&quot;: {
     &quot;build&quot;: &quot;vite build&quot;,
