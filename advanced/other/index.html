@@ -398,7 +398,7 @@ brew install fastlane
 <h1 id="environment-variables">Environment Variables</h1>
 <p>You can define environment variables in a <code>.env</code> or <code>.env.default</code> file in the same directory as your <code>Fastfile</code>. Environment variables are loaded using <a href="https://github.com/bkeepers/dotenv">dotenv</a>. Here's an example:</p>
 <pre><code class="language-no-highlight">WORKSPACE=YourApp.xcworkspace
-HOCKEYAPP_API_TOKEN=your-hockey-api-token
+SLACK_URL=https://hooks.slack.com/services/...
 </code></pre>
 <p><em>fastlane</em> also has a <code>--env</code> option that allows loading of environment specific <code>dotenv</code> files. <code>.env</code> and <code>.env.default</code> will be loaded before environment specific <code>dotenv</code> files are loaded. The naming convention for environment specific <code>dotenv</code> files is <code>.env.&lt;environment&gt;</code></p>
 <p>For example, <code>fastlane &lt;lane-name&gt; --env development</code> will load <code>.env</code>, <code>.env.default</code>, and <code>.env.development</code></p>
@@ -502,7 +502,7 @@ irb(main):012:0&gt; storage.save_changes!(files_to_commit: files_to_commit)
     </p>
   </div>
 
-  Documentation built 2026-11-27 with <a href="https://properdocs.org">ProperDocs</a> — Copyright &copy; 2026 <a href="https://fastlane.tools">fastlane</a>
+  Documentation built 2026-12-02 with <a href="https://properdocs.org">ProperDocs</a> — Copyright &copy; 2026 <a href="https://fastlane.tools">fastlane</a>
 </footer>
 
 <script type="text/javascript">
