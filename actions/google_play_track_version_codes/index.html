@@ -5,6 +5,27 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var storageKey = 'fastlane-docs-color-mode';
+      var preference = 'auto';
+
+      try {
+        var storedPreference = window.localStorage.getItem(storageKey);
+        if (['auto', 'light', 'dark'].indexOf(storedPreference) !== -1) {
+          preference = storedPreference;
+        }
+      } catch (error) {
+        // Storage can be unavailable in privacy-restricted browser contexts.
+      }
+
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var colorMode = preference === 'auto' ? (prefersDark ? 'dark' : 'light') : preference;
+      document.documentElement.setAttribute('data-color-mode', colorMode);
+      document.documentElement.setAttribute('data-color-mode-preference', preference);
+    }());
+  </script>
   
   <meta name="author" content="fastlane team">
   <link rel="canonical" href="https://docs.fastlane.tools/actions/google_play_track_version_codes/">
@@ -15,12 +36,14 @@
   <link rel="stylesheet" href="../../css/theme.css" />
   <link rel="stylesheet" href="../../css/theme_extra.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/styles/github.min.css" integrity="sha384-yaOEEinoAKxVHv1ZCY3vqJeRItlRVwZ9pyTCCJLHlyHNndGZIF+S30C1+8oRQ2sz" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/docsearch.js/2/docsearch.min.css" />
   <link href="../../css/fastlane.css" rel="stylesheet" />
   <link href="../../css/code.css" rel="stylesheet" />
   <link href="../../css/breadcrumbs.css" rel="stylesheet" />
   <link href="../../css/fabric.css" rel="stylesheet" />
   <link href="../../css/sidenav.css" rel="stylesheet" />
   <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.1/css/font-awesome.min.css" rel="stylesheet" />
+  <link href="../../css/color-mode.css" rel="stylesheet" />
 
   <link rel="preconnect" href="https://fonts.gstatic.com"> 
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700;1,900&display=swap" rel="stylesheet">
@@ -58,6 +81,19 @@
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
         <a href="../.." class="icon icon-home"> fastlane docs</a>
+        <button id="color-mode-toggle" class="color-mode-toggle" type="button" aria-live="polite" aria-label="Color mode">
+          <svg class="color-mode-icon color-mode-icon-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/>
+          </svg>
+          <svg class="color-mode-icon color-mode-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2.8M12 19.2V22M2 12h2.8M19.2 12H22M4.9 4.9l2 2M17.1 17.1l2 2M19.1 4.9l-2 2M6.9 17.1l-2 2"/>
+          </svg>
+          <svg class="color-mode-icon color-mode-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
         
       </div>
 
@@ -320,7 +356,6 @@
   <hr/>
 </div>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/docsearch.js/2/docsearch.min.css" />
 <!-- at the end of the BODY -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/docsearch.js/2/docsearch.min.js"></script>
 <script type="text/javascript"> docsearch({
@@ -463,7 +498,7 @@ To modify it, go to its source at https://github.com/fastlane/fastlane/blob/mast
 
   <div class="fastlane" role="contentinfo">
     <p>
-      <a href="https://github.com/fastlane/fastlane" target="_blank">
+      <a href="https://github.com/fastlane/fastlane" target="_blank" class="fastlane-wordmark">
         <img src="/img/fastlane_text.png" width="200" />
       </a>
       <iframe src="https://ghbtns.com/github-btn.html?user=fastlane&repo=fastlane&type=watch&count=true"
@@ -562,6 +597,7 @@ To modify it, go to its source at https://github.com/fastlane/fastlane/blob/mast
     <script>var base_url = '../..';</script>
     <!-- <script src="../../js/theme_extra.js" defer></script>
     <script src="../../js/theme.js" defer></script> -->
+      <script src="../../js/color-mode.js" defer></script>
       <script src="../../search/main.js" defer></script>
     <script>
         window.onload = function () {
