@@ -82,6 +82,15 @@
     }
   }
 
+  function readStoredPreference() {
+    try {
+      var preference = window.localStorage.getItem(storageKey);
+      return isValidPreference(preference) ? preference : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
   function handleSystemColorModeChange() {
     if (getPreference() === 'auto') {
       applyPreference('auto');
@@ -96,7 +105,11 @@
 
   function initializeColorModeControl() {
     var toggle = document.getElementById('color-mode-toggle');
-    applyPreference(getPreference());
+    // Another tab may have changed the preference after the head script read it
+    // but before the storage listener below was registered, so read it again.
+    // Fall back to the head script's value when storage is unavailable.
+    var storedPreference = readStoredPreference();
+    applyPreference(storedPreference !== null ? storedPreference : getPreference());
 
     if (toggle) {
       toggle.addEventListener('click', function () {
