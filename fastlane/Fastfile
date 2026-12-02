@@ -11,17 +11,12 @@ lane :test do |options|
     end
     ensure_filenames
     ensure_redirects
+    ensure_removed_pages_redirected
     ensure_image_assets
     ensure_assets_location
     ensure_tool_name_formatting
     ensure_code_samples
   end
-end
-
-lane :post_slack_deploy_message do
-  slack(message: "Deployed a new version of [docs.fastlane.tools](https://docs.fastlane.tools)",
-        channel: "#docs",
-        default_payloads: [])
 end
 
 lane :update_available_plugins do
@@ -56,6 +51,28 @@ private_lane :ensure_redirects do
     end
   end
   UI.success("✅  All forwards are cool")
+end
+
+# Public links must keep working, so any page that is removed or renamed needs a redirect.
+# Only runs on pull requests, where GitHub Actions tells us which branch to compare against.
+# Generated action pages are skipped, as those follow the actions shipped with fastlane.
+private_lane :ensure_removed_pages_redirected do
+  base_ref = ENV.fetch("GITHUB_BASE_REF", nil)
+  next if base_ref.to_s.empty?
+
+  UI.message("🕗  Making sure removed pages have a redirect...")
+  require_relative "scripts/ci/available_redirects"
+  redirect_sources = docs_redirects.keys.map { |from| from.chomp("/") }
+
+  changes = sh("git", "diff", "--name-status", "-M", "--diff-filter=DR", "origin/#{base_ref}...HEAD", "--", "docs", ":(exclude)docs/generated", log: false)
+  missing = changes.lines
+                   .map { |line| line.split("\t")[1].strip }
+                   .select { |path| path.end_with?(".md") }
+                   .map { |path| path.delete_prefix("docs/").delete_suffix(".md").delete_suffix("/index") }
+                   .reject { |page| redirect_sources.include?(page) }
+
+  UI.user_error!("Pages were removed without a redirect, add them to scripts/ci/available_redirects.rb: #{missing.join(', ')}") unless missing.empty?
+  UI.success("✅  All removed pages have a redirect")
 end
 
 private_lane :ensure_image_assets do

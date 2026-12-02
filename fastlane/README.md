@@ -21,14 +21,6 @@ For _fastlane_ installation instructions, see [Installing _fastlane_](https://do
 
 
 
-### post_slack_deploy_message
-
-```sh
-[bundle exec] fastlane post_slack_deploy_message
-```
-
-
-
 ### update_available_plugins
 
 ```sh
