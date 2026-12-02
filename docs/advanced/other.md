@@ -10,7 +10,7 @@ You can define environment variables in a `.env` or `.env.default` file in the s
 
 ```no-highlight
 WORKSPACE=YourApp.xcworkspace
-HOCKEYAPP_API_TOKEN=your-hockey-api-token
+SLACK_URL=https://hooks.slack.com/services/...
 ```
 
 _fastlane_ also has a `--env` option that allows loading of environment specific `dotenv` files. `.env` and `.env.default` will be loaded before environment specific `dotenv` files are loaded. The naming convention for environment specific `dotenv` files is `.env.<environment>`
