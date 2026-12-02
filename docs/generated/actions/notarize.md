@@ -21,6 +21,32 @@ Author | @zeplin
 
 
 
+## 2 Examples
+
+```ruby
+notarize(
+  package: "MyApp.app",
+  api_key_path: "fastlane/AuthKey.json"
+)
+```
+
+```ruby
+# If you want to notarize locally but don't have access to the API key,
+# you can notarize using stored credentials:
+#
+# 1. Run `xcrun notarytool store-credentials --team-id "TEAM_ID" --apple-id "APPLE_ID"`
+# 2. There will be prompts for the profile name and the app-specific password (so the password never appears on the command line).
+# 3. The specified profile name can be used at any time without the need to specify team ID, username and password:
+#    `xcrun notarytool submit --keychain-profile KEYCHAIN_PROFILE_NAME`
+notarize(
+  package: "MyApp.app",
+  keychain_profile: "AC_PASSWORD",
+  keychain_path: "~/Library/Keychains/notarization.keychain-db"
+)
+```
+
+
+
 
 
 ## Parameters
@@ -28,16 +54,15 @@ Author | @zeplin
 Key | Description | Default
 ----|-------------|--------
   `package` | Path to package to notarize, e.g. .app bundle or disk image | 
-  `use_notarytool` | Whether to `xcrun notarytool` or `xcrun altool` | [*](#parameters-legend-dynamic)
-  `try_early_stapling` | Whether to try early stapling while the notarization request is in progress | `false`
   `skip_stapling` | Do not staple the notarization ticket to the artifact; useful for single file executables and ZIP archives | `false`
-  `bundle_id` | Bundle identifier to uniquely identify the package | 
   `username` | Apple ID username | [*](#parameters-legend-dynamic)
   `asc_provider` | Provider short name for accounts associated with multiple providers | 
   `print_log` | Whether to print notarization log file, listing issues on failure and warnings on success | `false`
   `verbose` | Whether to log requests | `false`
   `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | 
   `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) | 
+  `keychain_path` | The path to a keychain file to use for reading the keychain item. If not specified, the default user keychain is used | 
+  `keychain_profile` | Authenticate with credentials stored in the Keychain. Use the profile name you provided in the "xcrun notarytool store-credentials" command. Unlike :username, no app-specific password is passed on the command line, so prefer it when you do not use an API key | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

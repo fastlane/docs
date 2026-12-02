@@ -7,6 +7,7 @@ _fastlane_ works very well in Continuous Integration setups. It for example auto
 - [Integrations](#integrations)
 - [Authentication with Apple services](#authentication-with-apple-services)
 - [Environment variables to set](#environment-variables-to-set)
+- [Prompts](#prompts)
 - [Deploy Strategy](#deploy-strategy)
 
 ## Integrations
@@ -17,6 +18,7 @@ Multiple CI products and services offer integrations with _fastlane_:
 - [Azure DevOps](/best-practices/continuous-integration/azure-devops/) (formerly known as: Visual Studio Team Services)
 - [Bamboo](/best-practices/continuous-integration/bamboo/)
 - [Bitrise](/best-practices/continuous-integration/bitrise/)
+- [Capawesome Cloud](/best-practices/continuous-integration/capawesome-cloud/)
 - [CircleCI](/best-practices/continuous-integration/circle-ci/)
 - [Codemagic](/best-practices/continuous-integration/codemagic/)
 - [GitHub Actions](/best-practices/continuous-integration/github/)
@@ -24,7 +26,8 @@ Multiple CI products and services offer integrations with _fastlane_:
 - [Jenkins](/best-practices/continuous-integration/jenkins/)
 - [Semaphore](/best-practices/continuous-integration/semaphore/)
 - [Travis](/best-practices/continuous-integration/travis/)
-
+- [AWS CodeBuild](/best-practices/continuous-integration/codebuild/)
+  
 ## Authenticating with Apple services
 
 Check out [Authenticating with Apple services](/getting-started/ios/authentication) to learn the best ways to authenticate, catered for your specific use case.
@@ -40,6 +43,12 @@ Most setups will need the following environment variables
 - `FASTLANE_SESSION`: You need to provide a [pregenerated session via `fastlane spaceauth`](#spaceauth) if you have 2-factor authentication enabled and want to use any actions that communicates with App Store Connect.
 - `LANG` and `LC_ALL`: These set up the locale your shell and all the commands you execute run at. _fastlane_ needs these to be set to an UTF-8 locale to work correctly, for example `en_US.UTF-8`. Many CI systems come with a locale that is unset or set to ASCII by default, so make sure to double-check whether yours is set correctly.
 - `SPACESHIP_ONLY_ALLOW_INTERACTIVE_2FA`: Explicitly prevents being prompted for 2FA in non-interactive mode.
+
+## Prompts
+
+On CI, _fastlane_ does not prompt: it stops with an error that names the option or environment variable to set. To get the same behavior outside of CI, for example when an AI agent or a script runs _fastlane_, set `CI=true`. This also makes your `Fastfile` behave as on CI: `is_ci` returns `true` and `setup_ci` runs.
+
+Prompts that read their answer straight from the terminal, such as the scheme picker or the 2FA code, also stop when standard input is not a terminal. To pipe answers into them, on CI too, set `FASTLANE_ALLOW_PIPED_INPUT=1`.
 
 ## Deploy Strategy
 
@@ -60,6 +69,7 @@ You can set up your own `Release` job, which is only triggered manually.
         "gitlab-ci-integration": "/best-practices/continuous-integration/gitlab/",
         "visual-studio-team-services": "/best-practices/continuous-integration/azure-devops/",
         "nevercode-integration": "/best-practices/continuous-integration/nevercode/",
+        "codebuild-integration": "/best-practices/continuous-integration/codebuild/",
     }
     /*
     * Best practice for extracting hashes:
@@ -108,3 +118,7 @@ This content was moved and now lives [here](/best-practices/continuous-integrati
 #### Nevercode Integration
 
 This content was moved and now lives [here](/best-practices/continuous-integration/nevercode/).
+
+#### AWS CodeBuild Integration
+
+This content was moved and now lives [here](/best-practices/continuous-integration/codebuild/).

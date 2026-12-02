@@ -21,22 +21,36 @@ Author | @gin0606
 
 
 
-## 3 Examples
-
-```ruby
-import_certificate(certificate_path: "certs/AppleWWDRCA6.cer")
-```
+## 4 Examples
 
 ```ruby
 import_certificate(
-  certificate_path: "certs/dist.p12",
-  certificate_password: ENV["CERTIFICATE_PASSWORD"] || "default"
+  certificate_path: "certs/AppleWWDRCA6.cer",
+  keychain_name: "login.keychain"
 )
 ```
 
 ```ruby
 import_certificate(
-  certificate_path: "certs/development.cer"
+  certificate_path: "certs/dist.p12",
+  certificate_password: ENV["CERTIFICATE_PASSWORD"] || "default",
+  keychain_name: "custom.keychain"
+)
+```
+
+```ruby
+import_certificate(
+  certificate_path: "certs/development.cer",
+  keychain_path: File.expand_path("~/Library/Keychains/login.keychain-db")
+)
+```
+
+```ruby
+import_certificate(
+  certificate_path: "certs/dist.p12",
+  certificate_password: ENV["CERTIFICATE_PASSWORD"] || "default",
+  certificate_format: "pkcs12",
+  keychain_path: "/path/to/custom.keychain"
 )
 ```
 
@@ -50,6 +64,7 @@ Key | Description | Default
 ----|-------------|--------
   `certificate_path` | Path to certificate | 
   `certificate_password` | Certificate password | `''`
+  `certificate_format` | Format of the certificate. Check the '-f' switch from 'security import --help' command | 
   `keychain_name` | Keychain the items should be imported to | 
   `keychain_path` | Path to the Keychain file to which the items should be imported | 
   `keychain_password` | The password for the keychain. Note that for the login keychain this is your user's password | 
