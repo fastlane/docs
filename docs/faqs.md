@@ -116,6 +116,8 @@ fastlane enable_auto_complete
 
 Follow the on screen prompt to add a line to your _bash_/_zsh_/_fish_ profile.
 
+In _bash_ and _zsh_, lanes from the Fastfiles your `Fastfile` imports with `import` are completed too (one level deep).
+
 ### "User interaction is not allowed" when using _fastlane_ via SSH
 
 This error can occur when you run _fastlane_ via SSH. To fix it check out [this reply on StackOverflow](https://stackoverflow.com/a/22637896/445598).
