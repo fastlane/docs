@@ -27,7 +27,7 @@
   <summary class="fastlane-setup">New to fastlane? Click here to open the installation & setup instructions first</summary>
   
 
-<p class="fastlane-setup-header">1) Install the latest Xcode command line tools</p>
+<p class="fastlane-setup-header">1) iOS only: install the latest Xcode command line tools</p>
 
 ```no-highlight
 xcode-select --install
@@ -35,11 +35,9 @@ xcode-select --install
 
 <p class="fastlane-setup-header">2) Install <i>fastlane</i></p>
 
-```sh
-# Using RubyGems
-sudo gem install fastlane -NV
+<p>A managed Ruby with Bundler is recommended: see Installing <i>fastlane</i> for <a href="/getting-started/ios/setup/#installing-fastlane">iOS</a> or <a href="/getting-started/android/setup/#installing-fastlane">Android</a>. On macOS, Homebrew also works:</p>
 
-# Alternatively using Homebrew
+```sh
 brew install fastlane
 ```
 
@@ -49,6 +47,6 @@ brew install fastlane
 fastlane init
 ```
 
-<p class="fastlane-setup-more-details"><a href="/getting-started/ios/setup/">More Details</a></p>
+<p class="fastlane-setup-more-details">More details: <a href="/getting-started/ios/setup/">iOS setup</a> · <a href="/getting-started/android/setup/">Android setup</a></p>
 
 </details>
