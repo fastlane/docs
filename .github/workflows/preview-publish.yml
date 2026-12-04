@@ -1,0 +1,89 @@
+name: Publish preview
+
+# Runs the default branch's code with write access, after Preview built a pull request's site without it.
+# Nothing from the pull request is executed here: its site is only copied.
+on:
+  workflow_run:
+    workflows: [Preview]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: write
+
+concurrency:
+  group: docs-previews
+  cancel-in-progress: false
+
+env:
+  PREVIEWS_REPO: fastlane/docs-previews
+  PREVIEWS_URL: https://docs-previews.fastlane.tools
+
+jobs:
+  publish:
+    if: github.repository == 'fastlane/docs' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      # From the API, not from the build: the build ran the pull request's code
+      - name: Find the pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "Unexpected head sha"; exit 1; }
+          number=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f head="$HEAD_OWNER:$HEAD_BRANCH" \
+            --jq "map(select(.head.sha == \"$HEAD_SHA\")) | .[0].number // empty")
+          [[ "$number" =~ ^[0-9]+$ ]] || { echo "No open pull request at $HEAD_SHA"; exit 1; }
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: docs-preview-pr-${{ steps.pr.outputs.number }}
+          path: site
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.PREVIEWS_REPO }}
+          ssh-key: ${{ secrets.DOCS_PREVIEWS_DEPLOY_KEY }}
+          path: previews
+
+      # -r without -l skips symlinks; the history is replaced so the repository doesn't grow with every publish.
+      # The pages link to /img/... and /actions/... from the site root, so point them into this preview's folder.
+      - name: Publish
+        env:
+          NUMBER: ${{ steps.pr.outputs.number }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          mkdir -p "previews/pr-$NUMBER"
+          rsync -r --delete site/ "previews/pr-$NUMBER/"
+          base="$(echo "$PREVIEWS_URL" | sed -E 's#^https?://[^/]+##')/pr-$NUMBER"
+          find "previews/pr-$NUMBER" -name '*.html' -exec sed -i -E "s#((src|href)=\")/([^/])#\1$base/\3#g" {} +
+          cd previews
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan publish
+          git add -A
+          git commit -q -m "Preview of pull request #$NUMBER at $HEAD_SHA"
+          git push -q --force origin HEAD:main
+
+      - name: Comment the link
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ steps.pr.outputs.number }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          marker="<!-- docs-preview -->"
+          body="$marker
+          Preview of ${HEAD_SHA:0:7}: $PREVIEWS_URL/pr-$NUMBER/ (live a minute or two after this comment)"
+          id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" > /dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" -f body="$body" > /dev/null
+          fi
