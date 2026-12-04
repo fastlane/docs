@@ -17,6 +17,8 @@ _fastlane_ also has a `--env` option that allows loading of environment specific
 
 For example, `fastlane <lane-name> --env development` will load `.env`, `.env.default`, and `.env.development`
 
+To load several environments, separate them with commas, without spaces: `fastlane <lane-name> --env development,local` loads `.env` and `.env.default`, then `.env.development`, then `.env.local`. Each environment file overrides the variables loaded before it, so `.env.local` wins over `.env.development`.
+
 Alternatively, as environment variables are not a fastlane specific thing, you can also use standard methods to set them:
 
 ```
