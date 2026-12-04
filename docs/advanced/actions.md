@@ -289,6 +289,28 @@ end
 sh "some_cmd", error_callback: callback
 ```
 
+### Blocks
+
+An action can also take a block, the way `github_api` passes its result to one. Call it with `yield` in `run`:
+
+```Ruby
+def self.run(params)
+  result = do_something(params)
+  yield(result) if block_given?
+  result
+end
+```
+
+In a lane, pass the block after the arguments:
+
+```Ruby
+my_action(name: "example") do |result|
+  UI.message("Got #{result}")
+end
+```
+
+The block runs in the lane's directory, like the rest of the lane, while the action runs in the project root (see [Directory behavior](/advanced/fastlane/#directory-behavior)). `other_action` passes a block on as well.
+
 ### Note on Procs
 
 When passing a block as a parameter to an action or ConfigItem, use
