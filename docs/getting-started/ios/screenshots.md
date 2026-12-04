@@ -77,12 +77,15 @@ To jump-start your UI tests, you can use the UI Test recorder, which you can sta
   - Objective C: `[Snapshot snapshot:@"01LoginScreen" timeWaitingForIdle:10];`
 1. Add the following code to your `setUp()` method:
 
-**Swift:**
+**Swift:** the helper's functions run on the main actor, so mark `setUp()` with `@MainActor`:
 
 ```swift
-let app = XCUIApplication()
-setupSnapshot(app)
-app.launch()
+@MainActor
+override func setUp() async throws {
+    let app = XCUIApplication()
+    setupSnapshot(app)
+    app.launch()
+}
 ```
 
 **Objective C:**
