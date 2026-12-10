@@ -20,13 +20,13 @@ The concept of [_match_](https://fastlane.tools/match) is described in the [code
 With [_match_](https://fastlane.tools/match) you store your private keys and certificates in a git repo to sync them across machines. This makes it easy to onboard new team-members and set up new Mac machines. This approach [is secure](../actions/match.md#is-this-secure) and uses technology you already use.
 
 
-Getting started with [_match_](https://fastlane.tools/match) requires you to revoke your existing certificates.
+[_match_](https://fastlane.tools/match) doesn't require revoking your existing certificates: you can [import](../actions/match.md#import) them. Starting from a clean account with [`match nuke`](../actions/match.md#nuke) is often simpler, though.
 
 Make sure to follow [Setting up your Xcode Project](xcode-project.md) to set up your project properly.
 
 ## Using [_cert_](https://fastlane.tools/cert) and [_sigh_](https://fastlane.tools/sigh)
 
-If you don't want to revoke your existing certificates, but still want an automated setup, [_cert_](https://fastlane.tools/cert) and [_sigh_](https://fastlane.tools/sigh) are for you. 
+If you'd rather not use [_match_](https://fastlane.tools/match), but still want an automated setup, [_cert_](https://fastlane.tools/cert) and [_sigh_](https://fastlane.tools/sigh) are for you. 
 
 - [_cert_](https://fastlane.tools/cert) will make sure you have a valid certificate and its private key installed on the local machine
 - [_sigh_](https://fastlane.tools/sigh) will make sure you have a valid provisioning profile installed locally, that matches the installed certificate
