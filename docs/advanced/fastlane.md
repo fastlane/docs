@@ -85,3 +85,47 @@ fastlane [tool] --[option]=[value]
 fastlane deliver --skip_screenshots=true
 fastlane snapshot --screenshots_path=xxxxx --schema=xxxx
 ```
+
+## Reading actions and lanes as JSON
+
+For scripts, editor plugins and agents, these commands print JSON on stdout. Everything else they print goes to stderr.
+
+```shell
+fastlane actions --json                       # a summary of every action
+fastlane actions --json --platform android    # only the actions that support android
+fastlane action increment_build_number --json # the details of one action
+fastlane lanes --json                         # the lanes of the Fastfile
+```
+
+`fastlane actions --json` and `fastlane action <name> --json` don't read your _Fastfile_. Their output starts with `"version": 1`; within a version, fields are only ever added, never removed or changed.
+
+`fastlane actions --json` returns `{"version": 1, "actions": {...}}`, keyed by action name. Each action has its `description`, `category`, `platforms` and `deprecated`.
+
+`fastlane action <name> --json` adds the action's `name`, `details`, `authors`, `options`, `outputs` (each with a `name` and a `description`), `return_type` and `return_value`, and `deprecation_message` for a deprecated action. Each option has:
+
+| Field | |
+|---|---|
+| `key` | the option's name |
+| `description` | |
+| `type` | `string`, `boolean`, `integer`, `number`, `array`, `object` or `callback`; absent when the option declares no type |
+| `optional` | |
+| `env_names` | the environment variables that set it |
+| `short_option` | its short flag when run as a command line tool |
+| `default` | absent when there is none |
+| `default_is_dynamic` | `true` when the default is computed when the action runs, for example from your project; `default` is then absent |
+| `sensitive` | `true` for secrets such as passwords and tokens |
+| `conflicting_options` | options that can't be set together with this one |
+| `deprecated`, `deprecation_message` | for a deprecated option |
+
+Fields that don't apply are left out. Some older actions describe their options only with `key` and `description`. A plugin action that fails to describe itself appears with an `error` field instead.
+
+Actions list the platforms they support among `ios`, `mac` and `android`. A platform your _Fastfile_ adds with `add_extra_platforms` is only checked when you pass it with `--platform`.
+
+`fastlane lanes --json` reads your _Fastfile_ and returns its public lanes by platform, with an empty key for the lanes outside any platform:
+
+```json
+{
+  "": { "test": { "description": "Runs the tests" } },
+  "ios": { "beta": { "description": "Uploads a build to TestFlight" } }
+}
+```
