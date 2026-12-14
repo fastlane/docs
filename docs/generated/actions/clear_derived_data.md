@@ -21,7 +21,7 @@ Author | @KrauseFx
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 clear_derived_data
@@ -37,9 +37,9 @@ clear_derived_data(derived_data_path: "/custom/")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `derived_data_path` | Custom path for derivedData | [*](#parameters-legend-dynamic)
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `derived_data_path` | Custom path for derivedData | DERIVED_<wbr>DATA_<wbr>PATH | [*](#parameters-legend-dynamic)
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

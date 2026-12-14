@@ -21,7 +21,7 @@ Author | @KrauseFx
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 say("I can speak")
@@ -33,10 +33,10 @@ say("I can speak")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `text` | Text to be spoken out loud (as string or array of strings) | 
-  `mute` | If say should be muted with text printed out | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `text` | Text to be spoken out loud (as string or array of strings) |  | 
+  `mute` | If say should be muted with text printed out | SAY_<wbr>MUTE | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

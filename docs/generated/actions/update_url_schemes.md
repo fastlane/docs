@@ -21,7 +21,7 @@ Author | @kmikael
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 update_url_schemes(
@@ -45,11 +45,11 @@ update_url_schemes(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `path` | The Plist file's path | 
-  `url_schemes` | The new URL schemes | 
-  `update_url_schemes` | Block that is called to update schemes with current schemes passed in as parameter | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `path` | The Plist file's path | FL_<wbr>UPDATE_<wbr>URL_<wbr>SCHEMES_<wbr>PATH | 
+  `url_schemes` | The new URL schemes | FL_<wbr>UPDATE_<wbr>URL_<wbr>SCHEMES_<wbr>SCHEMES | 
+  `update_url_schemes` | Block that is called to update schemes with current schemes passed in as parameter |  | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

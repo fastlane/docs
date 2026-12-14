@@ -26,19 +26,19 @@ Returns | The URL to preview the iPhone app
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `public_key` | Public key of the app you wish to update | [*](#parameters-legend-dynamic)
-  `base_url` | Base URL of Appetize service | `https://appetize.io/embed`
-  `device` | Device type: iphone4s, iphone5s, iphone6, iphone6plus, ipadair, iphone6s, iphone6splus, ipadair2, nexus5, nexus7 or nexus9 | `iphone5s`
-  `scale` | Scale of the simulator | 
-  `orientation` | Device orientation | `portrait`
-  `language` | Device language in ISO 639-1 language code, e.g. 'de' | 
-  `color` | Color of the device | `black`
-  `launch_url` | Specify a deep link to open when your app is launched | 
-  `os_version` | The operating system version on which to run your app, e.g. 10.3, 8.0 | 
-  `params` | Specify params value to be passed to Appetize | 
-  `proxy` | Specify a HTTP proxy to be passed to Appetize | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `public_key` | Public key of the app you wish to update | APPETIZE_<wbr>PUBLICKEY | [*](#parameters-legend-dynamic)
+  `base_url` | Base URL of Appetize service | APPETIZE_<wbr>VIEWING_<wbr>URL_<wbr>GENERATOR_<wbr>BASE | `https://appetize.io/embed`
+  `device` | Device type: iphone4s, iphone5s, iphone6, iphone6plus, ipadair, iphone6s, iphone6splus, ipadair2, nexus5, nexus7 or nexus9 | APPETIZE_<wbr>VIEWING_<wbr>URL_<wbr>GENERATOR_<wbr>DEVICE | `iphone5s`
+  `scale` | Scale of the simulator | APPETIZE_<wbr>VIEWING_<wbr>URL_<wbr>GENERATOR_<wbr>SCALE | 
+  `orientation` | Device orientation | APPETIZE_<wbr>VIEWING_<wbr>URL_<wbr>GENERATOR_<wbr>ORIENTATION | `portrait`
+  `language` | Device language in ISO 639-1 language code, e.g. 'de' | APPETIZE_<wbr>VIEWING_<wbr>URL_<wbr>GENERATOR_<wbr>LANGUAGE | 
+  `color` | Color of the device | APPETIZE_<wbr>VIEWING_<wbr>URL_<wbr>GENERATOR_<wbr>COLOR | `black`
+  `launch_url` | Specify a deep link to open when your app is launched | APPETIZE_<wbr>VIEWING_<wbr>URL_<wbr>GENERATOR_<wbr>LAUNCH_<wbr>URL | 
+  `os_version` | The operating system version on which to run your app, e.g. 10.3, 8.0 | APPETIZE_<wbr>VIEWING_<wbr>URL_<wbr>GENERATOR_<wbr>OS_<wbr>VERSION | 
+  `params` | Specify params value to be passed to Appetize | APPETIZE_<wbr>VIEWING_<wbr>URL_<wbr>GENERATOR_<wbr>PARAMS | 
+  `proxy` | Specify a HTTP proxy to be passed to Appetize | APPETIZE_<wbr>VIEWING_<wbr>URL_<wbr>GENERATOR_<wbr>PROXY | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

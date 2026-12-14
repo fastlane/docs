@@ -22,7 +22,7 @@ Returns | An URI to obtain publishing rights for custom apps on Managed Play Sto
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 get_managed_play_store_publishing_rights(
@@ -38,10 +38,10 @@ get_managed_play_store_publishing_rights(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `json_key` | The path to a file containing service account JSON, used to authenticate with Google | [*](#parameters-legend-dynamic)
-  `json_key_data` | The raw service account JSON data used to authenticate with Google | [*](#parameters-legend-dynamic)
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `json_key` | The path to a file containing service account JSON, used to authenticate with Google | SUPPLY_<wbr>JSON_<wbr>KEY | [*](#parameters-legend-dynamic)
+  `json_key_data` | The raw service account JSON data used to authenticate with Google | SUPPLY_<wbr>JSON_<wbr>KEY_<wbr>DATA | [*](#parameters-legend-dynamic)
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

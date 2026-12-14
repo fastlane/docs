@@ -21,7 +21,7 @@ Author | @hjanuschka
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 rsync(
@@ -36,11 +36,11 @@ rsync(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `extra` | Port | `-av`
-  `source` | source file/folder | 
-  `destination` | destination file/folder | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `extra` | Port | FL_<wbr>RSYNC_<wbr>EXTRA | `-av`
+  `source` | source file/folder | FL_<wbr>RSYNC_<wbr>SRC | 
+  `destination` | destination file/folder | FL_<wbr>RSYNC_<wbr>DST | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -28,7 +28,7 @@ Author | @milch, @KrauseFx
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 before_all do
@@ -43,10 +43,10 @@ end
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `no_update` | Don't update during this run. This is used internally | `false`
-  `nightly` | **DEPRECATED!** Nightly builds are no longer being made available - Opt-in to install and use nightly fastlane builds | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `no_update` | Don't update during this run. This is used internally | FL_<wbr>NO_<wbr>UPDATE | `false`
+  `nightly` | **DEPRECATED!** Nightly builds are no longer being made available - Opt-in to install and use nightly fastlane builds | FL_<wbr>UPDATE_<wbr>FASTLANE_<wbr>NIGHTLY | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

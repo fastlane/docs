@@ -21,7 +21,7 @@ Author | @gin0606
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 backup_file(path: "/path/to/file")
@@ -33,9 +33,9 @@ backup_file(path: "/path/to/file")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `path` | Path to the file you want to backup | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `path` | Path to the file you want to backup |  | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

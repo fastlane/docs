@@ -21,7 +21,7 @@ Author | @KrauseFx, @JaviSoto
 
 
 
-## 3 Examples
+## Examples {#examples}
 
 ```ruby
 git_pull
@@ -41,10 +41,10 @@ git_pull(rebase: true) # use --rebase with pull
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `only_tags` | Simply pull the tags, and not bring new commits to the current branch from the remote | `false`
-  `rebase` | Rebase on top of the remote branch instead of merge | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `only_tags` | Simply pull the tags, and not bring new commits to the current branch from the remote |  | `false`
+  `rebase` | Rebase on top of the remote branch instead of merge |  | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

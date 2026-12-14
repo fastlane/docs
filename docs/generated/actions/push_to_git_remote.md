@@ -21,7 +21,7 @@ Author | @lmirosevic
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 push_to_git_remote # simple version. Pushes the current branch and all local tags to "origin" remote
@@ -46,17 +46,17 @@ push_to_git_remote(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `local_branch` | The local branch to push from. Defaults to the current branch | [*](#parameters-legend-dynamic)
-  `remote_branch` | The remote branch to push to. Defaults to the local branch | [*](#parameters-legend-dynamic)
-  `force` | Force push to remote | `false`
-  `force_with_lease` | Force push with lease to remote | `false`
-  `tags` | Whether tags are pushed to remote | `true`
-  `remote` | The remote to push to | `origin`
-  `no_verify` | Whether or not to use --no-verify | `false`
-  `set_upstream` | Whether or not to use --set-upstream | `false`
-  `push_options` | Array of strings to be passed using the '--push-option' option | `[]`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `local_branch` | The local branch to push from. Defaults to the current branch | FL_<wbr>GIT_<wbr>PUSH_<wbr>LOCAL_<wbr>BRANCH | [*](#parameters-legend-dynamic)
+  `remote_branch` | The remote branch to push to. Defaults to the local branch | FL_<wbr>GIT_<wbr>PUSH_<wbr>REMOTE_<wbr>BRANCH | [*](#parameters-legend-dynamic)
+  `force` | Force push to remote | FL_<wbr>PUSH_<wbr>GIT_<wbr>FORCE | `false`
+  `force_with_lease` | Force push with lease to remote | FL_<wbr>PUSH_<wbr>GIT_<wbr>FORCE_<wbr>WITH_<wbr>LEASE | `false`
+  `tags` | Whether tags are pushed to remote | FL_<wbr>PUSH_<wbr>GIT_<wbr>TAGS | `true`
+  `remote` | The remote to push to | FL_<wbr>GIT_<wbr>PUSH_<wbr>REMOTE | `origin`
+  `no_verify` | Whether or not to use --no-verify | FL_<wbr>GIT_<wbr>PUSH_<wbr>USE_<wbr>NO_<wbr>VERIFY | `false`
+  `set_upstream` | Whether or not to use --set-upstream | FL_<wbr>GIT_<wbr>PUSH_<wbr>USE_<wbr>SET_<wbr>UPSTREAM | `false`
+  `push_options` | Array of strings to be passed using the '--push-option' option | FL_<wbr>GIT_<wbr>PUSH_<wbr>PUSH_<wbr>OPTION | `[]`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

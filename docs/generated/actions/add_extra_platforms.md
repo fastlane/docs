@@ -21,7 +21,7 @@ Author | @lacostej
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 add_extra_platforms(
@@ -35,9 +35,9 @@ add_extra_platforms(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `platforms` | The optional extra platforms to support | `''`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `platforms` | The optional extra platforms to support |  | `''`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

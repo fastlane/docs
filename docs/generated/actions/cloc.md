@@ -21,7 +21,7 @@ Author | @intere
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 cloc(
@@ -37,13 +37,13 @@ cloc(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `binary_path` | Where the cloc binary lives on your system (full path including 'cloc') | `/usr/local/bin/cloc`
-  `exclude_dir` | Comma separated list of directories to exclude | 
-  `output_directory` | Where to put the generated report file | `build`
-  `source_directory` | Where to look for the source code (relative to the project root folder) | `''`
-  `xml` | Should we generate an XML File (if false, it will generate a plain text file)? | `true`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `binary_path` | Where the cloc binary lives on your system (full path including 'cloc') | FL_<wbr>CLOC_<wbr>BINARY_<wbr>PATH | `/usr/local/bin/cloc`
+  `exclude_dir` | Comma separated list of directories to exclude | FL_<wbr>CLOC_<wbr>EXCLUDE_<wbr>DIR | 
+  `output_directory` | Where to put the generated report file | FL_<wbr>CLOC_<wbr>OUTPUT_<wbr>DIRECTORY | `build`
+  `source_directory` | Where to look for the source code (relative to the project root folder) | FL_<wbr>CLOC_<wbr>SOURCE_<wbr>DIRECTORY | `''`
+  `xml` | Should we generate an XML File (if false, it will generate a plain text file)? | FL_<wbr>CLOC_<wbr>XML | `true`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

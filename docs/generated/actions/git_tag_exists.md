@@ -22,7 +22,7 @@ Returns | Boolean value whether the tag exists or not
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 if git_tag_exists(tag: "1.1.0")
@@ -36,11 +36,11 @@ end
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `tag` | The tag name that should be checked | 
-  `remote` | Whether to check remote. Defaults to `false` | `false`
-  `remote_name` | The remote to check. Defaults to `origin` | `origin`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `tag` | The tag name that should be checked |  | 
+  `remote` | Whether to check remote. Defaults to `false` |  | `false`
+  `remote_name` | The remote to check. Defaults to `origin` |  | `origin`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

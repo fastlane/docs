@@ -21,7 +21,7 @@ Author | @hjanuschka
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 scp(
@@ -51,14 +51,14 @@ scp(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `username` | Username | 
-  `password` | Password | 
-  `host` | Hostname | 
-  `port` | Port | `22`
-  `upload` | Upload | 
-  `download` | Download | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `username` | Username | FL_<wbr>SSH_<wbr>USERNAME | 
+  `password` | Password | FL_<wbr>SSH_<wbr>PASSWORD | 
+  `host` | Hostname | FL_<wbr>SSH_<wbr>HOST | 
+  `port` | Port | FL_<wbr>SSH_<wbr>PORT | `22`
+  `upload` | Upload | FL_<wbr>SCP_<wbr>UPLOAD | 
+  `download` | Download | FL_<wbr>SCP_<wbr>DOWNLOAD | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

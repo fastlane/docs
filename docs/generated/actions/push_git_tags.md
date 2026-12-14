@@ -21,7 +21,7 @@ Author | @vittoriom
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 push_git_tags
@@ -33,11 +33,11 @@ push_git_tags
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `force` | Force push to remote | `false`
-  `remote` | The remote to push tags to | `origin`
-  `tag` | The tag to push to remote | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `force` | Force push to remote | FL_<wbr>PUSH_<wbr>GIT_<wbr>FORCE | `false`
+  `remote` | The remote to push tags to | FL_<wbr>GIT_<wbr>PUSH_<wbr>REMOTE | `origin`
+  `tag` | The tag to push to remote | FL_<wbr>GIT_<wbr>PUSH_<wbr>TAG | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

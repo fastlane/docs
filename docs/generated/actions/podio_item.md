@@ -21,7 +21,7 @@ Author | @pprochazka72, @laugejepsen
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 podio_item(
@@ -39,15 +39,15 @@ podio_item(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `client_id` | Client ID for Podio API (see https://developers.podio.com/api-key) | 
-  `client_secret` | Client secret for Podio API (see https://developers.podio.com/api-key) | 
-  `app_id` | App ID of the app you intend to authenticate with (see https://developers.podio.com/authentication/app_auth) | 
-  `app_token` | App token of the app you intend to authenticate with (see https://developers.podio.com/authentication/app_auth) | 
-  `identifying_field` | String specifying the field key used for identification of an item | 
-  `identifying_value` | String uniquely specifying an item within the app | 
-  `other_fields` | Dictionary of your app fields. Podio supports several field types, see https://developers.podio.com/doc/items | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `client_id` | Client ID for Podio API (see https://developers.podio.com/api-key) | PODIO_<wbr>ITEM_<wbr>CLIENT_<wbr>ID | 
+  `client_secret` | Client secret for Podio API (see https://developers.podio.com/api-key) | PODIO_<wbr>ITEM_<wbr>CLIENT_<wbr>SECRET | 
+  `app_id` | App ID of the app you intend to authenticate with (see https://developers.podio.com/authentication/app_auth) | PODIO_<wbr>ITEM_<wbr>APP_<wbr>ID | 
+  `app_token` | App token of the app you intend to authenticate with (see https://developers.podio.com/authentication/app_auth) | PODIO_<wbr>ITEM_<wbr>APP_<wbr>TOKEN | 
+  `identifying_field` | String specifying the field key used for identification of an item | PODIO_<wbr>ITEM_<wbr>IDENTIFYING_<wbr>FIELD | 
+  `identifying_value` | String uniquely specifying an item within the app |  | 
+  `other_fields` | Dictionary of your app fields. Podio supports several field types, see https://developers.podio.com/doc/items |  | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

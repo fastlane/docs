@@ -21,7 +21,7 @@ Author | @vpolouchkine
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 ifttt(
@@ -39,13 +39,13 @@ ifttt(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `api_key` | API key | 
-  `event_name` | The name of the event that will be triggered | 
-  `value1` | Extra data sent with the event | 
-  `value2` | Extra data sent with the event | 
-  `value3` | Extra data sent with the event | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `api_key` | API key | IFTTT_<wbr>API_<wbr>KEY | 
+  `event_name` | The name of the event that will be triggered | IFTTT_<wbr>EVENT_<wbr>NAME | 
+  `value1` | Extra data sent with the event | IFTTT_<wbr>VALUE1 | 
+  `value2` | Extra data sent with the event | IFTTT_<wbr>VALUE2 | 
+  `value3` | Extra data sent with the event | IFTTT_<wbr>VALUE3 | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

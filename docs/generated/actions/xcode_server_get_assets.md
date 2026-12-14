@@ -21,7 +21,7 @@ Author | @czechboy0
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 xcode_server_get_assets(
@@ -36,16 +36,16 @@ xcode_server_get_assets(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `host` | IP Address/Hostname of Xcode Server | 
-  `bot_name` | Name of the Bot to pull assets from | 
-  `integration_number` | Optionally you can override which integration's assets should be downloaded. If not provided, the latest integration is used | 
-  `username` | Username for your Xcode Server | `''`
-  `password` | Password for your Xcode Server | `''`
-  `target_folder` | Relative path to a folder into which to download assets | `./xcs_assets`
-  `keep_all_assets` | Whether to keep all assets or let the script delete everything except for the .xcarchive | `false`
-  `trust_self_signed_certs` | Whether to trust self-signed certs on your Xcode Server | `true`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `host` | IP Address/Hostname of Xcode Server | FL_<wbr>XCODE_<wbr>SERVER_<wbr>GET_<wbr>ASSETS_<wbr>HOST | 
+  `bot_name` | Name of the Bot to pull assets from | FL_<wbr>XCODE_<wbr>SERVER_<wbr>GET_<wbr>ASSETS_<wbr>BOT_<wbr>NAME | 
+  `integration_number` | Optionally you can override which integration's assets should be downloaded. If not provided, the latest integration is used | FL_<wbr>XCODE_<wbr>SERVER_<wbr>GET_<wbr>ASSETS_<wbr>INTEGRATION_<wbr>NUMBER | 
+  `username` | Username for your Xcode Server | FL_<wbr>XCODE_<wbr>SERVER_<wbr>GET_<wbr>ASSETS_<wbr>USERNAME | `''`
+  `password` | Password for your Xcode Server | FL_<wbr>XCODE_<wbr>SERVER_<wbr>GET_<wbr>ASSETS_<wbr>PASSWORD | `''`
+  `target_folder` | Relative path to a folder into which to download assets | FL_<wbr>XCODE_<wbr>SERVER_<wbr>GET_<wbr>ASSETS_<wbr>TARGET_<wbr>FOLDER | `./xcs_assets`
+  `keep_all_assets` | Whether to keep all assets or let the script delete everything except for the .xcarchive | FL_<wbr>XCODE_<wbr>SERVER_<wbr>GET_<wbr>ASSETS_<wbr>KEEP_<wbr>ALL_<wbr>ASSETS | `false`
+  `trust_self_signed_certs` | Whether to trust self-signed certs on your Xcode Server | FL_<wbr>XCODE_<wbr>SERVER_<wbr>GET_<wbr>ASSETS_<wbr>TRUST_<wbr>SELF_<wbr>SIGNED_<wbr>CERTS | `true`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

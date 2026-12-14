@@ -21,7 +21,7 @@ Author | @Liquidsoul, @joshdholtz
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 version = get_version_number(xcodeproj: "Project.xcodeproj")
@@ -40,11 +40,11 @@ version = get_version_number(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `xcodeproj` | Path to the Xcode project to read version number from, or its containing directory, optional. If omitted, or if a directory is passed instead, it will use the first Xcode project found within the given directory, or the project root directory if none is passed | 
-  `target` | Target name, optional. Will be needed if you have more than one non-test target to avoid being prompted to select one | 
-  `configuration` | Configuration name, optional. Will be needed if you have altered the configurations from the default or your version number depends on the configuration selected | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `xcodeproj` | Path to the Xcode project to read version number from, or its containing directory, optional. If omitted, or if a directory is passed instead, it will use the first Xcode project found within the given directory, or the project root directory if none is passed | FL_<wbr>VERSION_<wbr>NUMBER_<wbr>PROJECT | 
+  `target` | Target name, optional. Will be needed if you have more than one non-test target to avoid being prompted to select one | FL_<wbr>VERSION_<wbr>NUMBER_<wbr>TARGET | 
+  `configuration` | Configuration name, optional. Will be needed if you have altered the configurations from the default or your version number depends on the configuration selected | FL_<wbr>VERSION_<wbr>NUMBER_<wbr>CONFIGURATION | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

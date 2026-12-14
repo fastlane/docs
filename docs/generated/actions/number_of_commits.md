@@ -22,7 +22,7 @@ Returns | The total number of all commits in current git branch
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 increment_build_number(build_number: number_of_commits)
@@ -39,9 +39,9 @@ increment_build_number(build_number: build_number)
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `all` | Returns number of all commits instead of current branch | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `all` | Returns number of all commits instead of current branch | FL_<wbr>NUMBER_<wbr>OF_<wbr>COMMITS_<wbr>ALL | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

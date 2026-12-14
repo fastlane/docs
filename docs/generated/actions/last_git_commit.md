@@ -22,7 +22,7 @@ Returns | Returns the following dict: {commit_hash: "commit hash", abbreviated_c
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 commit = last_git_commit

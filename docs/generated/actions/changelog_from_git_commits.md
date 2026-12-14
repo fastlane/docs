@@ -22,7 +22,7 @@ Returns | Returns a String containing your formatted git commits
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 changelog_from_git_commits
@@ -45,21 +45,21 @@ changelog_from_git_commits(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `between` | Array containing two Git revision values between which to collect messages, you mustn't use it with :commits_count key at the same time | 
-  `commits_count` | Number of commits to include in changelog, you mustn't use it with :between key at the same time | 
-  `path` | Path of the git repository | `./`
-  `pretty` | The format applied to each commit while generating the collected value | `%B`
-  `matching_pattern` | A regexp pattern to filter only the commits matching the pattern | 
-  `date_format` | The date format applied to each commit while generating the collected value | 
-  `ancestry_path` | Whether or not to use ancestry-path param | `false`
-  `tag_match_pattern` | A glob(7) pattern to match against when finding the last git tag | 
-  `match_lightweight_tag` | Whether or not to match a lightweight tag when searching for the last one | `true`
-  `quiet` | Whether or not to disable changelog output | `false`
-  `include_merges` | **DEPRECATED!** Use `:merge_commit_filtering` instead - Whether or not to include any commits that are merges | 
-  `merge_commit_filtering` | Controls inclusion of merge commits when collecting the changelog. Valid values: 'include_merges', 'exclude_merges', 'only_include_merges' | `include_merges`
-  `app_path` | Scopes the changelog to a specific subdirectory of the repository | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `between` | Array containing two Git revision values between which to collect messages, you mustn't use it with :commits_count key at the same time | FL_<wbr>CHANGELOG_<wbr>FROM_<wbr>GIT_<wbr>COMMITS_<wbr>BETWEEN | 
+  `commits_count` | Number of commits to include in changelog, you mustn't use it with :between key at the same time | FL_<wbr>CHANGELOG_<wbr>FROM_<wbr>GIT_<wbr>COMMITS_<wbr>COUNT | 
+  `path` | Path of the git repository | FL_<wbr>CHANGELOG_<wbr>FROM_<wbr>GIT_<wbr>COMMITS_<wbr>PATH | `./`
+  `pretty` | The format applied to each commit while generating the collected value | FL_<wbr>CHANGELOG_<wbr>FROM_<wbr>GIT_<wbr>COMMITS_<wbr>PRETTY | `%B`
+  `matching_pattern` | A regexp pattern to filter only the commits matching the pattern | FL_<wbr>CHANGELOG_<wbr>FROM_<wbr>GIT_<wbr>COMMITS_<wbr>MATCHING_<wbr>PATTERN | 
+  `date_format` | The date format applied to each commit while generating the collected value | FL_<wbr>CHANGELOG_<wbr>FROM_<wbr>GIT_<wbr>COMMITS_<wbr>DATE_<wbr>FORMAT | 
+  `ancestry_path` | Whether or not to use ancestry-path param | FL_<wbr>CHANGELOG_<wbr>FROM_<wbr>GIT_<wbr>COMMITS_<wbr>ANCESTRY_<wbr>PATH | `false`
+  `tag_match_pattern` | A glob(7) pattern to match against when finding the last git tag | FL_<wbr>CHANGELOG_<wbr>FROM_<wbr>GIT_<wbr>COMMITS_<wbr>TAG_<wbr>MATCH_<wbr>PATTERN | 
+  `match_lightweight_tag` | Whether or not to match a lightweight tag when searching for the last one | FL_<wbr>CHANGELOG_<wbr>FROM_<wbr>GIT_<wbr>COMMITS_<wbr>MATCH_<wbr>LIGHTWEIGHT_<wbr>TAG | `true`
+  `quiet` | Whether or not to disable changelog output | FL_<wbr>CHANGELOG_<wbr>FROM_<wbr>GIT_<wbr>COMMITS_<wbr>TAG_<wbr>QUIET | `false`
+  `include_merges` | **DEPRECATED!** Use `:merge_commit_filtering` instead - Whether or not to include any commits that are merges | FL_<wbr>CHANGELOG_<wbr>FROM_<wbr>GIT_<wbr>COMMITS_<wbr>INCLUDE_<wbr>MERGES | 
+  `merge_commit_filtering` | Controls inclusion of merge commits when collecting the changelog. Valid values: 'include_merges', 'exclude_merges', 'only_include_merges' | FL_<wbr>CHANGELOG_<wbr>FROM_<wbr>GIT_<wbr>COMMITS_<wbr>MERGE_<wbr>COMMIT_<wbr>FILTERING | `include_merges`
+  `app_path` | Scopes the changelog to a specific subdirectory of the repository | FL_<wbr>CHANGELOG_<wbr>FROM_<wbr>GIT_<wbr>COMMITS_<wbr>APP_<wbr>PATH | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

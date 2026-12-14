@@ -21,7 +21,7 @@ Author | @lmirosevic
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 dsym_zip
@@ -39,11 +39,11 @@ dsym_zip(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `archive_path` | Path to your xcarchive file. Optional if you use the `xcodebuild` action | [*](#parameters-legend-dynamic)
-  `dsym_path` | Path for generated dsym. Optional, default is your apps root directory | 
-  `all` | Whether or not all dSYM files are to be included. Optional, default is false in which only your app dSYM is included | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `archive_path` | Path to your xcarchive file. Optional if you use the `xcodebuild` action | DSYM_<wbr>ZIP_<wbr>XCARCHIVE_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `dsym_path` | Path for generated dsym. Optional, default is your apps root directory | DSYM_<wbr>ZIP_<wbr>DSYM_<wbr>PATH | 
+  `all` | Whether or not all dSYM files are to be included. Optional, default is false in which only your app dSYM is included | DSYM_<wbr>ZIP_<wbr>ALL | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -26,7 +26,7 @@ Author | @sjrmanning
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 hg_commit_version_bump
@@ -45,13 +45,13 @@ hg_commit_version_bump(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `message` | The commit message when committing the version bump | `Version Bump`
-  `xcodeproj` | The path to your project file (Not the workspace). If you have only one, this is optional | 
-  `force` | Forces the commit, even if other files than the ones containing the version number have been modified | `false`
-  `test_dirty_files` | A list of dirty files passed in for testing | `file1, file2`
-  `test_expected_files` | A list of expected changed files passed in for testing | `file1, file2`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `message` | The commit message when committing the version bump | FL_<wbr>COMMIT_<wbr>BUMP_<wbr>MESSAGE | `Version Bump`
+  `xcodeproj` | The path to your project file (Not the workspace). If you have only one, this is optional | FL_<wbr>BUILD_<wbr>NUMBER_<wbr>PROJECT | 
+  `force` | Forces the commit, even if other files than the ones containing the version number have been modified | FL_<wbr>FORCE_<wbr>COMMIT | `false`
+  `test_dirty_files` | A list of dirty files passed in for testing | FL_<wbr>HG_<wbr>COMMIT_<wbr>TEST_<wbr>DIRTY_<wbr>FILES | `file1, file2`
+  `test_expected_files` | A list of expected changed files passed in for testing | FL_<wbr>HG_<wbr>COMMIT_<wbr>TEST_<wbr>EXP_<wbr>FILES | `file1, file2`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

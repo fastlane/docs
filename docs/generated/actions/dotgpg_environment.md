@@ -21,7 +21,7 @@ Author | @simonlevy5
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 dotgpg_environment(dotgpg_file: './path/to/gpgfile')
@@ -33,9 +33,9 @@ dotgpg_environment(dotgpg_file: './path/to/gpgfile')
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `dotgpg_file` | Path to your gpg file | [*](#parameters-legend-dynamic)
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `dotgpg_file` | Path to your gpg file | DOTGPG_<wbr>FILE | [*](#parameters-legend-dynamic)
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -25,7 +25,7 @@ Author | @mollyIV, @svenmuennich
 
 
 
-## 3 Examples
+## Examples {#examples}
 
 ```ruby
 setup_ci(
@@ -54,13 +54,13 @@ setup_ci(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `force` | Force setup, even if not executed by CI | `false`
-  `provider` | CI provider. If none is set, the provider is detected automatically | 
-  `timeout` | Set a custom timeout in seconds for keychain.  Set `0` if you want to specify 'no time-out' | `3600`
-  `keychain_name` | Set a custom keychain name | `fastlane_tmp_keychain`
-  `set_default_keychain` | Set the temporary keychain as the system default | `true`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `force` | Force setup, even if not executed by CI | FL_<wbr>SETUP_<wbr>CI_<wbr>FORCE | `false`
+  `provider` | CI provider. If none is set, the provider is detected automatically | FL_<wbr>SETUP_<wbr>CI_<wbr>PROVIDER | 
+  `timeout` | Set a custom timeout in seconds for keychain.  Set `0` if you want to specify 'no time-out' | FL_<wbr>SETUP_<wbr>CI_<wbr>TIMEOUT | `3600`
+  `keychain_name` | Set a custom keychain name | FL_<wbr>SETUP_<wbr>CI_<wbr>KEYCHAIN_<wbr>NAME | `fastlane_tmp_keychain`
+  `set_default_keychain` | Set the temporary keychain as the system default | FL_<wbr>SETUP_<wbr>CI_<wbr>SET_<wbr>DEFAULT_<wbr>KEYCHAIN | `true`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

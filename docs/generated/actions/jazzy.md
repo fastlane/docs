@@ -21,7 +21,7 @@ Author | @KrauseFx
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 jazzy
@@ -37,10 +37,10 @@ jazzy(config: ".jazzy.yaml", module_version: "2.1.37")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `config` | Path to jazzy config file | 
-  `module_version` | Version string to use as part of the default docs title and inside the docset | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `config` | Path to jazzy config file | FL_<wbr>JAZZY_<wbr>CONFIG | 
+  `module_version` | Version string to use as part of the default docs title and inside the docset | FL_<wbr>JAZZY_<wbr>MODULE_<wbr>VERSION | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

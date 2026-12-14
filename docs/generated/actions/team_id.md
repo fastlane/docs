@@ -21,7 +21,7 @@ Author | @KrauseFx
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 team_id("Q2CBPK58CA")

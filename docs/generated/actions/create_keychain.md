@@ -21,7 +21,7 @@ Author | @gin0606
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 create_keychain(
@@ -39,18 +39,18 @@ create_keychain(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `name` | Keychain name | 
-  `path` | Path to keychain | 
-  `password` | Password for the keychain | 
-  `default_keychain` | Should the newly created Keychain be the new system default keychain | `false`
-  `unlock` | Unlock keychain after create | `false`
-  `timeout` | timeout interval in seconds. Set `0` if you want to specify "no time-out" | `300`
-  `lock_when_sleeps` | Lock keychain when the system sleeps | `false`
-  `lock_after_timeout` | Lock keychain after timeout interval | `false`
-  `add_to_search_list` | Add keychain to search list | `true`
-  `require_create` | Fail the action if the Keychain already exists | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `name` | Keychain name | KEYCHAIN_<wbr>NAME | 
+  `path` | Path to keychain | KEYCHAIN_<wbr>PATH | 
+  `password` | Password for the keychain | KEYCHAIN_<wbr>PASSWORD | 
+  `default_keychain` | Should the newly created Keychain be the new system default keychain |  | `false`
+  `unlock` | Unlock keychain after create |  | `false`
+  `timeout` | timeout interval in seconds. Set `0` if you want to specify "no time-out" |  | `300`
+  `lock_when_sleeps` | Lock keychain when the system sleeps |  | `false`
+  `lock_after_timeout` | Lock keychain after timeout interval |  | `false`
+  `add_to_search_list` | Add keychain to search list |  | `true`
+  `require_create` | Fail the action if the Keychain already exists |  | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

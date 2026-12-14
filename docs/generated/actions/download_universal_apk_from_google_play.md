@@ -26,16 +26,16 @@ Returns | The path to the downloaded Universal APK. The action will raise an exc
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `package_name` | The package name of the application to use | [*](#parameters-legend-dynamic)
-  `version_code` | The versionCode for which to download the generated APK | [*](#parameters-legend-dynamic)
-  `json_key` | The path to a Google credentials JSON file (Application Default, Workload Identity, or Service Account), used to authenticate with Google | [*](#parameters-legend-dynamic)
-  `json_key_data` | The raw content of a Google credentials JSON file (Application Default, Workload Identity, or Service Account), used to authenticate with Google | [*](#parameters-legend-dynamic)
-  `root_url` | Root URL for the Google Play API. The provided URL will be used for API calls in place of https://www.googleapis.com/ | 
-  `timeout` | Timeout for read, open, and send (in seconds) | `300`
-  `destination` | The path on disk where to download the Generated Universal APK | 
-  `certificate_sha256_hash` | The SHA256 hash of the signing key for which to download the Universal, Code-Signed APK for. Use 'xx:xx:xx:…' format (32 hex bytes separated by colons), as printed by `keytool -list -keystore <keystorefile>`. Only useful to provide if you have multiple signing keys configured on GPC, to specify which generated APK to download | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `package_name` | The package name of the application to use | SUPPLY_<wbr>PACKAGE_<wbr>NAME | [*](#parameters-legend-dynamic)
+  `version_code` | The versionCode for which to download the generated APK | SUPPLY_<wbr>VERSION_<wbr>CODE | [*](#parameters-legend-dynamic)
+  `json_key` | The path to a Google credentials JSON file (Application Default, Workload Identity, or Service Account), used to authenticate with Google | SUPPLY_<wbr>JSON_<wbr>KEY | [*](#parameters-legend-dynamic)
+  `json_key_data` | The raw content of a Google credentials JSON file (Application Default, Workload Identity, or Service Account), used to authenticate with Google | SUPPLY_<wbr>JSON_<wbr>KEY_<wbr>DATA | [*](#parameters-legend-dynamic)
+  `root_url` | Root URL for the Google Play API. The provided URL will be used for API calls in place of https://www.googleapis.com/ | SUPPLY_<wbr>ROOT_<wbr>URL | 
+  `timeout` | Timeout for read, open, and send (in seconds) | SUPPLY_<wbr>TIMEOUT | `300`
+  `destination` | The path on disk where to download the Generated Universal APK | DOWNLOAD_<wbr>UNIVERSAL_<wbr>APK_<wbr>DESTINATION | 
+  `certificate_sha256_hash` | The SHA256 hash of the signing key for which to download the Universal, Code-Signed APK for. Use 'xx:xx:xx:…' format (32 hex bytes separated by colons), as printed by `keytool -list -keystore <keystorefile>`. Only useful to provide if you have multiple signing keys configured on GPC, to specify which generated APK to download | DOWNLOAD_<wbr>UNIVERSAL_<wbr>APK_<wbr>CERTIFICATE_<wbr>SHA256_<wbr>HASH | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

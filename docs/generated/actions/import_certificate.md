@@ -21,7 +21,7 @@ Author | @gin0606
 
 
 
-## 4 Examples
+## Examples {#examples}
 
 ```ruby
 import_certificate(
@@ -60,15 +60,15 @@ import_certificate(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `certificate_path` | Path to certificate | 
-  `certificate_password` | Certificate password | `''`
-  `certificate_format` | Format of the certificate. Check the '-f' switch from 'security import --help' command | 
-  `keychain_name` | Keychain the items should be imported to | 
-  `keychain_path` | Path to the Keychain file to which the items should be imported | 
-  `keychain_password` | The password for the keychain. Note that for the login keychain this is your user's password | 
-  `log_output` | If output should be logged to the console | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `certificate_path` | Path to certificate |  | 
+  `certificate_password` | Certificate password |  | `''`
+  `certificate_format` | Format of the certificate. Check the '-f' switch from 'security import --help' command |  | 
+  `keychain_name` | Keychain the items should be imported to | KEYCHAIN_<wbr>NAME | 
+  `keychain_path` | Path to the Keychain file to which the items should be imported | KEYCHAIN_<wbr>PATH | 
+  `keychain_password` | The password for the keychain. Note that for the login keychain this is your user's password | FL_<wbr>IMPORT_<wbr>CERT_<wbr>KEYCHAIN_<wbr>PASSWORD | 
+  `log_output` | If output should be logged to the console |  | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

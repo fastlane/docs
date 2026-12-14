@@ -16,12 +16,12 @@ Display a macOS notification with custom message and title
 
 notification ||
 ---|---
-Supported platforms | ios, android, mac
+Supported platforms | 
 Author | @champo, @cbowns, @KrauseFx, @amarcadet, @dusek
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 notification(subtitle: "Finished Building", message: "Ready to upload...")
@@ -33,17 +33,17 @@ notification(subtitle: "Finished Building", message: "Ready to upload...")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `title` | The title to display in the notification | `fastlane`
-  `subtitle` | A subtitle to display in the notification | 
-  `message` | The message to display in the notification | 
-  `sound` | The name of a sound to play when the notification appears (names are listed in Sound Preferences) | 
-  `activate` | Bundle identifier of application to be opened when the notification is clicked | 
-  `app_icon` | **DEPRECATED!** The URL of an image to display instead of the application icon | 
-  `content_image` | The local path of an image to display attached to the notification (Mavericks+) | 
-  `open` | URL of the resource to be opened when the notification is clicked | 
-  `execute` | Shell command to run when the notification is clicked | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `title` | The title to display in the notification |  | `fastlane`
+  `subtitle` | A subtitle to display in the notification |  | 
+  `message` | The message to display in the notification |  | 
+  `sound` | The name of a sound to play when the notification appears (names are listed in Sound Preferences) |  | 
+  `activate` | Bundle identifier of application to be opened when the notification is clicked |  | 
+  `app_icon` | **DEPRECATED!** The URL of an image to display instead of the application icon |  | 
+  `content_image` | The local path of an image to display attached to the notification (Mavericks+) |  | 
+  `open` | URL of the resource to be opened when the notification is clicked |  | 
+  `execute` | Shell command to run when the notification is clicked |  | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

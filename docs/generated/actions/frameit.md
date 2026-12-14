@@ -140,7 +140,7 @@ The general parameters are defined in the `default` key and can be:
 
 | Key | Description | Default value |
 |-----|-------------|---------------|
-| `background` | The background that should be used for the framed screenshot. Specify the (relative) path to the image file (e.g. `*.jpg`). This parameter is mandatory. | NA |
+| `background` | The background that should be used for the framed screenshot. Specify the (relative) path to the image file (e.g. `*.jpg`), or, except on the Mac, a color or gradient for ImageMagick to draw: `xc:#03A9F4`, `gradient:#03A9F4-#0277BD` or `radial-gradient:#03A9F4-#0277BD`. This parameter is mandatory. | NA |
 | `keyword` | An object that contains up to 3 keys to describe the optional keyword. See [table](#keyword-and-title-parameters) below. | NA |
 | `title` | An object that contains up to 3 keys to describe the mandatory title. See [table](#keyword-and-title-parameters) below. | NA |
 | `stack_title` | Specifies whether _frameit_ should display the keyword above the title when both keyword and title are defined. If it is false, the title and keyword will be displayed side by side when both keyword and title are defined. | `false` |
@@ -150,9 +150,9 @@ The general parameters are defined in the `default` key and can be:
 | `interline_spacing` | Specifies whether _frameit_ should add or subtract this many pixels between the individual lines of text. This only applies to a multi-line `title` and/or `keyword` to expand or squash together the individual lines of text. | `0` |
 | `font_scale_factor` | Specifies whether _frameit_ should increase or decrease the font size of the text. Is ignored for `keyword` or `title`, if `font_size` is specified. | `0.1` |
 | `frame` | Overrides the color of the frame to be used, e.g. `BLACK`, `WHITE`, `SILVER`, `SPACE_GRAY` or `GRAPHITE`. The available colors for each device are in [frameit-frames](https://github.com/fastlane/frameit-frames/tree/gh-pages/latest), written in upper case with underscores (e.g. `Sierra Blue` is `SIERRA_BLUE`). If the device has no frame in that color, its default color is used. | NA |
-| `title_min_height` | Specifies a height always reserved for the title. Value can be a percentage of the height or an absolute value. The device will be placed below (or above) this area. Convenient to ensure the device top (or bottom) will be consistently placed at the same height on the different screenshots. | NA |
+| `title_min_height` | Specifies a height always reserved for the title. Value can be an absolute value in pixels or a percentage, e.g. `"35%"`. The device will be placed below (or above) this area, or below the text if the text needs more space, so it must be larger than the text's height to have an effect. Convenient to ensure the device top (or bottom) will be consistently placed at the same height on the different screenshots. <br> **Note:** The percentage is calculated from the smallest image dimension (height or width). | NA |
 | `use_platform` | Overrides the platform used for the screenshot. Valid values are `IOS`, `ANDROID` and `ANY`. | `IOS` |
-| `force_device_type` | Forces a specific device. Valid values are: Google Pixel 3, Google Pixel 3 XL, Google Pixel 4, Google Pixel 4 XL, Google Pixel 5, HTC One A9, HTC One M8, Huawei P8, Motorola Moto E, Motorola Moto G, Nexus 4, Nexus 5X, Nexus 6P, Nexus 9, Samsung Galaxy Grand Prime, Samsung Galaxy Note 5, Samsung Galaxy Note 10, Samsung Galaxy Note 10+, Samsung Galaxy S Duos, Samsung Galaxy S3, Samsung Galaxy S5, Samsung Galaxy S7, Samsung Galaxy S8, Samsung Galaxy S9, Samsung Galaxy S10, Samsung Galaxy S10+, Xiaomi Mi Mix Alpha, Surface Pro X, iPhone 5s, iPhone 5c, iPhone SE, iPhone 6s, iPhone 6s Plus, iPhone 7, iPhone 7 Plus, iPhone 8, iPhone 8 Plus, iPhone X, iPhone XS, iPhone XR, iPhone XS Max, iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 12 Mini, iPhone 13, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 13 Mini, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPad 10.2, iPad Air 2, iPad Air (2019), iPad Mini 4, iPad Mini (2019), iPad Pro, iPad Pro (12.9-inch) (3rd generation), iPad Pro (12.9-inch) (4th generation), iPad Pro (10.5-inch), iPad Pro (11-inch), MacBook | NA |
+| `force_device_type` | Forces a specific device. Valid values are: Google Pixel 3, Google Pixel 3 XL, Google Pixel 4, Google Pixel 4 XL, Google Pixel 5, HTC One A9, HTC One M8, Huawei P8, iPad 10.2, iPad Air (2019), iPad Air 2, iPad Mini (2019), iPad Mini 4, iPad Pro, iPad Pro (10.5-inch), iPad Pro (11-inch), iPad Pro (12.9-inch) (3rd generation), iPad Pro (12.9-inch) (4th generation), iPad Pro 13-inch (M5), iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max, iPhone 12, iPhone 12 Mini, iPhone 12 Pro, iPhone 12 Pro Max, iPhone 13, iPhone 13 Mini, iPhone 13 Pro, iPhone 13 Pro Max, iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max, iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 5c, iPhone 5s, iPhone 6s, iPhone 6s Plus, iPhone 7, iPhone 7 Plus, iPhone 8, iPhone 8 Plus, iPhone Duo Inner, iPhone Duo Outer, iPhone SE, iPhone X, iPhone XR, iPhone XS, iPhone XS Max, MacBook, Motorola Moto E, Motorola Moto G, Nexus 4, Nexus 5X, Nexus 6P, Nexus 9, Samsung Galaxy Grand Prime, Samsung Galaxy Note 10, Samsung Galaxy Note 10+, Samsung Galaxy Note 5, Samsung Galaxy S Duos, Samsung Galaxy S10, Samsung Galaxy S10+, Samsung Galaxy S3, Samsung Galaxy S5, Samsung Galaxy S7, Samsung Galaxy S8, Samsung Galaxy S9, Surface Pro X, Xiaomi Mi Mix Alpha | NA |
 
 ### Specific parameters
 
@@ -339,6 +339,14 @@ Check out [_snapshot_](https://docs.fastlane.tools/actions/snapshot/) to automat
 
 Framing screenshots is a slow operation. In case you need to resume framing, or just frame a couple updated screenshots again, you can rely on the `--resume` flag. Only screenshots which have not been framed yet – or for which there isn't an up-to-date framed image – will be framed. This feature uses the file modification dates and will reframe screenshots if the screenshot is newer than the framed file.
 
+To frame several screenshots at the same time, pass `--concurrent_workers`, e.g. `--concurrent_workers 4`. In a `Fastfile`, use one worker per CPU with:
+
+```ruby
+frame_screenshots(concurrent_workers: Etc.nprocessors)
+```
+
+More workers than CPUs don't frame faster, and each one uses several hundred MB of memory.
+
 ## Upload screenshots
 
 Use [_deliver_](https://docs.fastlane.tools/actions/deliver/) to upload iOS screenshots to App Store Connect, or [_supply_](https://docs.fastlane.tools/actions/supply/) to upload Android screenshots to Play Store completely automatically 🚀
@@ -388,7 +396,7 @@ Author | @KrauseFx
 
 
 
-## 6 Examples
+## Examples {#examples}
 
 ```ruby
 frame_screenshots
@@ -414,31 +422,36 @@ frame_screenshots(path: "/screenshots")
 frame_screenshots(rose_gold: true)
 ```
 
+```ruby
+frame_screenshots(concurrent_workers: Etc.nprocessors) # one worker per CPU
+```
+
 
 
 
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `white` | Use white device frames | 
-  `silver` | Use white device frames. Alias for :white | 
-  `rose_gold` | Use rose gold device frames. Alias for :rose_gold | 
-  `gold` | Use gold device frames. Alias for :gold | 
-  `force_device_type` | Forces a given device type, useful for Mac screenshots, as their sizes vary | 
-  `use_legacy_iphone5s` | Use iPhone 5s instead of iPhone SE frames | `false`
-  `use_legacy_iphone6s` | Use iPhone 6s frames instead of iPhone 7 frames | `false`
-  `use_legacy_iphone7` | Use iPhone 7 frames instead of iPhone 8 frames | `false`
-  `use_legacy_iphonex` | Use iPhone X instead of iPhone XS frames | `false`
-  `use_legacy_iphonexr` | Use iPhone XR instead of iPhone 11 frames | `false`
-  `use_legacy_iphonexs` | Use iPhone XS instead of iPhone 11 Pro frames | `false`
-  `use_legacy_iphonexsmax` | Use iPhone XS Max instead of iPhone 11 Pro Max frames | `false`
-  `force_orientation_block` | [Advanced] A block to customize your screenshots' device orientation | [*](#parameters-legend-dynamic)
-  `debug_mode` | Output debug information in framed screenshots | `false`
-  `resume` | Resume frameit instead of reprocessing all screenshots | `false`
-  `use_platform` | Choose a platform, the valid options are IOS, ANDROID and ANY (default is either general platform defined in the fastfile or IOS to ensure backward compatibility) | [*](#parameters-legend-dynamic)
-  `path` | The path to the directory containing the screenshots | [*](#parameters-legend-dynamic)
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `white` | Use white device frames | FRAMEIT_<wbr>WHITE_<wbr>FRAME | 
+  `silver` | Use white device frames. Alias for :white | FRAMEIT_<wbr>SILVER_<wbr>FRAME | 
+  `rose_gold` | Use rose gold device frames. Alias for :rose_gold | FRAMEIT_<wbr>ROSE_<wbr>GOLD_<wbr>FRAME | 
+  `gold` | Use gold device frames. Alias for :gold | FRAMEIT_<wbr>GOLD_<wbr>FRAME | 
+  `force_device_type` | Forces a given device type, useful for Mac screenshots, as their sizes vary | FRAMEIT_<wbr>FORCE_<wbr>DEVICE_<wbr>TYPE | 
+  `use_legacy_iphone5s` | Use iPhone 5s instead of iPhone SE frames | FRAMEIT_<wbr>USE_<wbr>LEGACY_<wbr>IPHONE_<wbr>5_<wbr>S | `false`
+  `use_legacy_iphone6s` | Use iPhone 6s frames instead of iPhone 7 frames | FRAMEIT_<wbr>USE_<wbr>LEGACY_<wbr>IPHONE_<wbr>6_<wbr>S | `false`
+  `use_legacy_iphone7` | Use iPhone 7 frames instead of iPhone 8 frames | FRAMEIT_<wbr>USE_<wbr>LEGACY_<wbr>IPHONE_<wbr>7 | `false`
+  `use_legacy_iphonex` | Use iPhone X instead of iPhone XS frames | FRAMEIT_<wbr>USE_<wbr>LEGACY_<wbr>IPHONE_<wbr>X | `false`
+  `use_legacy_iphonexr` | Use iPhone XR instead of iPhone 11 frames | FRAMEIT_<wbr>USE_<wbr>LEGACY_<wbr>IPHONE_<wbr>XR | `false`
+  `use_legacy_iphonexs` | Use iPhone XS instead of iPhone 11 Pro frames | FRAMEIT_<wbr>USE_<wbr>LEGACY_<wbr>IPHONE_<wbr>XS | `false`
+  `use_legacy_iphonexsmax` | Use iPhone XS Max instead of iPhone 11 Pro Max frames | FRAMEIT_<wbr>USE_<wbr>LEGACY_<wbr>IPHONE_<wbr>XS_<wbr>MAX | `false`
+  `force_orientation_block` | [Advanced] A block to customize your screenshots' device orientation |  | [*](#parameters-legend-dynamic)
+  `debug_mode` | Output debug information in framed screenshots | FRAMEIT_<wbr>DEBUG_<wbr>MODE | `false`
+  `resume` | Resume frameit instead of reprocessing all screenshots | FRAMEIT_<wbr>RESUME | `false`
+  `concurrent_workers` | How many screenshots to frame at the same time. In a Fastfile, Etc.nprocessors uses one per CPU | FRAMEIT_<wbr>CONCURRENT_<wbr>WORKERS | `1`
+  `use_platform` | Choose a platform, the valid options are IOS, ANDROID and ANY (default is either general platform defined in the fastfile or IOS to ensure backward compatibility) | FRAMEIT_<wbr>USE_<wbr>PLATFORM | [*](#parameters-legend-dynamic)
+  `path` | The path to the directory containing the screenshots | FRAMEIT_<wbr>SCREENSHOTS_<wbr>PATH | [*](#parameters-legend-dynamic)
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

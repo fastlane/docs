@@ -21,7 +21,7 @@ Author | @lacostej
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 import_from_gem(
@@ -42,10 +42,10 @@ import_from_gem(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `gem_name` | The gem to import the Fastfiles and actions from | 
-  `paths` | The path(s) of the Fastfiles in the gem, as glob patterns | `["fastlane/Fastfile*"]`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `gem_name` | The gem to import the Fastfiles and actions from |  | 
+  `paths` | The path(s) of the Fastfiles in the gem, as glob patterns |  | `["fastlane/Fastfile*"]`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

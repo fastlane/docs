@@ -21,7 +21,7 @@ Author | @rishabhtayal
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 ensure_bundle_exec

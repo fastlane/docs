@@ -21,7 +21,7 @@ Author | @thiagolioy
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 lcov(
@@ -37,12 +37,12 @@ lcov(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `project_name` | Name of the project | 
-  `scheme` | Scheme of the project | 
-  `arch` | The build arch where will search .gcda files | `i386`
-  `output_dir` | The output directory that coverage data will be stored. If not passed will use coverage_reports as default value | `coverage_reports`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `project_name` | Name of the project | FL_<wbr>LCOV_<wbr>PROJECT_<wbr>NAME | 
+  `scheme` | Scheme of the project | FL_<wbr>LCOV_<wbr>SCHEME | 
+  `arch` | The build arch where will search .gcda files | FL_<wbr>LCOV_<wbr>ARCH | `i386`
+  `output_dir` | The output directory that coverage data will be stored. If not passed will use coverage_reports as default value | FL_<wbr>LCOV_<wbr>OUTPUT_<wbr>DIR | `coverage_reports`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

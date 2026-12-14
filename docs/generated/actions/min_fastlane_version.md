@@ -21,7 +21,7 @@ Author | @KrauseFx
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 min_fastlane_version("1.50.0")

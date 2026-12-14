@@ -21,7 +21,7 @@ Author | @danramteke
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 reset_simulator_contents
@@ -37,10 +37,10 @@ reset_simulator_contents(os_versions: ["10.3.1","12.2"])
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `ios` | **DEPRECATED!** Use `:os_versions` instead - Which OS versions of Simulators you want to reset content and settings, this does not remove/recreate the simulators | 
-  `os_versions` | Which OS versions of Simulators you want to reset content and settings, this does not remove/recreate the simulators | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `ios` | **DEPRECATED!** Use `:os_versions` instead - Which OS versions of Simulators you want to reset content and settings, this does not remove/recreate the simulators | FASTLANE_<wbr>RESET_<wbr>SIMULATOR_<wbr>VERSIONS | 
+  `os_versions` | Which OS versions of Simulators you want to reset content and settings, this does not remove/recreate the simulators | FASTLANE_<wbr>RESET_<wbr>SIMULATOR_<wbr>OS_<wbr>VERSIONS | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

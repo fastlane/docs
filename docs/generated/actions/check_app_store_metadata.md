@@ -126,7 +126,7 @@ Returns | true if precheck passes, else, false
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 check_app_store_metadata(
@@ -145,28 +145,28 @@ precheck   # alias for "check_app_store_metadata"
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | 
-  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) | 
-  `app_identifier` | The bundle identifier of your app | [*](#parameters-legend-dynamic)
-  `username` | Your Apple ID Username | [*](#parameters-legend-dynamic)
-  `team_id` | The ID of your App Store Connect team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `team_name` | The name of your App Store Connect team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `platform` | The platform to use (optional) | `ios`
-  `default_rule_level` | The default rule level unless otherwise configured | `:error`
-  `include_in_app_purchases` | Should check in-app purchases? | `true`
-  `use_live` | Should force check live app? | `false`
-  `negative_apple_sentiment` | mentioning  in a way that could be considered negative | 
-  `placeholder_text` | using placeholder text (e.g.:"lorem ipsum", "text here", etc...) | 
-  `other_platforms` | mentioning other platforms, like Android or Blackberry | 
-  `future_functionality` | mentioning features or content that is not currently available in your app | 
-  `test_words` | using text indicating this release is a test | 
-  `curse_words` | including words that might be considered objectionable | 
-  `free_stuff_in_iap` | using text indicating that your IAP is free | 
-  `custom_text` | mentioning any of the user-specified words passed to custom_text(data: [words]) | 
-  `copyright_date` | using a copyright year in the future, or missing a copyright year | 
-  `unreachable_urls` | unreachable URLs in app metadata | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | PRECHECK_<wbr>API_<wbr>KEY_<wbr>PATH,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY_<wbr>PATH | 
+  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) | PRECHECK_<wbr>API_<wbr>KEY,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY | 
+  `app_identifier` | The bundle identifier of your app | PRECHECK_<wbr>APP_<wbr>IDENTIFIER | [*](#parameters-legend-dynamic)
+  `username` | Your Apple ID Username | PRECHECK_<wbr>USERNAME | [*](#parameters-legend-dynamic)
+  `team_id` | The ID of your App Store Connect team if you're in multiple teams | PRECHECK_<wbr>TEAM_<wbr>ID | [*](#parameters-legend-dynamic)
+  `team_name` | The name of your App Store Connect team if you're in multiple teams | PRECHECK_<wbr>TEAM_<wbr>NAME | [*](#parameters-legend-dynamic)
+  `platform` | The platform to use (optional) | PRECHECK_<wbr>PLATFORM | `ios`
+  `default_rule_level` | The default rule level unless otherwise configured | PRECHECK_<wbr>DEFAULT_<wbr>RULE_<wbr>LEVEL | `:error`
+  `include_in_app_purchases` | Should check in-app purchases? | PRECHECK_<wbr>INCLUDE_<wbr>IN_<wbr>APP_<wbr>PURCHASES | `true`
+  `use_live` | Should force check live app? | PRECHECK_<wbr>USE_<wbr>LIVE | `false`
+  `negative_apple_sentiment` | mentioning  in a way that could be considered negative | RULE_<wbr>NEGATIVE_<wbr>APPLE_<wbr>SENTIMENT | 
+  `placeholder_text` | using placeholder text (e.g.:"lorem ipsum", "text here", etc...) | RULE_<wbr>PLACEHOLDER_<wbr>TEXT_<wbr>THINGS | 
+  `other_platforms` | mentioning other platforms, like Android or Blackberry | RULE_<wbr>OTHER_<wbr>PLATFORMS | 
+  `future_functionality` | mentioning features or content that is not currently available in your app | RULE_<wbr>FUTURE_<wbr>FUNCTIONALITY | 
+  `test_words` | using text indicating this release is a test | RULE_<wbr>TEST_<wbr>WORDS | 
+  `curse_words` | including words that might be considered objectionable | RULE_<wbr>CURSE_<wbr>WORDS | 
+  `free_stuff_in_iap` | using text indicating that your IAP is free | RULE_<wbr>FREE_<wbr>STUFF_<wbr>IN_<wbr>IAP | 
+  `custom_text` | mentioning any of the user-specified words passed to custom_text(data: [words]) | RULE_<wbr>CUSTOM_<wbr>TEXT | 
+  `copyright_date` | using a copyright year in the future, or missing a copyright year | RULE_<wbr>COPYRIGHT_<wbr>DATE | 
+  `unreachable_urls` | unreachable URLs in app metadata | RULE_<wbr>UNREACHABLE_<wbr>URLS | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

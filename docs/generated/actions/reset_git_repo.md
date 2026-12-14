@@ -24,7 +24,7 @@ Author | @lmirosevic
 
 
 
-## 4 Examples
+## Examples {#examples}
 
 ```ruby
 reset_git_repo
@@ -53,13 +53,13 @@ reset_git_repo(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `files` | Array of files the changes should be discarded. If not given, all files will be discarded | 
-  `force` | Skip verifying of previously clean state of repo. Only recommended in combination with `files` option | `false`
-  `skip_clean` | Skip 'git clean' to avoid removing untracked files like `.env` | `false`
-  `disregard_gitignore` | Setting this to true will clean the whole repository, ignoring anything in your local .gitignore. Set this to true if you want the equivalent of a fresh clone, and for all untracked and ignore files to also be removed | `true`
-  `exclude` | You can pass a string, or array of, file pattern(s) here which you want to have survive the cleaning process, and remain on disk, e.g. to leave the `artifacts` directory you would specify `exclude: 'artifacts'`. Make sure this pattern is also in your gitignore! See the gitignore documentation for info on patterns | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `files` | Array of files the changes should be discarded. If not given, all files will be discarded | FL_<wbr>RESET_<wbr>GIT_<wbr>FILES | 
+  `force` | Skip verifying of previously clean state of repo. Only recommended in combination with `files` option | FL_<wbr>RESET_<wbr>GIT_<wbr>FORCE | `false`
+  `skip_clean` | Skip 'git clean' to avoid removing untracked files like `.env` | FL_<wbr>RESET_<wbr>GIT_<wbr>SKIP_<wbr>CLEAN | `false`
+  `disregard_gitignore` | Setting this to true will clean the whole repository, ignoring anything in your local .gitignore. Set this to true if you want the equivalent of a fresh clone, and for all untracked and ignore files to also be removed | FL_<wbr>RESET_<wbr>GIT_<wbr>DISREGARD_<wbr>GITIGNORE | `true`
+  `exclude` | You can pass a string, or array of, file pattern(s) here which you want to have survive the cleaning process, and remain on disk, e.g. to leave the `artifacts` directory you would specify `exclude: 'artifacts'`. Make sure this pattern is also in your gitignore! See the gitignore documentation for info on patterns | FL_<wbr>RESET_<wbr>GIT_<wbr>EXCLUDE | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

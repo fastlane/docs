@@ -21,7 +21,7 @@ Author | @pbrooks, @armadsen, @AndrewSB
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 set_build_number_repository
@@ -39,10 +39,10 @@ set_build_number_repository(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `use_hg_revision_number` | Use hg revision number instead of hash (ignored for non-hg repos) | `false`
-  `xcodeproj` | explicitly specify which xcodeproj to use | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `use_hg_revision_number` | Use hg revision number instead of hash (ignored for non-hg repos) | USE_<wbr>HG_<wbr>REVISION_<wbr>NUMBER | `false`
+  `xcodeproj` | explicitly specify which xcodeproj to use | XCODEPROJ_<wbr>PATH | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

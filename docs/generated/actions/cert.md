@@ -63,6 +63,16 @@ fastlane action cert
 
 Keep in mind, there is no way for _cert_ to download existing certificates + private keys from the Apple Developer Portal, as the private key never leaves your computer.
 
+## Revoke expired certificates
+
+To make room for new certificates, revoke the expired ones:
+
+```no-highlight
+fastlane cert revoke_expired
+```
+
+It revokes expired certificates of the kind _cert_ would create, for example Apple Distribution, or Apple Development with `--development`. Use `--platform` or `--type` for other kinds. Certificates that haven't expired are kept.
+
 ## Environment Variables
 
 Run `fastlane action cert` to get a list of all available environment variables.
@@ -106,7 +116,7 @@ Author | @KrauseFx
 
 
 
-## 3 Examples
+## Examples {#examples}
 
 ```ruby
 get_certificates
@@ -129,23 +139,24 @@ get_certificates(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `development` | Create a development certificate instead of a distribution one | `false`
-  `type` | Create specific certificate type (takes precedence over :development) | 
-  `force` | Create a certificate even if an existing certificate exists | `false`
-  `generate_apple_certs` | Create a certificate type for Xcode 11 and later (Apple Development or Apple Distribution) | [*](#parameters-legend-dynamic)
-  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | 
-  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) | 
-  `username` | Your Apple ID Username | [*](#parameters-legend-dynamic)
-  `team_id` | The ID of your Developer Portal team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `team_name` | The name of your Developer Portal team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `filename` | The filename of certificate to store | 
-  `output_path` | The path to a directory in which all certificates and private keys should be stored | `.`
-  `keychain_path` | Path to a custom keychain | [*](#parameters-legend-dynamic)
-  `keychain_password` | This might be required the first time you access certificates on a new mac. For the login/default keychain this is your macOS account password | 
-  `skip_set_partition_list` | Skips setting the partition list (which can sometimes take a long time). Setting the partition list is usually needed to prevent Xcode from prompting to allow a cert to be used for signing | `false`
-  `platform` | Set the provisioning profile's platform (ios, macos, tvos) | `ios`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `development` | Create a development certificate instead of a distribution one | CERT_<wbr>DEVELOPMENT | `false`
+  `type` | Create specific certificate type (takes precedence over :development) | CERT_<wbr>TYPE | 
+  `identifier` | The pass type ID (e.g. 'pass.com.example.mypass') for type 'pass_type_id', or the merchant ID (e.g. 'merchant.com.example') for type 'apple_pay'. Register it on the Developer Portal first | CERT_<wbr>IDENTIFIER | 
+  `force` | Create a certificate even if an existing certificate exists | CERT_<wbr>FORCE | `false`
+  `generate_apple_certs` | Create a certificate type for Xcode 11 and later (Apple Development or Apple Distribution) | CERT_<wbr>GENERATE_<wbr>APPLE_<wbr>CERTS | [*](#parameters-legend-dynamic)
+  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | CERT_<wbr>API_<wbr>KEY_<wbr>PATH,<br>DELIVER_<wbr>API_<wbr>KEY_<wbr>PATH,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY_<wbr>PATH | 
+  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) | CERT_<wbr>API_<wbr>KEY,<br>DELIVER_<wbr>API_<wbr>KEY,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY | 
+  `username` | Your Apple ID Username | CERT_<wbr>USERNAME | [*](#parameters-legend-dynamic)
+  `team_id` | The ID of your Developer Portal team if you're in multiple teams | CERT_<wbr>TEAM_<wbr>ID | [*](#parameters-legend-dynamic)
+  `team_name` | The name of your Developer Portal team if you're in multiple teams | CERT_<wbr>TEAM_<wbr>NAME | [*](#parameters-legend-dynamic)
+  `filename` | The filename of certificate to store | CERT_<wbr>FILE_<wbr>NAME | 
+  `output_path` | The path to a directory in which all certificates and private keys should be stored | CERT_<wbr>OUTPUT_<wbr>PATH | `.`
+  `keychain_path` | Path to a custom keychain | CERT_<wbr>KEYCHAIN_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `keychain_password` | This might be required the first time you access certificates on a new mac. For the login/default keychain this is your macOS account password | CERT_<wbr>KEYCHAIN_<wbr>PASSWORD | 
+  `skip_set_partition_list` | Skips setting the partition list (which can sometimes take a long time). Setting the partition list is usually needed to prevent Xcode from prompting to allow a cert to be used for signing | CERT_<wbr>SKIP_<wbr>SET_<wbr>PARTITION_<wbr>LIST | `false`
+  `platform` | Set the provisioning profile's platform (ios, macos, tvos) | CERT_<wbr>PLATFORM | `ios`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

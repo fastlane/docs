@@ -21,7 +21,7 @@ Author | @fabiomassimo, @KrauseFx, @Liquidsoul
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 import_from_git(
@@ -49,15 +49,15 @@ import_from_git(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `url` | The URL of the repository to import the Fastfile from | 
-  `branch` | The branch or tag to check-out on the repository | `HEAD`
-  `dependencies` | The array of additional Fastfiles in the repository | `[]`
-  `path` | The path of the Fastfile in the repository | `fastlane/Fastfile`
-  `version` | The version to checkout on the repository. Optimistic match operator or multiple conditions can be used to select the latest version within constraints | 
-  `cache_path` | The path to a directory where the repository should be cloned into. Defaults to `nil`, which causes the repository to be cloned on every call, to a temporary directory | 
-  `git_extra_headers` | An optional list of custom HTTP headers to access the git repo (`Authorization: Basic <YOUR BASE64 KEY>`, `Cache-Control: no-cache`, etc.) | `[]`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `url` | The URL of the repository to import the Fastfile from |  | 
+  `branch` | The branch or tag to check-out on the repository |  | `HEAD`
+  `dependencies` | The array of additional Fastfiles in the repository |  | `[]`
+  `path` | The path of the Fastfile in the repository |  | `fastlane/Fastfile`
+  `version` | The version to checkout on the repository. Optimistic match operator or multiple conditions can be used to select the latest version within constraints |  | 
+  `cache_path` | The path to a directory where the repository should be cloned into. Defaults to `nil`, which causes the repository to be cloned on every call, to a temporary directory |  | 
+  `git_extra_headers` | An optional list of custom HTTP headers to access the git repo (`Authorization: Basic <YOUR BASE64 KEY>`, `Cache-Control: no-cache`, etc.) |  | `[]`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

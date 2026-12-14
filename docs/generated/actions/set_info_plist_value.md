@@ -21,7 +21,7 @@ Author | @kohtenko, @uwehollatz
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 set_info_plist_value(path: "./Info.plist", key: "CFBundleIdentifier", value: "com.krausefx.app.beta")
@@ -37,13 +37,13 @@ set_info_plist_value(path: "./MyApp-Info.plist", key: "NSAppTransportSecurity", 
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `key` | Name of key in plist | 
-  `subkey` | Name of subkey in plist | 
-  `value` | Value to setup | 
-  `path` | Path to plist file you want to update | 
-  `output_file_name` | Path to the output file you want to generate | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `key` | Name of key in plist | FL_<wbr>SET_<wbr>INFO_<wbr>PLIST_<wbr>PARAM_<wbr>NAME | 
+  `subkey` | Name of subkey in plist | FL_<wbr>SET_<wbr>INFO_<wbr>PLIST_<wbr>SUBPARAM_<wbr>NAME | 
+  `value` | Value to setup | FL_<wbr>SET_<wbr>INFO_<wbr>PLIST_<wbr>PARAM_<wbr>VALUE | 
+  `path` | Path to plist file you want to update | FL_<wbr>SET_<wbr>INFO_<wbr>PLIST_<wbr>PATH | 
+  `output_file_name` | Path to the output file you want to generate | FL_<wbr>SET_<wbr>INFO_<wbr>PLIST_<wbr>OUTPUT_<wbr>FILE_<wbr>NAME | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -21,7 +21,7 @@ Author | @gin0606
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 restore_file(path: "/path/to/file")
@@ -33,9 +33,9 @@ restore_file(path: "/path/to/file")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `path` | Original file name you want to restore | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `path` | Original file name you want to restore |  | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

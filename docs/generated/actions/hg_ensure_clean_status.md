@@ -21,7 +21,7 @@ Author | @sjrmanning
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 hg_ensure_clean_status

@@ -22,7 +22,7 @@ Returns | The path to the output zip file
 
 
 
-## 6 Examples
+## Examples {#examples}
 
 ```ruby
 zip
@@ -75,15 +75,15 @@ zip(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `path` | Path to the directory or file to be zipped | 
-  `output_path` | The name of the resulting zip file | 
-  `verbose` | Enable verbose output of zipped file | `true`
-  `password` | Encrypt the contents of the zip archive using a password | 
-  `symlinks` | Store symbolic links as such in the zip archive | `false`
-  `include` | Array of paths or patterns to include | `[]`
-  `exclude` | Array of paths or patterns to exclude | `[]`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `path` | Path to the directory or file to be zipped | FL_<wbr>ZIP_<wbr>PATH | 
+  `output_path` | The name of the resulting zip file | FL_<wbr>ZIP_<wbr>OUTPUT_<wbr>NAME | 
+  `verbose` | Enable verbose output of zipped file | FL_<wbr>ZIP_<wbr>VERBOSE | `true`
+  `password` | Encrypt the contents of the zip archive using a password | FL_<wbr>ZIP_<wbr>PASSWORD | 
+  `symlinks` | Store symbolic links as such in the zip archive | FL_<wbr>ZIP_<wbr>SYMLINKS | `false`
+  `include` | Array of paths or patterns to include | FL_<wbr>ZIP_<wbr>INCLUDE | `[]`
+  `exclude` | Array of paths or patterns to exclude | FL_<wbr>ZIP_<wbr>EXCLUDE | `[]`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

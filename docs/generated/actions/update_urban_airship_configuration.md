@@ -21,7 +21,7 @@ Author | @kcharwood
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 update_urban_airship_configuration(
@@ -37,14 +37,14 @@ update_urban_airship_configuration(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `plist_path` | Path to Urban Airship configuration Plist | 
-  `development_app_key` | The development app key | 
-  `development_app_secret` | The development app secret | 
-  `production_app_key` | The production app key | 
-  `production_app_secret` | The production app secret | 
-  `detect_provisioning_mode` | Automatically detect provisioning mode | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `plist_path` | Path to Urban Airship configuration Plist | URBAN_<wbr>AIRSHIP_<wbr>PLIST_<wbr>PATH | 
+  `development_app_key` | The development app key | URBAN_<wbr>AIRSHIP_<wbr>DEVELOPMENT_<wbr>APP_<wbr>KEY | 
+  `development_app_secret` | The development app secret | URBAN_<wbr>AIRSHIP_<wbr>DEVELOPMENT_<wbr>APP_<wbr>SECRET | 
+  `production_app_key` | The production app key | URBAN_<wbr>AIRSHIP_<wbr>PRODUCTION_<wbr>APP_<wbr>KEY | 
+  `production_app_secret` | The production app secret | URBAN_<wbr>AIRSHIP_<wbr>PRODUCTION_<wbr>APP_<wbr>SECRET | 
+  `detect_provisioning_mode` | Automatically detect provisioning mode | URBAN_<wbr>AIRSHIP_<wbr>DETECT_<wbr>PROVISIONING_<wbr>MODE | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

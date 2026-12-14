@@ -21,7 +21,7 @@ Author | @zeplin
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 notarize(
@@ -51,18 +51,18 @@ notarize(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `package` | Path to package to notarize, e.g. .app bundle or disk image | 
-  `skip_stapling` | Do not staple the notarization ticket to the artifact; useful for single file executables and ZIP archives | `false`
-  `username` | Apple ID username | [*](#parameters-legend-dynamic)
-  `asc_provider` | Provider short name for accounts associated with multiple providers | 
-  `print_log` | Whether to print notarization log file, listing issues on failure and warnings on success | `false`
-  `verbose` | Whether to log requests | `false`
-  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | 
-  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) | 
-  `keychain_path` | The path to a keychain file to use for reading the keychain item. If not specified, the default user keychain is used | 
-  `keychain_profile` | Authenticate with credentials stored in the Keychain. Use the profile name you provided in the "xcrun notarytool store-credentials" command. Unlike :username, no app-specific password is passed on the command line, so prefer it when you do not use an API key | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `package` | Path to package to notarize, e.g. .app bundle or disk image | FL_<wbr>NOTARIZE_<wbr>PACKAGE | 
+  `skip_stapling` | Do not staple the notarization ticket to the artifact; useful for single file executables and ZIP archives | FL_<wbr>NOTARIZE_<wbr>SKIP_<wbr>STAPLING | `false`
+  `username` | Apple ID username | FL_<wbr>NOTARIZE_<wbr>USERNAME | [*](#parameters-legend-dynamic)
+  `asc_provider` | Provider short name for accounts associated with multiple providers | FL_<wbr>NOTARIZE_<wbr>ASC_<wbr>PROVIDER | 
+  `print_log` | Whether to print notarization log file, listing issues on failure and warnings on success | FL_<wbr>NOTARIZE_<wbr>PRINT_<wbr>LOG | `false`
+  `verbose` | Whether to log requests | FL_<wbr>NOTARIZE_<wbr>VERBOSE | `false`
+  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | FL_<wbr>NOTARIZE_<wbr>API_<wbr>KEY_<wbr>PATH,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY_<wbr>PATH | 
+  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) | FL_<wbr>NOTARIZE_<wbr>API_<wbr>KEY,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY | 
+  `keychain_path` | The path to a keychain file to use for reading the keychain item. If not specified, the default user keychain is used | FL_<wbr>NOTARIZE_<wbr>KEYCHAIN_<wbr>PATH | 
+  `keychain_profile` | Authenticate with credentials stored in the Keychain. Use the profile name you provided in the "xcrun notarytool store-credentials" command. Unlike :username, no app-specific password is passed on the command line, so prefer it when you do not use an API key | FL_<wbr>NOTARIZE_<wbr>KEYCHAIN_<wbr>PROFILE | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

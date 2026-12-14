@@ -21,7 +21,7 @@ Author | @yonekawa
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 appium(
@@ -44,17 +44,17 @@ appium(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `platform` | Appium platform name | 
-  `spec_path` | Path to Appium spec directory | 
-  `app_path` | Path to Appium target app file | 
-  `invoke_appium_server` | Use local Appium server with invoke automatically | `true`
-  `host` | Hostname of Appium server | `0.0.0.0`
-  `port` | HTTP port of Appium server | `4723`
-  `appium_path` | Path to Appium executable | 
-  `caps` | Hash of caps for Appium::Driver | 
-  `appium_lib` | Hash of appium_lib for Appium::Driver | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `platform` | Appium platform name | FL_<wbr>APPIUM_<wbr>PLATFORM | 
+  `spec_path` | Path to Appium spec directory | FL_<wbr>APPIUM_<wbr>SPEC_<wbr>PATH | 
+  `app_path` | Path to Appium target app file | FL_<wbr>APPIUM_<wbr>APP_<wbr>FILE_<wbr>PATH | 
+  `invoke_appium_server` | Use local Appium server with invoke automatically | FL_<wbr>APPIUM_<wbr>INVOKE_<wbr>APPIUM_<wbr>SERVER | `true`
+  `host` | Hostname of Appium server | FL_<wbr>APPIUM_<wbr>HOST | `0.0.0.0`
+  `port` | HTTP port of Appium server | FL_<wbr>APPIUM_<wbr>PORT | `4723`
+  `appium_path` | Path to Appium executable | FL_<wbr>APPIUM_<wbr>EXECUTABLE_<wbr>PATH | 
+  `caps` | Hash of caps for Appium::Driver | FL_<wbr>APPIUM_<wbr>CAPS | 
+  `appium_lib` | Hash of appium_lib for Appium::Driver | FL_<wbr>APPIUM_<wbr>LIB | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

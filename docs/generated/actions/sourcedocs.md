@@ -21,7 +21,7 @@ Author | @Kukurijek
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 sourcedocs(output_folder: 'docs')
@@ -37,22 +37,22 @@ sourcedocs(output_folder: 'docs', clean: true, reproducible: true, scheme: 'MyAp
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `all_modules` | Generate documentation for all modules in a Swift package | 
-  `spm_module` | Generate documentation for Swift Package Manager module | 
-  `module_name` | Generate documentation for a Swift module | 
-  `link_beginning` | The text to begin links with | 
-  `link_ending` | The text to end links with (default: .md) | 
-  `output_folder` | Output directory to clean (default: Documentation/Reference) | 
-  `min_acl` | Access level to include in documentation [private, fileprivate, internal, public, open] (default: public) | 
-  `module_name_path` | Include the module name as part of the output folder path | 
-  `clean` | Delete output folder before generating documentation | 
-  `collapsible` | Put methods, properties and enum cases inside collapsible blocks | 
-  `table_of_contents` | Generate a table of contents with properties and methods for each type | 
-  `reproducible` | Generate documentation that is reproducible: only depends on the sources | 
-  `scheme` | Create documentation for specific scheme | 
-  `sdk_platform` | Create documentation for specific sdk platform | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `all_modules` | Generate documentation for all modules in a Swift package | FL_<wbr>SOURCEDOCS_<wbr>OUTPUT_<wbr>ALL_<wbr>MODULES | 
+  `spm_module` | Generate documentation for Swift Package Manager module | FL_<wbr>SOURCEDOCS_<wbr>SPM_<wbr>MODULE | 
+  `module_name` | Generate documentation for a Swift module | FL_<wbr>SOURCEDOCS_<wbr>MODULE_<wbr>NAME | 
+  `link_beginning` | The text to begin links with | FL_<wbr>SOURCEDOCS_<wbr>LINK_<wbr>BEGINNING | 
+  `link_ending` | The text to end links with (default: .md) | FL_<wbr>SOURCEDOCS_<wbr>LINK_<wbr>ENDING | 
+  `output_folder` | Output directory to clean (default: Documentation/Reference) | FL_<wbr>SOURCEDOCS_<wbr>OUTPUT_<wbr>FOLDER | 
+  `min_acl` | Access level to include in documentation [private, fileprivate, internal, public, open] (default: public) | FL_<wbr>SOURCEDOCS_<wbr>MIN_<wbr>ACL | 
+  `module_name_path` | Include the module name as part of the output folder path | FL_<wbr>SOURCEDOCS_<wbr>MODULE_<wbr>NAME_<wbr>PATH | 
+  `clean` | Delete output folder before generating documentation | FL_<wbr>SOURCEDOCS_<wbr>CLEAN | 
+  `collapsible` | Put methods, properties and enum cases inside collapsible blocks | FL_<wbr>SOURCEDOCS_<wbr>COLLAPSIBLE | 
+  `table_of_contents` | Generate a table of contents with properties and methods for each type | FL_<wbr>SOURCEDOCS_<wbr>TABLE_<wbr>OF_<wbr>CONTENT | 
+  `reproducible` | Generate documentation that is reproducible: only depends on the sources | FL_<wbr>SOURCEDOCS_<wbr>REPRODUCIBLE | 
+  `scheme` | Create documentation for specific scheme | FL_<wbr>SOURCEDOCS_<wbr>SCHEME | 
+  `sdk_platform` | Create documentation for specific sdk platform | FL_<wbr>SOURCEDOCS_<wbr>SDK_<wbr>PlATFORM | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

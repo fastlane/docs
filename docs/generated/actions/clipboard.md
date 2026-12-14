@@ -16,12 +16,12 @@ Copies a given string into the clipboard. Works only on macOS
 
 clipboard ||
 ---|---
-Supported platforms | ios, android, mac
+Supported platforms | 
 Author | @KrauseFx, @joshdholtz, @rogerluan
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 clipboard(value: "https://docs.fastlane.tools/")
@@ -37,9 +37,9 @@ clipboard(value: lane_context[SharedValues::SET_GITHUB_RELEASE_HTML_LINK] || "")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `value` | The string that should be copied into the clipboard | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `value` | The string that should be copied into the clipboard | FL_<wbr>CLIPBOARD_<wbr>VALUE | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

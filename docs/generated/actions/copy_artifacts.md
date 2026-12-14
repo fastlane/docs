@@ -21,7 +21,7 @@ Author | @lmirosevic
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 copy_artifacts(
@@ -50,12 +50,12 @@ copy_artifacts(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `keep_original` | Set this to false if you want move, rather than copy, the found artifacts | `true`
-  `target_path` | The directory in which you want your artifacts placed | `artifacts`
-  `artifacts` | An array of file patterns of the files/folders you want to preserve | `[]`
-  `fail_on_missing` | Fail when a source file isn't found | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `keep_original` | Set this to false if you want move, rather than copy, the found artifacts |  | `true`
+  `target_path` | The directory in which you want your artifacts placed |  | `artifacts`
+  `artifacts` | An array of file patterns of the files/folders you want to preserve |  | `[]`
+  `fail_on_missing` | Fail when a source file isn't found |  | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

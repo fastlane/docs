@@ -11,7 +11,7 @@ Increment the build number of your project
 
 
 
-
+> Set up your Xcode project first, if you haven't already: in your target's Build Settings, set _Current Project Version_ to a number, such as `1`. Apple's setup also sets _Versioning System_ to _Apple Generic_, which this action doesn't need. Run `man agvtool` for details on the tool this action uses. Apple's guide, [QA1827](https://developer.apple.com/library/archive/qa/qa1827/_index.html), is archived and shows older versions of Xcode.
 
 
 increment_build_number ||
@@ -22,7 +22,7 @@ Returns | The new build number
 
 
 
-## 4 Examples
+## Examples {#examples}
 
 ```ruby
 increment_build_number # automatically increment by one
@@ -51,11 +51,11 @@ build_number = increment_build_number
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `build_number` | Change to a specific version. When you provide this parameter, Apple Generic Versioning does not have to be enabled | 
-  `skip_info_plist` | Don't update Info.plist files when updating the build version | `false`
-  `xcodeproj` | optional, you must specify the path to your main Xcode project if it is not in the project root directory | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `build_number` | Change to a specific version. When you provide this parameter, Current Project Version does not have to be set | FL_<wbr>BUILD_<wbr>NUMBER_<wbr>BUILD_<wbr>NUMBER | 
+  `skip_info_plist` | Don't update Info.plist files when updating the build version | FL_<wbr>BUILD_<wbr>NUMBER_<wbr>SKIP_<wbr>INFO_<wbr>PLIST | `false`
+  `xcodeproj` | optional, you must specify the path to your main Xcode project if it is not in the project root directory | FL_<wbr>BUILD_<wbr>NUMBER_<wbr>PROJECT | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

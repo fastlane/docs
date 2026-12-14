@@ -21,7 +21,7 @@ Author | @hjanuschka
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 # Example `erb` template:
@@ -49,12 +49,12 @@ erb(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `template` | ERB Template File | 
-  `destination` | Destination file | 
-  `placeholders` | Placeholders given as a hash | `{}`
-  `trim_mode` | Trim mode applied to the ERB | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `template` | ERB Template File | FL_<wbr>ERB_<wbr>SRC | 
+  `destination` | Destination file | FL_<wbr>ERB_<wbr>DST | 
+  `placeholders` | Placeholders given as a hash | FL_<wbr>ERB_<wbr>PLACEHOLDERS | `{}`
+  `trim_mode` | Trim mode applied to the ERB | FL_<wbr>ERB_<wbr>TRIM_<wbr>MODE | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

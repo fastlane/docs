@@ -21,7 +21,7 @@ Author | @xfreebird
 
 
 
-## 4 Examples
+## Examples {#examples}
 
 ```ruby
 unlock_keychain( # Unlock an existing keychain and add it to the keychain search list
@@ -59,12 +59,12 @@ unlock_keychain( # If the keychain file is located in the standard location `~/L
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `path` | Path to the keychain file | `login`
-  `password` | Keychain password | 
-  `add_to_search_list` | Add to keychain search list, valid values are true, false, :add, and :replace | `true`
-  `set_default` | Set as default keychain | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `path` | Path to the keychain file | FL_<wbr>UNLOCK_<wbr>KEYCHAIN_<wbr>PATH | `login`
+  `password` | Keychain password | FL_<wbr>UNLOCK_<wbr>KEYCHAIN_<wbr>PASSWORD | 
+  `add_to_search_list` | Add to keychain search list, valid values are true, false, :add, and :replace | FL_<wbr>UNLOCK_<wbr>KEYCHAIN_<wbr>ADD_<wbr>TO_<wbr>SEARCH_<wbr>LIST | `true`
+  `set_default` | Set as default keychain | FL_<wbr>UNLOCK_<wbr>KEYCHAIN_<wbr>SET_<wbr>DEFAULT | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

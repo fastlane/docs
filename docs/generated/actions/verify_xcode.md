@@ -21,7 +21,7 @@ Author | @KrauseFx
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 verify_xcode
@@ -37,9 +37,9 @@ verify_xcode(xcode_path: "/Applications/Xcode.app")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `xcode_path` | The path to the Xcode installation to test | [*](#parameters-legend-dynamic)
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `xcode_path` | The path to the Xcode installation to test | FL_<wbr>VERIFY_<wbr>XCODE_<wbr>XCODE_<wbr>PATH | [*](#parameters-legend-dynamic)
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

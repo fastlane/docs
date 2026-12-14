@@ -21,7 +21,7 @@ Author | @Liquidsoul, @KrauseFx
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 version = version_bump_podspec(path: "TSMessages.podspec", bump_type: "patch")
@@ -37,13 +37,13 @@ version = version_bump_podspec(path: "TSMessages.podspec", version_number: "1.4"
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `path` | You must specify the path to the podspec file to update | [*](#parameters-legend-dynamic)
-  `bump_type` | The type of this version bump. Available: patch, minor, major | `patch`
-  `version_number` | Change to a specific version. This will replace the bump type value | 
-  `version_appendix` | Change version appendix to a specific value. For example 1.4.14.4.1 -> 1.4.14.5 | 
-  `require_variable_prefix` | true by default, this is used for non CocoaPods version bumps only | `true`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `path` | You must specify the path to the podspec file to update | FL_<wbr>VERSION_<wbr>BUMP_<wbr>PODSPEC_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `bump_type` | The type of this version bump. Available: patch, minor, major | FL_<wbr>VERSION_<wbr>BUMP_<wbr>PODSPEC_<wbr>BUMP_<wbr>TYPE | `patch`
+  `version_number` | Change to a specific version. This will replace the bump type value | FL_<wbr>VERSION_<wbr>BUMP_<wbr>PODSPEC_<wbr>VERSION_<wbr>NUMBER | 
+  `version_appendix` | Change version appendix to a specific value. For example 1.4.14.4.1 -> 1.4.14.5 | FL_<wbr>VERSION_<wbr>BUMP_<wbr>PODSPEC_<wbr>VERSION_<wbr>APPENDIX | 
+  `require_variable_prefix` | true by default, this is used for non CocoaPods version bumps only | FL_<wbr>VERSION_<wbr>BUMP_<wbr>PODSPEC_<wbr>VERSION_<wbr>REQUIRE_<wbr>VARIABLE_<wbr>PREFIX | `true`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

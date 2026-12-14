@@ -15,7 +15,7 @@ Generate new localized screenshots on multiple devices (via _snapshot_)
   <img src="/img/actions/snapshot.png" width="250">
 </p>
 
-###### Automate taking localized screenshots of your iOS, tvOS, and watchOS apps on every device
+###### Automate taking localized screenshots of your iOS, tvOS, watchOS, and macOS apps on every device
 
 <hr />
 <h4 align="center">
@@ -54,7 +54,7 @@ _snapshot_ runs completely in the background - you can do something else, while 
 
 # Features
 - Create hundreds of screenshots in multiple languages on all simulators
-- Take screenshots in multiple device simulators concurrently to cut down execution time (Xcode 9 only)
+- Take screenshots in multiple device simulators concurrently to cut down execution time
 - Configure it once, store the configuration in git
 - Do something else, while the computer takes the screenshots for you
 - Integrates with [_fastlane_](https://fastlane.tools) and [_deliver_](https://docs.fastlane.tools/actions/deliver/)
@@ -97,7 +97,6 @@ Here a few links to get started:
 - Create a new UI Test target in your Xcode project ([top part of this article](https://krausefx.com/blog/run-xcode-7-ui-tests-from-the-command-line))
 - Run `fastlane snapshot init` in your project folder
 - Add the ./SnapshotHelper.swift to your UI Test target (You can move the file anywhere you want)
-  - (Xcode 8 only) add the ./SnapshotHelperXcode8.swift to your UI Test target
 - (Objective C only) add the bridging header to your test class:
   - `#import "MYUITests-Swift.h"`  
     (The bridging header is named after your test target with `-Swift.h` appended.)
@@ -139,9 +138,9 @@ fastlane snapshot
 
 Your screenshots will be stored in the `./screenshots/` folder by default (or `./fastlane/screenshots` if you're using [_fastlane_](https://fastlane.tools))
 
-New with Xcode 9, *snapshot* can run multiple simulators concurrently. This is the default behavior in order to take your screenshots as quickly as possible. This can be disabled to run each device, one at a time, by setting the `:concurrent_simulators` option to `false`.
+*snapshot* can run multiple simulators concurrently. This is the default behavior in order to take your screenshots as quickly as possible. This can be disabled to run each device, one at a time, by setting the `:concurrent_simulators` option to `false`.
 
-**Note:** While running *snapshot* with Xcode 9, the simulators will not be visibly spawned. So, while you won't see the simulators running your tests, they will, in fact, be taking your screenshots.
+**Note:** The simulators will not be visibly spawned. So, while you won't see the simulators running your tests, they will, in fact, be taking your screenshots.
 
 If any error occurs while running the snapshot script on a device, that device will not have any screenshots, and _snapshot_ will continue with the next device or language. To stop the flow after the first error, run
 
@@ -154,6 +153,12 @@ Also by default, _snapshot_ will open the HTML after all is done. This can be sk
 
 ```no-highlight
 fastlane snapshot --stop_after_first_error --skip_open_summary
+```
+
+To regenerate the HTML from the screenshots already in `output_directory`, without running the UI tests, use `report_only`, on the command line or in your lane
+
+```no-highlight
+fastlane snapshot --report_only
 ```
 
 There are a lot of options available that define how to build your app, for example
@@ -261,6 +266,12 @@ fastlane snapshot update
 ```
 
 to update your `SnapshotHelper.swift` files. In case you modified your `SnapshotHelper.swift` and want to manually update the file, check out [SnapshotHelper.swift](https://github.com/fastlane/fastlane/blob/master/snapshot/lib/assets/SnapshotHelper.swift).
+
+## macOS apps
+
+When the scheme builds for macOS and `devices` isn't set, _snapshot_ runs the UI tests on this Mac (`devices(["Mac"])`). If the scheme also builds for iOS, set `devices` to use iOS simulators instead. Add `SnapshotHelper.swift` to the macOS UI test target, as for iOS.
+
+The macOS UI test runner is sandboxed and can't write where _snapshot_ reads the screenshots, so the helper attaches them to the test results, and _snapshot_ exports them from the result bundle it always writes on macOS. Update the helper to version 1.31 or newer (see [Update snapshot helpers](#update-snapshot-helpers)).
 
 ## Launch Arguments
 
@@ -397,7 +408,7 @@ Author | @KrauseFx
 
 
 
-## 3 Examples
+## Examples {#examples}
 
 ```ruby
 capture_ios_screenshots
@@ -416,68 +427,6 @@ capture_ios_screenshots(
 
 
 
-
-
-## Parameters
-
-Key | Description | Default
-----|-------------|--------
-  `workspace` | Path to the workspace file | 
-  `project` | Path to the project file | 
-  `xcargs` | Pass additional arguments to xcodebuild for the test phase. Be sure to quote the setting names and values e.g. OTHER_LDFLAGS="-ObjC -lstdc++" | 
-  `xcconfig` | Use an extra XCCONFIG file to build your app | 
-  `devices` | A list of devices you want to take the screenshots from | 
-  `languages` | A list of languages which should be used | `["en-US"]`
-  `launch_arguments` | A list of launch arguments which should be used | `[""]`
-  `output_directory` | The directory where to store the screenshots | [*](#parameters-legend-dynamic)
-  `output_simulator_logs` | If the logs generated by the app (e.g. using NSLog, perror, etc.) in the Simulator should be written to the output_directory | `false`
-  `ios_version` | By default, the latest version should be used automatically. If you want to change it, do it here | 
-  `skip_open_summary` | Don't open the HTML summary after running _snapshot_ | `false`
-  `skip_helper_version_check` | Do not check for most recent SnapshotHelper code | `false`
-  `clear_previous_screenshots` | Enabling this option will automatically clear previously generated screenshots before running snapshot | `false`
-  `reinstall_app` | Enabling this option will automatically uninstall the application before running it | `false`
-  `erase_simulator` | Enabling this option will automatically erase the simulator before running the application | `false`
-  `headless` | Enabling this option will prevent displaying the simulator window | `true`
-  `override_status_bar` | Enabling this option will automatically override the status bar to show 9:41 AM, full battery, and full reception (Adjust 'SNAPSHOT_SIMULATOR_WAIT_FOR_BOOT_TIMEOUT' environment variable if override status bar is not working. Might be because simulator is not fully booted. Defaults to 10 seconds) | `false`
-  `override_status_bar_arguments` | Fully customize the status bar by setting each option here. Requires `override_status_bar` to be set to `true`. See `xcrun simctl status_bar --help` | 
-  `localize_simulator` | Enabling this option will configure the Simulator's system language | `false`
-  `dark_mode` | Enabling this option will configure the Simulator to be in dark mode (false for light, true for dark) | 
-  `app_identifier` | The bundle identifier of the app to uninstall (only needed when enabling reinstall_app) | [*](#parameters-legend-dynamic)
-  `add_photos` | A list of photos that should be added to the simulator before running the application | 
-  `add_videos` | A list of videos that should be added to the simulator before running the application | 
-  `html_template` | A path to screenshots.html template | 
-  `buildlog_path` | The directory where to store the build log | [*](#parameters-legend-dynamic)
-  `clean` | Should the project be cleaned before building it? | `false`
-  `test_without_building` | Test without building, requires a derived data path | 
-  `configuration` | The configuration to use when building the app. Defaults to 'Release' | [*](#parameters-legend-dynamic)
-  `sdk` | The SDK that should be used for building the application | 
-  `scheme` | The scheme you want to use, this must be the scheme for the UI Tests | 
-  `number_of_retries` | The number of times a test can fail before snapshot should stop retrying | `1`
-  `stop_after_first_error` | Should snapshot stop immediately after the tests completely failed on one device? | `false`
-  `derived_data_path` | The directory where build products and other derived data will go | 
-  `result_bundle` | Should an Xcode result bundle be generated in the output directory | `false`
-  `test_target_name` | The name of the target you want to test (if you desire to override the Target Application from Xcode) | 
-  `namespace_log_files` | Separate the log files per device and per language | 
-  `concurrent_simulators` | Take snapshots on multiple simulators concurrently. Note: This option is only applicable when running against Xcode 9 | `true`
-  `disable_slide_to_type` | Disable the simulator from showing the 'Slide to type' prompt | `false`
-  `cloned_source_packages_path` | Sets a custom path for Swift Package Manager dependencies | 
-  `package_cache_path` | Sets a custom package cache path for Swift Package Manager dependencies | 
-  `skip_package_dependencies_resolution` | Skips resolution of Swift Package Manager dependencies | `false`
-  `disallow_xcodebuild_settings_lookup` | Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error names the required build setting, so the corresponding option can be specified manually | `false`
-  `disable_package_automatic_updates` | Prevents packages from automatically being resolved to versions other than those recorded in the `Package.resolved` file. This translates in the option `-disableAutomaticPackageResolution` being passed to xcodebuild | `false`
-  `skip_package_repository_fetches` | Skips updating package dependencies from their remote. This translates in the option `-skipPackageUpdates` being passed to xcodebuild | `false`
-  `package_authorization_provider` | Lets xcodebuild use a specified package authorization provider (keychain\|netrc) | 
-  `testplan` | The testplan associated with the scheme that should be used for testing | 
-  `only_testing` | Array of strings matching Test Bundle/Test Suite/Test Cases to run | 
-  `skip_testing` | Array of strings matching Test Bundle/Test Suite/Test Cases to skip | 
-  `run_rosetta_simulator` | Run simulator in a Rosetta mode | `false`
-  `xcodebuild_formatter` | xcodebuild formatter to use (ex: 'xcbeautify', 'xcbeautify --quieter', 'xcpretty', 'xcpretty -test'). Use empty string (ex: '') to disable any formatter (More information: https://docs.fastlane.tools/best-practices/xcodebuild-formatters/) | [*](#parameters-legend-dynamic)
-  `xcpretty_args` | **DEPRECATED!** Use `xcodebuild_formatter: ''` instead - Additional xcpretty arguments | 
-  `disable_xcpretty` | Disable xcpretty formatting of build | 
-  `suppress_xcode_output` | Suppress the output of xcodebuild to stdout. Output is still saved in buildlog_path | 
-  `use_system_scm` | Lets xcodebuild use system's scm configuration | `false`
-
-<em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 
 
 <hr />

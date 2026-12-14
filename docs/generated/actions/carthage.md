@@ -21,7 +21,7 @@ Author | @bassrock, @petester42, @jschmid, @JaviSoto, @uny, @phatblat, @bfcrampt
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 carthage
@@ -54,31 +54,31 @@ carthage(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `command` | Carthage command (one of: build, bootstrap, update, archive) | `bootstrap`
-  `dependencies` | Carthage dependencies to update, build or bootstrap | `[]`
-  `use_ssh` | Use SSH for downloading GitHub repositories | 
-  `use_submodules` | Add dependencies as Git submodules | 
-  `use_netrc` | Use .netrc for downloading frameworks | 
-  `use_binaries` | Check out dependency repositories even when prebuilt frameworks exist | 
-  `no_checkout` | When bootstrapping Carthage do not checkout | 
-  `no_build` | When bootstrapping Carthage do not build | 
-  `no_skip_current` | Don't skip building the Carthage project (in addition to its dependencies) | 
-  `derived_data` | Use derived data folder at path | 
-  `verbose` | Print xcodebuild output inline | 
-  `platform` | Define which platform to build for | 
-  `cache_builds` | By default Carthage will rebuild a dependency regardless of whether it's the same resolved version as before. Passing the --cache-builds will cause carthage to avoid rebuilding a dependency if it can | `false`
-  `frameworks` | Framework name or names to archive, could be applied only along with the archive command | `[]`
-  `output` | Output name for the archive, could be applied only along with the archive command. Use following format *.framework.zip | 
-  `configuration` | Define which build configuration to use when building | 
-  `toolchain` | Define which xcodebuild toolchain to use when building | 
-  `project_directory` | Define the directory containing the Carthage project | 
-  `new_resolver` | Use new resolver when resolving dependency graph | 
-  `log_path` | Path to the xcode build output | 
-  `use_xcframeworks` | Create xcframework bundles instead of one framework per platform (requires Xcode 12+) | `false`
-  `archive` | Archive built frameworks from the current project | `false`
-  `executable` | Path to the `carthage` executable on your machine | `carthage`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `command` | Carthage command (one of: build, bootstrap, update, archive) | FL_<wbr>CARTHAGE_<wbr>COMMAND | `bootstrap`
+  `dependencies` | Carthage dependencies to update, build or bootstrap |  | `[]`
+  `use_ssh` | Use SSH for downloading GitHub repositories | FL_<wbr>CARTHAGE_<wbr>USE_<wbr>SSH | 
+  `use_submodules` | Add dependencies as Git submodules | FL_<wbr>CARTHAGE_<wbr>USE_<wbr>SUBMODULES | 
+  `use_netrc` | Use .netrc for downloading frameworks | FL_<wbr>CARTHAGE_<wbr>USE_<wbr>NETRC | 
+  `use_binaries` | Check out dependency repositories even when prebuilt frameworks exist | FL_<wbr>CARTHAGE_<wbr>USE_<wbr>BINARIES | 
+  `no_checkout` | When bootstrapping Carthage do not checkout | FL_<wbr>CARTHAGE_<wbr>NO_<wbr>CHECKOUT | 
+  `no_build` | When bootstrapping Carthage do not build | FL_<wbr>CARTHAGE_<wbr>NO_<wbr>BUILD | 
+  `no_skip_current` | Don't skip building the Carthage project (in addition to its dependencies) | FL_<wbr>CARTHAGE_<wbr>NO_<wbr>SKIP_<wbr>CURRENT | 
+  `derived_data` | Use derived data folder at path | FL_<wbr>CARTHAGE_<wbr>DERIVED_<wbr>DATA | 
+  `verbose` | Print xcodebuild output inline | FL_<wbr>CARTHAGE_<wbr>VERBOSE | 
+  `platform` | Define which platform to build for | FL_<wbr>CARTHAGE_<wbr>PLATFORM | 
+  `cache_builds` | By default Carthage will rebuild a dependency regardless of whether it's the same resolved version as before. Passing the --cache-builds will cause carthage to avoid rebuilding a dependency if it can | FL_<wbr>CARTHAGE_<wbr>CACHE_<wbr>BUILDS | `false`
+  `frameworks` | Framework name or names to archive, could be applied only along with the archive command |  | `[]`
+  `output` | Output name for the archive, could be applied only along with the archive command. Use following format *.framework.zip |  | 
+  `configuration` | Define which build configuration to use when building | FL_<wbr>CARTHAGE_<wbr>CONFIGURATION | 
+  `toolchain` | Define which xcodebuild toolchain to use when building | FL_<wbr>CARTHAGE_<wbr>TOOLCHAIN | 
+  `project_directory` | Define the directory containing the Carthage project | FL_<wbr>CARTHAGE_<wbr>PROJECT_<wbr>DIRECTORY | 
+  `new_resolver` | Use new resolver when resolving dependency graph | FL_<wbr>CARTHAGE_<wbr>NEW_<wbr>RESOLVER | 
+  `log_path` | Path to the xcode build output | FL_<wbr>CARTHAGE_<wbr>LOG_<wbr>PATH | 
+  `use_xcframeworks` | Create xcframework bundles instead of one framework per platform (requires Xcode 12+) | FL_<wbr>CARTHAGE_<wbr>USE_<wbr>XCFRAMEWORKS | `false`
+  `archive` | Archive built frameworks from the current project | FL_<wbr>CARTHAGE_<wbr>ARCHIVE | `false`
+  `executable` | Path to the `carthage` executable on your machine | FL_<wbr>CARTHAGE_<wbr>EXECUTABLE | `carthage`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

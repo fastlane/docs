@@ -25,11 +25,11 @@ Author | @KrauseFx
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `path` | Path to your Xcode project | 
-  `udid` | **DEPRECATED!** Use `:uuid` instead | [*](#parameters-legend-dynamic)
-  `uuid` | The UUID of the provisioning profile you want to use | [*](#parameters-legend-dynamic)
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `path` | Path to your Xcode project | FL_<wbr>PROJECT_<wbr>SIGNING_<wbr>PROJECT_<wbr>PATH | 
+  `udid` | **DEPRECATED!** Use `:uuid` instead | FL_<wbr>PROJECT_<wbr>SIGNING_<wbr>UDID | [*](#parameters-legend-dynamic)
+  `uuid` | The UUID of the provisioning profile you want to use | FL_<wbr>PROJECT_<wbr>SIGNING_<wbr>UUID | [*](#parameters-legend-dynamic)
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

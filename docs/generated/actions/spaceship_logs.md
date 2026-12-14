@@ -22,7 +22,7 @@ Returns | The array of Spaceship logs
 
 
 
-## 5 Examples
+## Examples {#examples}
 
 ```ruby
 spaceship_logs
@@ -61,13 +61,13 @@ spaceship_logs(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `latest` | Finds only the latest Spaceshop log file if set to true, otherwise returns all | `true`
-  `print_contents` | Prints the contents of the found Spaceship log file(s) | `false`
-  `print_paths` | Prints the paths of the found Spaceship log file(s) | `false`
-  `copy_to_path` | Copies the found Spaceship log file(s) to a directory | 
-  `copy_to_clipboard` | Copies the contents of the found Spaceship log file(s) to the clipboard | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `latest` | Finds only the latest Spaceshop log file if set to true, otherwise returns all |  | `true`
+  `print_contents` | Prints the contents of the found Spaceship log file(s) |  | `false`
+  `print_paths` | Prints the paths of the found Spaceship log file(s) |  | `false`
+  `copy_to_path` | Copies the found Spaceship log file(s) to a directory |  | 
+  `copy_to_clipboard` | Copies the contents of the found Spaceship log file(s) to the clipboard |  | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -160,7 +160,7 @@ Author | @KrauseFx
 
 
 
-## 3 Examples
+## Examples {#examples}
 
 ```ruby
 get_push_certificate
@@ -188,24 +188,24 @@ get_push_certificate(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `platform` | Set certificate's platform. Used for creation of production & development certificates. Supported platforms: ios, macos | `ios`
-  `development` | Renew the development push certificate instead of the production one | `false`
-  `website_push` | Create a Website Push certificate | `false`
-  `voip_push` | Create a VoIP Services certificate | `false`
-  `generate_p12` | Generate a p12 file additionally to a PEM file | `true`
-  `active_days_limit` | If the current certificate is active for less than this number of days, generate a new one | `30`
-  `force` | Create a new push certificate, even if the current one is active for 30 (or PEM_ACTIVE_DAYS_LIMIT) more days | `false`
-  `save_private_key` | Set to save the private RSA key | `true`
-  `app_identifier` | The bundle identifier of your app | [*](#parameters-legend-dynamic)
-  `username` | Your Apple ID Username | [*](#parameters-legend-dynamic)
-  `team_id` | The ID of your Developer Portal team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `team_name` | The name of your Developer Portal team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `p12_password` | The password that is used for your p12 file | 
-  `pem_name` | The file name of the generated .pem file | 
-  `output_path` | The path to a directory in which all certificates and private keys should be stored | `.`
-  `new_profile` | Block that is called if there is a new profile | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `platform` | Set certificate's platform. Used for creation of production & development certificates. Supported platforms: ios, macos | PEM_<wbr>PLATFORM | `ios`
+  `development` | Renew the development push certificate instead of the production one | PEM_<wbr>DEVELOPMENT | `false`
+  `website_push` | Create a Website Push certificate | PEM_<wbr>WEBSITE_<wbr>PUSH | `false`
+  `voip_push` | Create a VoIP Services certificate | PEM_<wbr>VOIP_<wbr>PUSH | `false`
+  `generate_p12` | Generate a p12 file additionally to a PEM file | PEM_<wbr>GENERATE_<wbr>P12_<wbr>FILE | `true`
+  `active_days_limit` | If the current certificate is active for less than this number of days, generate a new one | PEM_<wbr>ACTIVE_<wbr>DAYS_<wbr>LIMIT | `30`
+  `force` | Create a new push certificate, even if the current one is active for 30 (or PEM_ACTIVE_DAYS_LIMIT) more days | PEM_<wbr>FORCE | `false`
+  `save_private_key` | Set to save the private RSA key | PEM_<wbr>SAVE_<wbr>PRIVATEKEY | `true`
+  `app_identifier` | The bundle identifier of your app | PEM_<wbr>APP_<wbr>IDENTIFIER | [*](#parameters-legend-dynamic)
+  `username` | Your Apple ID Username | PEM_<wbr>USERNAME | [*](#parameters-legend-dynamic)
+  `team_id` | The ID of your Developer Portal team if you're in multiple teams | PEM_<wbr>TEAM_<wbr>ID | [*](#parameters-legend-dynamic)
+  `team_name` | The name of your Developer Portal team if you're in multiple teams | PEM_<wbr>TEAM_<wbr>NAME | [*](#parameters-legend-dynamic)
+  `p12_password` | The password that is used for your p12 file | PEM_<wbr>P12_<wbr>PASSWORD | 
+  `pem_name` | The file name of the generated .pem file | PEM_<wbr>FILE_<wbr>NAME | 
+  `output_path` | The path to a directory in which all certificates and private keys should be stored | PEM_<wbr>OUTPUT_<wbr>PATH | `.`
+  `new_profile` | Block that is called if there is a new profile |  | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

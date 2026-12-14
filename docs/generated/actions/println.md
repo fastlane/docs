@@ -21,7 +21,7 @@ Author | @KrauseFx
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 puts "Hi there"
@@ -33,9 +33,9 @@ puts "Hi there"
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `message` | Message to be printed out | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `message` | Message to be printed out | FL_<wbr>PUTS_<wbr>MESSAGE | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -22,7 +22,7 @@ Returns | The exit code of the sonar-scanner binary
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 sonar(
@@ -51,25 +51,25 @@ sonar(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `project_configuration_path` | The path to your sonar project configuration file; defaults to `sonar-project.properties` | 
-  `project_key` | The key sonar uses to identify the project, e.g. `name.gretzki.awesomeApp`. Must either be specified here or inside the sonar project configuration file | 
-  `project_name` | The name of the project that gets displayed on the sonar report page. Must either be specified here or inside the sonar project configuration file | 
-  `project_version` | The project's version that gets displayed on the sonar report page. Must either be specified here or inside the sonar project configuration file | 
-  `sources_path` | Comma-separated paths to directories containing source files. Must either be specified here or inside the sonar project configuration file | 
-  `exclusions` | Comma-separated paths to directories to be excluded from the analysis | 
-  `project_language` | Language key, e.g. objc | 
-  `source_encoding` | Used encoding of source files, e.g., UTF-8 | 
-  `sonar_runner_args` | Pass additional arguments to sonar-scanner. Be sure to provide the arguments with a leading `-D` e.g. FL_SONAR_RUNNER_ARGS="-Dsonar.verbose=true" | 
-  `sonar_login` | **DEPRECATED!** Login and password were deprecated in favor of login token. See https://community.sonarsource.com/t/deprecating-sonar-login-and-sonar-password-in-favor-of-sonar-token/95829 for more details - Pass the Sonar Login Token (e.g: xxxxxxprivate_token_XXXXbXX7e) | 
-  `sonar_token` | Pass the Sonar Token (e.g: xxxxxxprivate_token_XXXXbXX7e) | 
-  `sonar_url` | Pass the url of the Sonar server | 
-  `sonar_organization` | Key of the organization on SonarCloud | 
-  `branch_name` | Pass the branch name which is getting scanned | 
-  `pull_request_branch` | The name of the branch that contains the changes to be merged | 
-  `pull_request_base` | The long-lived branch into which the PR will be merged | 
-  `pull_request_key` | Unique identifier of your PR. Must correspond to the key of the PR in GitHub or TFS | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `project_configuration_path` | The path to your sonar project configuration file; defaults to `sonar-project.properties` | FL_<wbr>SONAR_<wbr>RUNNER_<wbr>PROPERTIES_<wbr>PATH | 
+  `project_key` | The key sonar uses to identify the project, e.g. `name.gretzki.awesomeApp`. Must either be specified here or inside the sonar project configuration file | FL_<wbr>SONAR_<wbr>RUNNER_<wbr>PROJECT_<wbr>KEY | 
+  `project_name` | The name of the project that gets displayed on the sonar report page. Must either be specified here or inside the sonar project configuration file | FL_<wbr>SONAR_<wbr>RUNNER_<wbr>PROJECT_<wbr>NAME | 
+  `project_version` | The project's version that gets displayed on the sonar report page. Must either be specified here or inside the sonar project configuration file | FL_<wbr>SONAR_<wbr>RUNNER_<wbr>PROJECT_<wbr>VERSION | 
+  `sources_path` | Comma-separated paths to directories containing source files. Must either be specified here or inside the sonar project configuration file | FL_<wbr>SONAR_<wbr>RUNNER_<wbr>SOURCES_<wbr>PATH | 
+  `exclusions` | Comma-separated paths to directories to be excluded from the analysis | FL_<wbr>SONAR_<wbr>RUNNER_<wbr>EXCLUSIONS | 
+  `project_language` | Language key, e.g. objc | FL_<wbr>SONAR_<wbr>RUNNER_<wbr>PROJECT_<wbr>LANGUAGE | 
+  `source_encoding` | Used encoding of source files, e.g., UTF-8 | FL_<wbr>SONAR_<wbr>RUNNER_<wbr>SOURCE_<wbr>ENCODING | 
+  `sonar_runner_args` | Pass additional arguments to sonar-scanner. Be sure to provide the arguments with a leading `-D` e.g. FL_SONAR_RUNNER_ARGS="-Dsonar.verbose=true" | FL_<wbr>SONAR_<wbr>RUNNER_<wbr>ARGS | 
+  `sonar_login` | **DEPRECATED!** Login and password were deprecated in favor of login token. See https://community.sonarsource.com/t/deprecating-sonar-login-and-sonar-password-in-favor-of-sonar-token/95829 for more details - Pass the Sonar Login Token (e.g: xxxxxxprivate_token_XXXXbXX7e) | FL_<wbr>SONAR_<wbr>LOGIN | 
+  `sonar_token` | Pass the Sonar Token (e.g: xxxxxxprivate_token_XXXXbXX7e) | FL_<wbr>SONAR_<wbr>TOKEN | 
+  `sonar_url` | Pass the url of the Sonar server | FL_<wbr>SONAR_<wbr>URL | 
+  `sonar_organization` | Key of the organization on SonarCloud | FL_<wbr>SONAR_<wbr>ORGANIZATION | 
+  `branch_name` | Pass the branch name which is getting scanned | FL_<wbr>SONAR_<wbr>RUNNER_<wbr>BRANCH_<wbr>NAME | 
+  `pull_request_branch` | The name of the branch that contains the changes to be merged | FL_<wbr>SONAR_<wbr>RUNNER_<wbr>PULL_<wbr>REQUEST_<wbr>BRANCH | 
+  `pull_request_base` | The long-lived branch into which the PR will be merged | FL_<wbr>SONAR_<wbr>RUNNER_<wbr>PULL_<wbr>REQUEST_<wbr>BASE | 
+  `pull_request_key` | Unique identifier of your PR. Must correspond to the key of the PR in GitHub or TFS | FL_<wbr>SONAR_<wbr>RUNNER_<wbr>PULL_<wbr>REQUEST_<wbr>KEY | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

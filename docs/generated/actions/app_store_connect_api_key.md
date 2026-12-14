@@ -21,7 +21,7 @@ Author | @joshdholtz
 
 
 
-## 4 Examples
+## Examples {#examples}
 
 ```ruby
 app_store_connect_api_key(
@@ -62,16 +62,16 @@ app_store_connect_api_key(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `key_id` | The key ID | 
-  `issuer_id` | The issuer ID. It should be nil if the key is individual API key | 
-  `key_filepath` | The path to the key p8 file | 
-  `key_content` | The content of the key p8 file | 
-  `is_key_content_base64` | Whether :key_content is Base64 encoded or not | `false`
-  `duration` | The token session duration | `500`
-  `in_house` | Is App Store or Enterprise (in house) team? App Store Connect API cannot determine this on its own (yet) | `false`
-  `set_spaceship_token` | Authorizes all Spaceship::ConnectAPI requests by automatically setting Spaceship::ConnectAPI.token | `true`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `key_id` | The key ID | APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY_<wbr>KEY_<wbr>ID | 
+  `issuer_id` | The issuer ID. It should be nil if the key is individual API key | APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY_<wbr>ISSUER_<wbr>ID | 
+  `key_filepath` | The path to the key p8 file | APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY_<wbr>KEY_<wbr>FILEPATH | 
+  `key_content` | The content of the key p8 file | APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY_<wbr>KEY | 
+  `is_key_content_base64` | Whether :key_content is Base64 encoded or not | APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY_<wbr>IS_<wbr>KEY_<wbr>CONTENT_<wbr>BASE64 | `false`
+  `duration` | The token session duration | APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY_<wbr>DURATION | `500`
+  `in_house` | Is App Store or Enterprise (in house) team? App Store Connect API cannot determine this on its own (yet) | APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY_<wbr>IN_<wbr>HOUSE | `false`
+  `set_spaceship_token` | Authorizes all Spaceship::ConnectAPI requests by automatically setting Spaceship::ConnectAPI.token | APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY_<wbr>SET_<wbr>SPACESHIP_<wbr>TOKEN | `true`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

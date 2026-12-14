@@ -127,6 +127,16 @@ The result lists all active builds and processing builds:
 +-----------+---------+----------+
 ```
 
+## Distribute a build
+
+To distribute a build that is already uploaded, for example after it was uploaded with `skip_waiting_for_build_processing`, use
+
+```no-highlight
+fastlane pilot distribute --groups "Team 1,Team 2"
+```
+
+This distributes the most recently uploaded build. Use `--app_version` and `--build_number` to pick another one, and `--distribute_external` to distribute it to external testers. In a `Fastfile`, use `upload_to_testflight(distribute_only: true, groups: ["Team 1"])`.
+
 ## Managing beta testers
 
 ### List of Testers
@@ -297,7 +307,7 @@ Author | @KrauseFx
 
 
 
-## 7 Examples
+## Examples {#examples}
 
 ```ruby
 upload_to_testflight
@@ -375,51 +385,51 @@ upload_to_testflight(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | 
-  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) | 
-  `username` | Your Apple ID Username | [*](#parameters-legend-dynamic)
-  `app_identifier` | The bundle identifier of the app to upload or manage testers (optional) | [*](#parameters-legend-dynamic)
-  `app_platform` | The platform to use (optional) | 
-  `apple_id` | Apple ID property in the App Information section in App Store Connect | [*](#parameters-legend-dynamic)
-  `ipa` | Path to the ipa file to upload | [*](#parameters-legend-dynamic)
-  `pkg` | Path to your pkg file | [*](#parameters-legend-dynamic)
-  `demo_account_required` | Do you need a demo account when Apple does review? | 
-  `beta_app_review_info` | Beta app review information for contact info and demo account | 
-  `localized_app_info` | Localized beta app test info for description, feedback email, marketing url, and privacy policy | 
-  `beta_app_description` | Provide the 'Beta App Description' when uploading a new build | 
-  `beta_app_feedback_email` | Provide the beta app email when uploading a new build | 
-  `localized_build_info` | Localized beta app test info for what's new | 
-  `changelog` | Provide the 'What to Test' text when uploading a new build | 
-  `skip_submission` | Skip the distributing action of pilot and only upload the ipa file | `false`
-  `skip_waiting_for_build_processing` | If set to true, the `distribute_external` option won't work and no build will be distributed to testers. (You might want to use this option if you are using this action on CI and have to pay for 'minutes used' on your CI plan). If set to `true` and a changelog is provided, it will partially wait for the build to appear on AppStore Connect so the changelog can be set, and skip the remaining processing steps | `false`
-  `update_build_info_on_upload` | **DEPRECATED!** Update build info immediately after validation. This is deprecated and will be removed in a future release. App Store Connect no longer supports setting build info until after build processing has completed, which is when build info is updated by default | `false`
-  `app_clip_invocations` | Add beta app clip invocations to your builds in TestFlight | 
-  `overwrite_app_clip_invocations` | Clear all previous beta app clip invocations before adding new ones | `false`
-  `routing_app_coverage_file` | Path to the routing app coverage file (`.geojson`) that is required for routing apps. It will be uploaded to the editable App Store version of the app | 
-  `distribute_only` | Distribute a previously uploaded build (equivalent to the `fastlane pilot distribute` command) | `false`
-  `uses_non_exempt_encryption` | Provide the 'Uses Non-Exempt Encryption' for export compliance. This is used if there is 'ITSAppUsesNonExemptEncryption' is not set in the Info.plist | `false`
-  `distribute_external` | Should the build be distributed to external testers? If set to true, use of `groups` option is required | `false`
-  `notify_external_testers` | Should notify external testers? (Not setting a value will use App Store Connect's default which is to notify) | 
-  `app_version` | The version number of the application build to distribute. If the version number is not specified, then the most recent build uploaded to TestFlight will be distributed. If specified, the most recent build for the version number will be distributed | 
-  `build_number` | The build number of the application build to distribute. If the build number is not specified, the most recent build is distributed | 
-  `expire_previous_builds` | Should expire previous builds? | `false`
-  `first_name` | The tester's first name | 
-  `last_name` | The tester's last name | 
-  `email` | The tester's email | 
-  `testers_file_path` | Path to a CSV file of testers | `./testers.csv`
-  `groups` | Associate tester to one group or more by group name / group id. E.g. `-g "Team 1","a06cf5b5-95a9-4beb-88c6-f22bd6b3f7a2"` This is required when `distribute_external` option is set to true or when we want to add a tester to one or more external testing groups  | 
-  `team_id` | The ID of your App Store Connect team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `team_name` | The name of your App Store Connect team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `dev_portal_team_id` | The short ID of your team in the developer portal, if you're in multiple teams. Different from your iTC team ID! | [*](#parameters-legend-dynamic)
-  `itc_provider` | The provider short name to be used with the iTMSTransporter to identify your team. This value will override the automatically detected provider short name. To get provider short name run `xcrun iTMSTransporter -m provider -u 'USERNAME' -p 'PASSWORD' -account_type itunes_connect -v off`. The short names of providers should be listed in the second column | 
-  `provider_public_id` | The provider public ID to be used with altool (--provider-public-id). This value will override the automatically detected provider value for altool uploads. Required after Xcode 26 when your account is associated with multiple providers and using username/app-password authentication | 
-  `wait_processing_interval` | Interval in seconds to wait for App Store Connect processing | `30`
-  `wait_processing_timeout_duration` | Timeout duration in seconds to wait for App Store Connect processing. If set, after exceeding timeout duration, this will `force stop` to wait for App Store Connect processing and exit with exception | 
-  `wait_for_uploaded_build` | **DEPRECATED!** No longer needed with the transition over to the App Store Connect API - Use version info from uploaded ipa file to determine what build to use for distribution. If set to false, latest processing or any latest build will be used | `false`
-  `reject_build_waiting_for_review` | Expire previous if it's 'waiting for review' | `false`
-  `submit_beta_review` | Send the build for a beta review | `true`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | PILOT_<wbr>API_<wbr>KEY_<wbr>PATH,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY_<wbr>PATH | 
+  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) | PILOT_<wbr>API_<wbr>KEY,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY | 
+  `username` | Your Apple ID Username | PILOT_<wbr>USERNAME | [*](#parameters-legend-dynamic)
+  `app_identifier` | The bundle identifier of the app to upload or manage testers (optional) | PILOT_<wbr>APP_<wbr>IDENTIFIER | [*](#parameters-legend-dynamic)
+  `app_platform` | The platform to use (optional) | PILOT_<wbr>PLATFORM | 
+  `apple_id` | Apple ID property in the App Information section in App Store Connect | PILOT_<wbr>APPLE_<wbr>ID | [*](#parameters-legend-dynamic)
+  `ipa` | Path to the ipa file to upload | PILOT_<wbr>IPA | [*](#parameters-legend-dynamic)
+  `pkg` | Path to your pkg file | PILOT_<wbr>PKG | [*](#parameters-legend-dynamic)
+  `demo_account_required` | Do you need a demo account when Apple does review? | DEMO_<wbr>ACCOUNT_<wbr>REQUIRED | 
+  `beta_app_review_info` | Beta app review information for contact info and demo account | PILOT_<wbr>BETA_<wbr>APP_<wbr>REVIEW_<wbr>INFO | 
+  `localized_app_info` | Localized beta app test info for description, feedback email, marketing url, and privacy policy | PILOT_<wbr>LOCALIZED_<wbr>APP_<wbr>INFO | 
+  `beta_app_description` | Provide the 'Beta App Description' when uploading a new build | PILOT_<wbr>BETA_<wbr>APP_<wbr>DESCRIPTION | 
+  `beta_app_feedback_email` | Provide the beta app email when uploading a new build | PILOT_<wbr>BETA_<wbr>APP_<wbr>FEEDBACK | 
+  `localized_build_info` | Localized beta app test info for what's new | PILOT_<wbr>LOCALIZED_<wbr>BUILD_<wbr>INFO | 
+  `changelog` | Provide the 'What to Test' text when uploading a new build | PILOT_<wbr>CHANGELOG | 
+  `skip_submission` | Skip the distributing action of pilot and only upload the ipa file | PILOT_<wbr>SKIP_<wbr>SUBMISSION | `false`
+  `skip_waiting_for_build_processing` | If set to true, the `distribute_external` option won't work and no build will be distributed to testers. (You might want to use this option if you are using this action on CI and have to pay for 'minutes used' on your CI plan). If set to `true` and a changelog is provided, it will partially wait for the build to appear on AppStore Connect so the changelog can be set, and skip the remaining processing steps | PILOT_<wbr>SKIP_<wbr>WAITING_<wbr>FOR_<wbr>BUILD_<wbr>PROCESSING | `false`
+  `update_build_info_on_upload` | **DEPRECATED!** Update build info immediately after validation. This is deprecated and will be removed in a future release. App Store Connect no longer supports setting build info until after build processing has completed, which is when build info is updated by default | PILOT_<wbr>UPDATE_<wbr>BUILD_<wbr>INFO_<wbr>ON_<wbr>UPLOAD | `false`
+  `app_clip_invocations` | Add beta app clip invocations to your builds in TestFlight | PILOT_<wbr>APP_<wbr>CLIP_<wbr>INVOCATIONS | 
+  `overwrite_app_clip_invocations` | Clear all previous beta app clip invocations before adding new ones | PILOT_<wbr>APP_<wbr>CLIPS_<wbr>OVERWRITE_<wbr>INVOCATIONS | `false`
+  `routing_app_coverage_file` | Path to the routing app coverage file (`.geojson`) that is required for routing apps. It will be uploaded to the editable App Store version of the app | PILOT_<wbr>ROUTING_<wbr>APP_<wbr>COVERAGE_<wbr>FILE | 
+  `distribute_only` | Distribute a previously uploaded build (equivalent to the `fastlane pilot distribute` command) | PILOT_<wbr>DISTRIBUTE_<wbr>ONLY | `false`
+  `uses_non_exempt_encryption` | Provide the 'Uses Non-Exempt Encryption' for export compliance. This is used if there is 'ITSAppUsesNonExemptEncryption' is not set in the Info.plist | PILOT_<wbr>USES_<wbr>NON_<wbr>EXEMPT_<wbr>ENCRYPTION | `false`
+  `distribute_external` | Should the build be distributed to external testers? If set to true, use of `groups` option is required | PILOT_<wbr>DISTRIBUTE_<wbr>EXTERNAL | `false`
+  `notify_external_testers` | Should notify external testers? (Not setting a value will use App Store Connect's default which is to notify) | PILOT_<wbr>NOTIFY_<wbr>EXTERNAL_<wbr>TESTERS | 
+  `app_version` | The version number of the application build to distribute. If the version number is not specified, then the most recent build uploaded to TestFlight will be distributed. If specified, the most recent build for the version number will be distributed | PILOT_<wbr>APP_<wbr>VERSION | 
+  `build_number` | The build number of the application build to distribute. If the build number is not specified, the most recent build is distributed | PILOT_<wbr>BUILD_<wbr>NUMBER | 
+  `expire_previous_builds` | Should expire previous builds? | PILOT_<wbr>EXPIRE_<wbr>PREVIOUS_<wbr>BUILDS | `false`
+  `first_name` | The tester's first name | PILOT_<wbr>TESTER_<wbr>FIRST_<wbr>NAME | 
+  `last_name` | The tester's last name | PILOT_<wbr>TESTER_<wbr>LAST_<wbr>NAME | 
+  `email` | The tester's email | PILOT_<wbr>TESTER_<wbr>EMAIL | 
+  `testers_file_path` | Path to a CSV file of testers | PILOT_<wbr>TESTERS_<wbr>FILE | `./testers.csv`
+  `groups` | Groups, by name or id, to distribute the build to, or to add the tester to. E.g. `-g "Team 1","a06cf5b5-95a9-4beb-88c6-f22bd6b3f7a2"`. Required when `distribute_external` is true. A build still processing isn't distributed when `skip_waiting_for_build_processing` is used | PILOT_<wbr>GROUPS | 
+  `team_id` | The ID of your App Store Connect team if you're in multiple teams | PILOT_<wbr>TEAM_<wbr>ID | [*](#parameters-legend-dynamic)
+  `team_name` | The name of your App Store Connect team if you're in multiple teams | PILOT_<wbr>TEAM_<wbr>NAME | [*](#parameters-legend-dynamic)
+  `dev_portal_team_id` | The short ID of your team in the developer portal, if you're in multiple teams. Different from your iTC team ID! | PILOT_<wbr>DEV_<wbr>PORTAL_<wbr>TEAM_<wbr>ID | [*](#parameters-legend-dynamic)
+  `itc_provider` | The provider short name to be used with the iTMSTransporter to identify your team. This value will override the automatically detected provider short name. To get provider short name run `xcrun iTMSTransporter -m provider -u 'USERNAME' -p 'PASSWORD' -account_type itunes_connect -v off`. The short names of providers should be listed in the second column | PILOT_<wbr>ITC_<wbr>PROVIDER | 
+  `provider_public_id` | The provider public ID to be used with altool (--provider-public-id). This value will override the automatically detected provider value for altool uploads. Required after Xcode 26 when your account is associated with multiple providers and using username/app-password authentication | PILOT_<wbr>PROVIDER_<wbr>PUBLIC_<wbr>ID | 
+  `wait_processing_interval` | Interval in seconds to wait for App Store Connect processing | PILOT_<wbr>WAIT_<wbr>PROCESSING_<wbr>INTERVAL | `30`
+  `wait_processing_timeout_duration` | Timeout duration in seconds to wait for App Store Connect processing. If set, after exceeding timeout duration, this will `force stop` to wait for App Store Connect processing and exit with exception | PILOT_<wbr>WAIT_<wbr>PROCESSING_<wbr>TIMEOUT_<wbr>DURATION | 
+  `wait_for_uploaded_build` | **DEPRECATED!** No longer needed with the transition over to the App Store Connect API - Use version info from uploaded ipa file to determine what build to use for distribution. If set to false, latest processing or any latest build will be used | PILOT_<wbr>WAIT_<wbr>FOR_<wbr>UPLOADED_<wbr>BUILD | `false`
+  `reject_build_waiting_for_review` | Expire previous if it's 'waiting for review' | PILOT_<wbr>REJECT_<wbr>PREVIOUS_<wbr>BUILD | `false`
+  `submit_beta_review` | Send the build for a beta review | PILOT_<wbr>DISTRIBUTE_<wbr>EXTERNAL | `true`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -21,7 +21,7 @@ Author | @JaviSoto, @KrauseFx
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 ensure_xcode_version(version: "12.5")
@@ -33,10 +33,10 @@ ensure_xcode_version(version: "12.5")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `version` | Xcode version to verify that is selected | 
-  `strict` | Should the version be verified strictly (all 3 version numbers), or matching only the given version numbers (i.e. `11.3` == `11.3.x`) | `true`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `version` | Xcode version to verify that is selected | FL_<wbr>ENSURE_<wbr>XCODE_<wbr>VERSION | 
+  `strict` | Should the version be verified strictly (all 3 version numbers), or matching only the given version numbers (i.e. `11.3` == `11.3.x`) |  | `true`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

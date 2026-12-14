@@ -21,7 +21,7 @@ Author | @hjanuschka
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 install_on_device(
@@ -36,12 +36,12 @@ install_on_device(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `extra` | Extra Command-line arguments passed to ios-deploy | 
-  `device_id` | id of the device / if not set defaults to first found device | 
-  `skip_wifi` | Do not search for devices via WiFi | 
-  `ipa` | The IPA file to put on the device | [*](#parameters-legend-dynamic)
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `extra` | Extra Command-line arguments passed to ios-deploy | FL_<wbr>IOD_<wbr>EXTRA | 
+  `device_id` | id of the device / if not set defaults to first found device | FL_<wbr>IOD_<wbr>DEVICE_<wbr>ID | 
+  `skip_wifi` | Do not search for devices via WiFi | FL_<wbr>IOD_<wbr>WIFI | 
+  `ipa` | The IPA file to put on the device | FL_<wbr>IOD_<wbr>IPA | [*](#parameters-legend-dynamic)
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

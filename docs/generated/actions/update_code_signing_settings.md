@@ -22,7 +22,7 @@ Returns | The current status (boolean) of codesigning after modification
 
 
 
-## 3 Examples
+## Examples {#examples}
 
 ```ruby
  # manual code signing
@@ -60,19 +60,19 @@ update_code_signing_settings(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `path` | Path to your Xcode project | [*](#parameters-legend-dynamic)
-  `use_automatic_signing` | Defines if project should use automatic signing | `false`
-  `sdk` | Build target SDKs (iphoneos*, macosx*, iphonesimulator*) | 
-  `team_id` | Team ID, is used when upgrading project | 
-  `targets` | Specify targets you want to toggle the signing mech. (default to all targets) | 
-  `build_configurations` | Specify build_configurations you want to toggle the signing mech. (default to all configurations) | 
-  `code_sign_identity` | Code signing identity type (iPhone Developer, iPhone Distribution) | 
-  `entitlements_file_path` | Path to your entitlements file | 
-  `profile_name` | Provisioning profile name to use for code signing | 
-  `profile_uuid` | Provisioning profile UUID to use for code signing | 
-  `bundle_identifier` | Application Product Bundle Identifier | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `path` | Path to your Xcode project | FL_<wbr>PROJECT_<wbr>SIGNING_<wbr>PROJECT_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `use_automatic_signing` | Defines if project should use automatic signing | FL_<wbr>PROJECT_<wbr>USE_<wbr>AUTOMATIC_<wbr>SIGNING | `false`
+  `sdk` | Build target SDKs (iphoneos*, macosx*, iphonesimulator*) | FASTLANE_<wbr>BUILD_<wbr>SDK | 
+  `team_id` | Team ID, is used when upgrading project | FASTLANE_<wbr>TEAM_<wbr>ID | 
+  `targets` | Specify targets you want to toggle the signing mech. (default to all targets) | FL_<wbr>PROJECT_<wbr>SIGNING_<wbr>TARGETS | 
+  `build_configurations` | Specify build_configurations you want to toggle the signing mech. (default to all configurations) | FL_<wbr>PROJECT_<wbr>SIGNING_<wbr>BUILD_<wbr>CONFIGURATIONS | 
+  `code_sign_identity` | Code signing identity type (iPhone Developer, iPhone Distribution) | FL_<wbr>CODE_<wbr>SIGN_<wbr>IDENTITY | 
+  `entitlements_file_path` | Path to your entitlements file | FL_<wbr>CODE_<wbr>SIGN_<wbr>ENTITLEMENTS_<wbr>FILE_<wbr>PATH | 
+  `profile_name` | Provisioning profile name to use for code signing | FL_<wbr>PROVISIONING_<wbr>PROFILE_<wbr>SPECIFIER | 
+  `profile_uuid` | Provisioning profile UUID to use for code signing | FL_<wbr>PROVISIONING_<wbr>PROFILE | 
+  `bundle_identifier` | Application Product Bundle Identifier | FL_<wbr>APP_<wbr>IDENTIFIER | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

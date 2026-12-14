@@ -21,7 +21,7 @@ Author | @tnj, @tomorrowkey
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 deploygate(
@@ -51,17 +51,17 @@ deploygate(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `api_token` | Deploygate API Token | 
-  `user` | Target username or organization name | 
-  `ipa` | Path to your IPA file. Optional if you use the _gym_ or _xcodebuild_ action | [*](#parameters-legend-dynamic)
-  `apk` | Path to your APK file | [*](#parameters-legend-dynamic)
-  `message` | Release Notes | `No changelog provided`
-  `distribution_key` | Target Distribution Key | 
-  `release_note` | Release note for distribution page | 
-  `disable_notify` | Disables Push notification emails | `false`
-  `distribution_name` | Target Distribution Name | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `api_token` | Deploygate API Token | DEPLOYGATE_<wbr>API_<wbr>TOKEN | 
+  `user` | Target username or organization name | DEPLOYGATE_<wbr>USER | 
+  `ipa` | Path to your IPA file. Optional if you use the _gym_ or _xcodebuild_ action | DEPLOYGATE_<wbr>IPA_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `apk` | Path to your APK file | DEPLOYGATE_<wbr>APK_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `message` | Release Notes | DEPLOYGATE_<wbr>MESSAGE | `No changelog provided`
+  `distribution_key` | Target Distribution Key | DEPLOYGATE_<wbr>DISTRIBUTION_<wbr>KEY | 
+  `release_note` | Release note for distribution page | DEPLOYGATE_<wbr>RELEASE_<wbr>NOTE | 
+  `disable_notify` | Disables Push notification emails | DEPLOYGATE_<wbr>DISABLE_<wbr>NOTIFY | `false`
+  `distribution_name` | Target Distribution Name | DEPLOYGATE_<wbr>DISTRIBUTION_<wbr>NAME | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

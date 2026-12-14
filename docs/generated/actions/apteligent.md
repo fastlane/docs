@@ -21,7 +21,7 @@ Author | @Mo7amedFouad
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 apteligent(
@@ -36,11 +36,11 @@ apteligent(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `dsym` | dSYM.zip file to upload to Apteligent | 
-  `app_id` | Apteligent App ID key e.g. 569f5c87cb99e10e00c7xxxx | 
-  `api_key` | Apteligent App API key e.g. IXPQIi8yCbHaLliqzRoo065tH0lxxxxx | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `dsym` | dSYM.zip file to upload to Apteligent | FL_<wbr>APTELIGENT_<wbr>FILE | 
+  `app_id` | Apteligent App ID key e.g. 569f5c87cb99e10e00c7xxxx | FL_<wbr>APTELIGENT_<wbr>APP_<wbr>ID | 
+  `api_key` | Apteligent App API key e.g. IXPQIi8yCbHaLliqzRoo065tH0lxxxxx | FL_<wbr>APTELIGENT_<wbr>API_<wbr>KEY | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

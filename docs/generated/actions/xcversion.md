@@ -21,7 +21,7 @@ Author | @oysta, @rogerluan
 
 
 
-## 3 Examples
+## Examples {#examples}
 
 ```ruby
 xcversion(version: "8.1") # Selects Xcode 8.1.0
@@ -41,9 +41,9 @@ xcversion # When missing, the version value defaults to the value specified in t
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `version` | The version of Xcode to select specified as a Gem::Version requirement string (e.g. '~> 7.1.0'). Defaults to the value specified in the .xcode-version file  | [*](#parameters-legend-dynamic)
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `version` | The version of Xcode to select specified as a Gem::Version requirement string (e.g. '~> 7.1.0'). Defaults to the value specified in the .xcode-version file  | FL_<wbr>XCODE_<wbr>VERSION | [*](#parameters-legend-dynamic)
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

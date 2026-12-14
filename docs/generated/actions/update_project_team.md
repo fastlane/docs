@@ -21,7 +21,7 @@ Author | @lgaches, @iBotPeaches
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 update_project_team
@@ -40,11 +40,11 @@ update_project_team(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `path` | Path to your Xcode project | [*](#parameters-legend-dynamic)
-  `targets` | Name of the targets you want to update | 
-  `teamid` | The Team ID you want to use | [*](#parameters-legend-dynamic)
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `path` | Path to your Xcode project | FL_<wbr>PROJECT_<wbr>SIGNING_<wbr>PROJECT_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `targets` | Name of the targets you want to update | FL_<wbr>PROJECT_<wbr>TARGET | 
+  `teamid` | The Team ID you want to use | FL_<wbr>PROJECT_<wbr>TEAM_<wbr>ID | [*](#parameters-legend-dynamic)
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

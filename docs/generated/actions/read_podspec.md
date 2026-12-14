@@ -21,7 +21,7 @@ Author | @czechboy0
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 spec = read_podspec
@@ -39,9 +39,9 @@ spec = read_podspec(path: "./XcodeServerSDK.podspec")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `path` | Path to the podspec to be read | [*](#parameters-legend-dynamic)
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `path` | Path to the podspec to be read | FL_<wbr>READ_<wbr>PODSPEC_<wbr>PATH | [*](#parameters-legend-dynamic)
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

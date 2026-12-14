@@ -21,7 +21,7 @@ Author | @KrauseFx
 
 
 
-## 5 Examples
+## Examples {#examples}
 
 ```ruby
 ensure_no_debug_code(text: "// TODO")
@@ -55,14 +55,14 @@ ensure_no_debug_code(text: "<<<<<<",
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `text` | The text that must not be in the code base | 
-  `path` | The directory containing all the source files | `.`
-  `extension` | The extension that should be searched for | 
-  `extensions` | An array of file extensions that should be searched for | 
-  `exclude` | Exclude a certain pattern from the search | 
-  `exclude_dirs` | An array of dirs that should not be included in the search | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `text` | The text that must not be in the code base | FL_<wbr>ENSURE_<wbr>NO_<wbr>DEBUG_<wbr>CODE_<wbr>TEXT | 
+  `path` | The directory containing all the source files | FL_<wbr>ENSURE_<wbr>NO_<wbr>DEBUG_<wbr>CODE_<wbr>PATH | `.`
+  `extension` | The extension that should be searched for | FL_<wbr>ENSURE_<wbr>NO_<wbr>DEBUG_<wbr>CODE_<wbr>EXTENSION | 
+  `extensions` | An array of file extensions that should be searched for | FL_<wbr>ENSURE_<wbr>NO_<wbr>DEBUG_<wbr>CODE_<wbr>EXTENSIONS | 
+  `exclude` | Exclude a certain pattern from the search | FL_<wbr>ENSURE_<wbr>NO_<wbr>DEBUG_<wbr>CODE_<wbr>EXCLUDE | 
+  `exclude_dirs` | An array of dirs that should not be included in the search | FL_<wbr>ENSURE_<wbr>NO_<wbr>DEBUG_<wbr>CODE_<wbr>EXCLUDE_<wbr>DIRS | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

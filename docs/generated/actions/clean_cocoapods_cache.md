@@ -21,7 +21,7 @@ Author | @alexmx
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 clean_cocoapods_cache
@@ -37,13 +37,13 @@ clean_cocoapods_cache(name: "CACHED_POD")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `name` | Pod name to be removed from cache | 
-  `no_ansi` | Show output without ANSI codes | `false`
-  `verbose` | Show more debugging information | `false`
-  `silent` | Show nothing | `false`
-  `allow_root` | Allows CocoaPods to run as root | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `name` | Pod name to be removed from cache | FL_<wbr>CLEAN_<wbr>COCOAPODS_<wbr>CACHE_<wbr>DEVELOPMENT | 
+  `no_ansi` | Show output without ANSI codes | FL_<wbr>CLEAN_<wbr>COCOAPODS_<wbr>CACHE_<wbr>NO_<wbr>ANSI | `false`
+  `verbose` | Show more debugging information | FL_<wbr>CLEAN_<wbr>COCOAPODS_<wbr>CACHE_<wbr>VERBOSE | `false`
+  `silent` | Show nothing | FL_<wbr>CLEAN_<wbr>COCOAPODS_<wbr>CACHE_<wbr>SILENT | `false`
+  `allow_root` | Allows CocoaPods to run as root | FL_<wbr>CLEAN_<wbr>COCOAPODS_<wbr>CACHE_<wbr>ALLOW_<wbr>ROOT | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

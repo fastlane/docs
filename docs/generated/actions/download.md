@@ -21,7 +21,7 @@ Author | @KrauseFx
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 data = download(url: "https://host.com/api.json")
@@ -33,9 +33,9 @@ data = download(url: "https://host.com/api.json")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `url` | The URL that should be downloaded | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `url` | The URL that should be downloaded | FL_<wbr>DOWNLOAD_<wbr>URL | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 
