@@ -71,8 +71,11 @@
   {%- for lang in config.theme.hljs_languages %}
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/languages/{{lang}}.min.js"></script>
   {%- endfor %}
-  <script>hljs.registerAliases('no-highlight', { languageName: 'plaintext' });</script>
-  <script>hljs.initHighlightingOnLoad();</script>
+  <script>
+    hljs.registerAliases('no-highlight', { languageName: 'plaintext' });
+    hljs.registerAliases('objective-c', { languageName: 'objectivec' });
+    hljs.initHighlightingOnLoad();
+  </script>
   {%- endif %}
   {%- endblock %}
 
