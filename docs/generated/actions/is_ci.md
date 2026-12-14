@@ -21,7 +21,7 @@ Author | @KrauseFx
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 if is_ci

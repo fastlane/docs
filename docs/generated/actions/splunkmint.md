@@ -21,7 +21,7 @@ Author | @xfreebird
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 splunkmint(
@@ -37,17 +37,17 @@ splunkmint(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `dsym` | dSYM.zip file to upload to Splunk MINT | 
-  `api_key` | Splunk MINT App API key e.g. f57a57ca | 
-  `api_token` | Splunk MINT API token e.g. e05ba40754c4869fb7e0b61 | 
-  `verbose` | Make detailed output | `false`
-  `upload_progress` | Show upload progress | `false`
-  `proxy_username` | Proxy username | 
-  `proxy_password` | Proxy password | 
-  `proxy_address` | Proxy address | 
-  `proxy_port` | Proxy port | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `dsym` | dSYM.zip file to upload to Splunk MINT | FL_<wbr>SPLUNKMINT_<wbr>FILE | 
+  `api_key` | Splunk MINT App API key e.g. f57a57ca | FL_<wbr>SPLUNKMINT_<wbr>API_<wbr>KEY | 
+  `api_token` | Splunk MINT API token e.g. e05ba40754c4869fb7e0b61 | FL_<wbr>SPLUNKMINT_<wbr>API_<wbr>TOKEN | 
+  `verbose` | Make detailed output | FL_<wbr>SPLUNKMINT_<wbr>VERBOSE | `false`
+  `upload_progress` | Show upload progress | FL_<wbr>SPLUNKMINT_<wbr>UPLOAD_<wbr>PROGRESS | `false`
+  `proxy_username` | Proxy username | FL_<wbr>SPLUNKMINT_<wbr>PROXY_<wbr>USERNAME | 
+  `proxy_password` | Proxy password | FL_<wbr>SPLUNKMINT_<wbr>PROXY_<wbr>PASSWORD | 
+  `proxy_address` | Proxy address | FL_<wbr>SPLUNKMINT_<wbr>PROXY_<wbr>ADDRESS | 
+  `proxy_port` | Proxy port | FL_<wbr>SPLUNKMINT_<wbr>PROXY_<wbr>PORT | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

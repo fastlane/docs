@@ -21,7 +21,7 @@ Author | @braunico
 
 
 
-## 4 Examples
+## Examples {#examples}
 
 ```ruby
 git_submodule_update
@@ -45,10 +45,10 @@ git_submodule_update(recursive: true, init: true)
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `recursive` | Should the submodules be updated recursively? | `false`
-  `init` | Should the submodules be initiated before update? | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `recursive` | Should the submodules be updated recursively? |  | `false`
+  `init` | Should the submodules be initiated before update? |  | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -21,7 +21,7 @@ Author | @fjcaetano, @nxtstep
 
 
 
-## 6 Examples
+## Examples {#examples}
 
 ```ruby
 spm
@@ -68,24 +68,24 @@ spm(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `command` | The swift command (one of: build, test, clean, reset, update, resolve, generate-xcodeproj, init) | `build`
-  `enable_code_coverage` | Enables code coverage for the generated Xcode project when using the 'generate-xcodeproj' and the 'test' command | 
-  `scratch_path` | Specify build/cache directory [default: ./.build] | 
-  `parallel` | Enables running tests in parallel when using the 'test' command | `false`
-  `build_path` | **DEPRECATED!** `build_path` option is deprecated, use `scratch_path` instead - Specify build/cache directory [default: ./.build] | 
-  `package_path` | Change working directory before any other operation | 
-  `xcconfig` | Use xcconfig file to override swift package generate-xcodeproj defaults | 
-  `configuration` | Build with configuration (debug\|release) [default: debug] | 
-  `disable_sandbox` | Disable using the sandbox when executing subprocesses | `false`
-  `xcpretty_output` | Specifies the output type for xcpretty. eg. 'test', or 'simple' | 
-  `xcpretty_args` | Pass in xcpretty additional command line arguments (e.g. '--test --no-color' or '--tap --no-utf'), requires xcpretty_output to be specified also | 
-  `skip_update` | Skip updating dependencies from their remote during a resolution | `false`
-  `verbose` | Increase verbosity of informational output | `false`
-  `very_verbose` | Increase verbosity to include debug output | `false`
-  `simulator` | Specifies the simulator to pass for Swift Compiler (one of: iphonesimulator, macosx) | 
-  `simulator_arch` | Specifies the architecture of the simulator to pass for Swift Compiler (one of: x86_64, arm64). Requires the simulator option to be specified also, otherwise, it's ignored | `arm64`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `command` | The swift command (one of: build, test, clean, reset, update, resolve, generate-xcodeproj, init) | FL_<wbr>SPM_<wbr>COMMAND | `build`
+  `enable_code_coverage` | Enables code coverage for the generated Xcode project when using the 'generate-xcodeproj' and the 'test' command | FL_<wbr>SPM_<wbr>ENABLE_<wbr>CODE_<wbr>COVERAGE | 
+  `scratch_path` | Specify build/cache directory [default: ./.build] | FL_<wbr>SPM_<wbr>SCRATCH_<wbr>PATH | 
+  `parallel` | Enables running tests in parallel when using the 'test' command | FL_<wbr>SPM_<wbr>PARALLEL | `false`
+  `build_path` | **DEPRECATED!** `build_path` option is deprecated, use `scratch_path` instead - Specify build/cache directory [default: ./.build] | FL_<wbr>SPM_<wbr>BUILD_<wbr>PATH | 
+  `package_path` | Change working directory before any other operation | FL_<wbr>SPM_<wbr>PACKAGE_<wbr>PATH | 
+  `xcconfig` | Use xcconfig file to override swift package generate-xcodeproj defaults | FL_<wbr>SPM_<wbr>XCCONFIG | 
+  `configuration` | Build with configuration (debug\|release) [default: debug] | FL_<wbr>SPM_<wbr>CONFIGURATION | 
+  `disable_sandbox` | Disable using the sandbox when executing subprocesses | FL_<wbr>SPM_<wbr>DISABLE_<wbr>SANDBOX | `false`
+  `xcpretty_output` | Specifies the output type for xcpretty. eg. 'test', or 'simple' | FL_<wbr>SPM_<wbr>XCPRETTY_<wbr>OUTPUT | 
+  `xcpretty_args` | Pass in xcpretty additional command line arguments (e.g. '--test --no-color' or '--tap --no-utf'), requires xcpretty_output to be specified also | FL_<wbr>SPM_<wbr>XCPRETTY_<wbr>ARGS | 
+  `skip_update` | Skip updating dependencies from their remote during a resolution | FL_<wbr>SPM_<wbr>SKIP_<wbr>UPDATE | `false`
+  `verbose` | Increase verbosity of informational output | FL_<wbr>SPM_<wbr>VERBOSE | `false`
+  `very_verbose` | Increase verbosity to include debug output | FL_<wbr>SPM_<wbr>VERY_<wbr>VERBOSE | `false`
+  `simulator` | Specifies the simulator to pass for Swift Compiler (one of: iphonesimulator, macosx) | FL_<wbr>SPM_<wbr>SIMULATOR | 
+  `simulator_arch` | Specifies the architecture of the simulator to pass for Swift Compiler (one of: x86_64, arm64). Requires the simulator option to be specified also, otherwise, it's ignored | FL_<wbr>SPM_<wbr>SIMULATOR_<wbr>ARCH | `arm64`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

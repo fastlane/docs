@@ -22,7 +22,7 @@ Returns | Returns true if the age rating was successfully updated
 
 
 
-## 3 Examples
+## Examples {#examples}
 
 ```ruby
 # Using App Store Connect API key (recommended for CI)
@@ -63,15 +63,15 @@ update_app_age_rating(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/) | 
-  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/) | 
-  `app_identifier` | The bundle identifier of your app | 
-  `username` | Your Apple ID username | 
-  `age_rating_config_path` | Path to the JSON file containing the age rating configuration | 
-  `team_id` | The ID of your App Store Connect team if you're in multiple teams | 
-  `team_name` | The name of your App Store Connect team if you're in multiple teams | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/) | DELIVER_<wbr>API_<wbr>KEY_<wbr>PATH,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY_<wbr>PATH | 
+  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/) | DELIVER_<wbr>API_<wbr>KEY,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY | 
+  `app_identifier` | The bundle identifier of your app | DELIVER_<wbr>APP_<wbr>IDENTIFIER | 
+  `username` | Your Apple ID username | DELIVER_<wbr>USER | 
+  `age_rating_config_path` | Path to the JSON file containing the age rating configuration | DELIVER_<wbr>AGE_<wbr>RATING_<wbr>CONFIG_<wbr>PATH | 
+  `team_id` | The ID of your App Store Connect team if you're in multiple teams | FASTLANE_<wbr>TEAM_<wbr>ID | 
+  `team_name` | The name of your App Store Connect team if you're in multiple teams | FASTLANE_<wbr>TEAM_<wbr>NAME | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

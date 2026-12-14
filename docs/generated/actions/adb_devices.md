@@ -22,7 +22,7 @@ Returns | Returns an array of all currently connected android devices
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 adb_devices.each do |device|
@@ -39,9 +39,9 @@ end
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `adb_path` | The path to your `adb` binary (can be left blank if the ANDROID_SDK_ROOT environment variable is set) | `adb`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `adb_path` | The path to your `adb` binary (can be left blank if the ANDROID_SDK_ROOT environment variable is set) | FL_<wbr>ADB_<wbr>PATH | `adb`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

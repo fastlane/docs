@@ -21,7 +21,7 @@ Author | @igor-makarov
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 download_app_privacy_details_from_app_store(
@@ -46,13 +46,13 @@ download_app_privacy_details_from_app_store(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `username` | Your Apple ID Username for App Store Connect | [*](#parameters-legend-dynamic)
-  `app_identifier` | The bundle identifier of your app | [*](#parameters-legend-dynamic)
-  `team_id` | The ID of your App Store Connect team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `team_name` | The name of your App Store Connect team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `output_json_path` | Path to write the downloaded app usage data JSON file to | `./fastlane/app_privacy_details.json`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `username` | Your Apple ID Username for App Store Connect | FASTLANE_<wbr>USER | [*](#parameters-legend-dynamic)
+  `app_identifier` | The bundle identifier of your app | DOWNLOAD_<wbr>APP_<wbr>PRIVACY_<wbr>DETAILS_<wbr>FROM_<wbr>APP_<wbr>STORE_<wbr>APP_<wbr>IDENTIFIER,<br>UPLOAD_<wbr>APP_<wbr>PRIVACY_<wbr>DETAILS_<wbr>TO_<wbr>APP_<wbr>STORE_<wbr>APP_<wbr>IDENTIFIER | [*](#parameters-legend-dynamic)
+  `team_id` | The ID of your App Store Connect team if you're in multiple teams | FASTLANE_<wbr>ITC_<wbr>TEAM_<wbr>ID | [*](#parameters-legend-dynamic)
+  `team_name` | The name of your App Store Connect team if you're in multiple teams | FASTLANE_<wbr>ITC_<wbr>TEAM_<wbr>NAME | [*](#parameters-legend-dynamic)
+  `output_json_path` | Path to write the downloaded app usage data JSON file to | DOWNLOAD_<wbr>APP_<wbr>PRIVACY_<wbr>DETAILS_<wbr>FROM_<wbr>APP_<wbr>STORE_<wbr>OUTPUT_<wbr>JSON_<wbr>PATH,<br>UPLOAD_<wbr>APP_<wbr>PRIVACY_<wbr>DETAILS_<wbr>TO_<wbr>APP_<wbr>STORE_<wbr>OUTPUT_<wbr>JSON_<wbr>PATH | `./fastlane/app_privacy_details.json`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

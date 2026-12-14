@@ -24,7 +24,7 @@ Author | @KrauseFx
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 setup_travis
@@ -36,9 +36,9 @@ setup_travis
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `force` | Force setup, even if not executed by travis | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `force` | Force setup, even if not executed by travis | FL_<wbr>SETUP_<wbr>TRAVIS_<wbr>FORCE | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -25,7 +25,7 @@ Author | @dantoml
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 setup_circle_ci
@@ -37,9 +37,9 @@ setup_circle_ci
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `force` | Force setup, even if not executed by CircleCI | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `force` | Force setup, even if not executed by CircleCI | FL_<wbr>SETUP_<wbr>CIRCLECI_<wbr>FORCE | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

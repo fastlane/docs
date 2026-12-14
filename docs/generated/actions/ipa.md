@@ -21,7 +21,7 @@ Author | @joshdholtz
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 ipa(
@@ -46,21 +46,21 @@ ipa(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `workspace` | WORKSPACE Workspace (.xcworkspace) file to use to build app (automatically detected in current directory) | 
-  `project` | Project (.xcodeproj) file to use to build app (automatically detected in current directory, overridden by --workspace option, if passed) | 
-  `configuration` | Configuration used to build | 
-  `scheme` | Scheme used to build app | 
-  `clean` | Clean project before building | 
-  `archive` | Archive project after building | 
-  `destination` | Build destination. Defaults to current directory | [*](#parameters-legend-dynamic)
-  `embed` | Sign .ipa file with .mobileprovision | 
-  `identity` | Identity to be used along with --embed | 
-  `sdk` | Use SDK as the name or path of the base SDK when building the project | 
-  `ipa` | Specify the name of the .ipa file to generate (including file extension) | 
-  `xcconfig` | Use an extra XCCONFIG file to build the app | 
-  `xcargs` | Pass additional arguments to xcodebuild when building the app. Be sure to quote multiple args | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `workspace` | WORKSPACE Workspace (.xcworkspace) file to use to build app (automatically detected in current directory) | IPA_<wbr>WORKSPACE | 
+  `project` | Project (.xcodeproj) file to use to build app (automatically detected in current directory, overridden by --workspace option, if passed) | IPA_<wbr>PROJECT | 
+  `configuration` | Configuration used to build | IPA_<wbr>CONFIGURATION | 
+  `scheme` | Scheme used to build app | IPA_<wbr>SCHEME | 
+  `clean` | Clean project before building | IPA_<wbr>CLEAN | 
+  `archive` | Archive project after building | IPA_<wbr>ARCHIVE | 
+  `destination` | Build destination. Defaults to current directory | IPA_<wbr>DESTINATION | [*](#parameters-legend-dynamic)
+  `embed` | Sign .ipa file with .mobileprovision | IPA_<wbr>EMBED | 
+  `identity` | Identity to be used along with --embed | IPA_<wbr>IDENTITY | 
+  `sdk` | Use SDK as the name or path of the base SDK when building the project | IPA_<wbr>SDK | 
+  `ipa` | Specify the name of the .ipa file to generate (including file extension) | IPA_<wbr>IPA | 
+  `xcconfig` | Use an extra XCCONFIG file to build the app | IPA_<wbr>XCCONFIG | 
+  `xcargs` | Pass additional arguments to xcodebuild when building the app. Be sure to quote multiple args | IPA_<wbr>XCARGS | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -22,7 +22,7 @@ Returns | Returns a string containing the download URL for the uploaded APK/AAB 
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 upload_to_play_store_internal_app_sharing
@@ -34,17 +34,17 @@ upload_to_play_store_internal_app_sharing
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `package_name` | The package name of the application to use | [*](#parameters-legend-dynamic)
-  `json_key` | The path to a Google credentials JSON file (Application Default, Workload Identity, or Service Account), used to authenticate with Google | [*](#parameters-legend-dynamic)
-  `json_key_data` | The raw content of a Google credentials JSON file (Application Default, Workload Identity, or Service Account), used to authenticate with Google | [*](#parameters-legend-dynamic)
-  `apk` | Path to the APK file to upload | [*](#parameters-legend-dynamic)
-  `apk_paths` | An array of paths to APK files to upload | 
-  `aab` | Path to the AAB file to upload | [*](#parameters-legend-dynamic)
-  `aab_paths` | An array of paths to AAB files to upload | 
-  `root_url` | Root URL for the Google Play API. The provided URL will be used for API calls in place of https://www.googleapis.com/ | 
-  `timeout` | Timeout for read, open, and send (in seconds) | `300`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `package_name` | The package name of the application to use | SUPPLY_<wbr>PACKAGE_<wbr>NAME | [*](#parameters-legend-dynamic)
+  `json_key` | The path to a Google credentials JSON file (Application Default, Workload Identity, or Service Account), used to authenticate with Google | SUPPLY_<wbr>JSON_<wbr>KEY | [*](#parameters-legend-dynamic)
+  `json_key_data` | The raw content of a Google credentials JSON file (Application Default, Workload Identity, or Service Account), used to authenticate with Google | SUPPLY_<wbr>JSON_<wbr>KEY_<wbr>DATA | [*](#parameters-legend-dynamic)
+  `apk` | Path to the APK file to upload | SUPPLY_<wbr>APK | [*](#parameters-legend-dynamic)
+  `apk_paths` | An array of paths to APK files to upload | SUPPLY_<wbr>APK_<wbr>PATHS | 
+  `aab` | Path to the AAB file to upload | SUPPLY_<wbr>AAB | [*](#parameters-legend-dynamic)
+  `aab_paths` | An array of paths to AAB files to upload | SUPPLY_<wbr>AAB_<wbr>PATHS | 
+  `root_url` | Root URL for the Google Play API. The provided URL will be used for API calls in place of https://www.googleapis.com/ | SUPPLY_<wbr>ROOT_<wbr>URL | 
+  `timeout` | Timeout for read, open, and send (in seconds) | SUPPLY_<wbr>TIMEOUT | `300`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -21,7 +21,7 @@ Author | @timothybarraclough, @smartshowltd
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 onesignal(
@@ -58,18 +58,18 @@ onesignal(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `app_id` | OneSignal App ID. Setting this updates an existing app | 
-  `auth_token` | OneSignal Authorization Key | 
-  `app_name` | OneSignal App Name. This is required when creating an app (in other words, when `:app_id` is not set, and optional when updating an app | 
-  `android_token` | ANDROID GCM KEY | 
-  `android_gcm_sender_id` | GCM SENDER ID | 
-  `fcm_json` | FCM Service Account JSON File (in .json format) | 
-  `apns_p12` | APNS P12 File (in .p12 format) | 
-  `apns_p12_password` | APNS P12 password | 
-  `apns_env` | APNS environment | `production`
-  `organization_id` | OneSignal Organization ID | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `app_id` | OneSignal App ID. Setting this updates an existing app | ONE_<wbr>SIGNAL_<wbr>APP_<wbr>ID | 
+  `auth_token` | OneSignal Authorization Key | ONE_<wbr>SIGNAL_<wbr>AUTH_<wbr>KEY | 
+  `app_name` | OneSignal App Name. This is required when creating an app (in other words, when `:app_id` is not set, and optional when updating an app | ONE_<wbr>SIGNAL_<wbr>APP_<wbr>NAME | 
+  `android_token` | ANDROID GCM KEY | ANDROID_<wbr>TOKEN | 
+  `android_gcm_sender_id` | GCM SENDER ID | ANDROID_<wbr>GCM_<wbr>SENDER_<wbr>ID | 
+  `fcm_json` | FCM Service Account JSON File (in .json format) | FCM_<wbr>JSON | 
+  `apns_p12` | APNS P12 File (in .p12 format) | APNS_<wbr>P12 | 
+  `apns_p12_password` | APNS P12 password | APNS_<wbr>P12_<wbr>PASSWORD | 
+  `apns_env` | APNS environment | APNS_<wbr>ENV | `production`
+  `organization_id` | OneSignal Organization ID | ONE_<wbr>SIGNAL_<wbr>ORGANIZATION_<wbr>ID | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

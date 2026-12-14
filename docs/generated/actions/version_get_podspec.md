@@ -21,7 +21,7 @@ Author | @Liquidsoul, @KrauseFx
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 version = version_get_podspec(path: "TSMessages.podspec")
@@ -33,10 +33,10 @@ version = version_get_podspec(path: "TSMessages.podspec")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `path` | You must specify the path to the podspec file | [*](#parameters-legend-dynamic)
-  `require_variable_prefix` | true by default, this is used for non CocoaPods version bumps only | `true`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `path` | You must specify the path to the podspec file | FL_<wbr>VERSION_<wbr>PODSPEC_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `require_variable_prefix` | true by default, this is used for non CocoaPods version bumps only | FL_<wbr>VERSION_<wbr>BUMP_<wbr>PODSPEC_<wbr>VERSION_<wbr>REQUIRE_<wbr>VARIABLE_<wbr>PREFIX | `true`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

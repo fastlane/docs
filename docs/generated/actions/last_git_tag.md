@@ -21,7 +21,7 @@ Author | @KrauseFx, @wedkarz
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 last_git_tag
@@ -37,9 +37,9 @@ last_git_tag(pattern: "release/v1.0/")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `pattern` | Pattern to filter tags when looking for last one. Limit tags to ones matching given shell glob. If pattern lacks ?, *, or [, * at the end is implied | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `pattern` | Pattern to filter tags when looking for last one. Limit tags to ones matching given shell glob. If pattern lacks ?, *, or [, * at the end is implied |  | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -21,7 +21,7 @@ Author | @sebastianvarela
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 ruby_version("2.4.0")

@@ -11,7 +11,7 @@ Increment the version number of your project
 
 
 
-> This action will increment the version number.<br>You first have to set up your Xcode project, if you haven't done it already: [https://developer.apple.com/library/ios/qa/qa1827/_index.html](https://developer.apple.com/library/ios/qa/qa1827/_index.html).
+> This action will increment the version number.<br>Set up your Xcode project first, if you haven't already, following Apple's [QA1827](https://developer.apple.com/library/archive/qa/qa1827/_index.html). That guide is archived and shows older versions of Xcode. Run `man agvtool` for details on the tool this action uses.
 
 
 increment_version_number ||
@@ -22,7 +22,7 @@ Returns | The new version number
 
 
 
-## 7 Examples
+## Examples {#examples}
 
 ```ruby
 increment_version_number # Automatically increment version number
@@ -69,11 +69,11 @@ version = increment_version_number
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `bump_type` | The type of this version bump. Available: patch, minor, major | `bump`
-  `version_number` | Change to a specific version. This will replace the bump type value | 
-  `xcodeproj` | optional, you must specify the path to your main Xcode project if it is not in the project root directory | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `bump_type` | The type of this version bump. Available: patch, minor, major | FL_<wbr>VERSION_<wbr>NUMBER_<wbr>BUMP_<wbr>TYPE | `bump`
+  `version_number` | Change to a specific version. This will replace the bump type value | FL_<wbr>VERSION_<wbr>NUMBER_<wbr>VERSION_<wbr>NUMBER | 
+  `xcodeproj` | optional, you must specify the path to your main Xcode project if it is not in the project root directory | FL_<wbr>VERSION_<wbr>NUMBER_<wbr>PROJECT | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

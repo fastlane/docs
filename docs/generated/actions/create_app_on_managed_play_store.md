@@ -21,7 +21,7 @@ Author | @janpio
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 create_app_on_managed_play_store(
@@ -39,16 +39,16 @@ create_app_on_managed_play_store(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `json_key` | The path to a Google credentials JSON file (Application Default, Workload Identity, or Service Account), used to authenticate with Google | [*](#parameters-legend-dynamic)
-  `json_key_data` | The raw content of a Google credentials JSON file (Application Default, Workload Identity, or Service Account) used to authenticate with Google | [*](#parameters-legend-dynamic)
-  `developer_account_id` | The ID of your Google Play Console account. Can be obtained from the URL when you log in (`https://play.google.com/apps/publish/?account=...` or when you 'Obtain private app publishing rights' (https://developers.google.com/android/work/play/custom-app-api/get-started#retrieve_the_developer_account_id) | [*](#parameters-legend-dynamic)
-  `apk` | Path to the APK file to upload | [*](#parameters-legend-dynamic)
-  `app_title` | App Title | 
-  `language` | Default app language (e.g. 'en_US') | `en_US`
-  `root_url` | Root URL for the Google Play API. The provided URL will be used for API calls in place of https://www.googleapis.com/ | 
-  `timeout` | Timeout for read, open, and send (in seconds) | `300`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `json_key` | The path to a Google credentials JSON file (Application Default, Workload Identity, or Service Account), used to authenticate with Google | SUPPLY_<wbr>JSON_<wbr>KEY | [*](#parameters-legend-dynamic)
+  `json_key_data` | The raw content of a Google credentials JSON file (Application Default, Workload Identity, or Service Account) used to authenticate with Google | SUPPLY_<wbr>JSON_<wbr>KEY_<wbr>DATA | [*](#parameters-legend-dynamic)
+  `developer_account_id` | The ID of your Google Play Console account. Can be obtained from the URL when you log in (`https://play.google.com/apps/publish/?account=...` or when you 'Obtain private app publishing rights' (https://developers.google.com/android/work/play/custom-app-api/get-started#retrieve_the_developer_account_id) | SUPPLY_<wbr>DEVELOPER_<wbr>ACCOUNT_<wbr>ID | [*](#parameters-legend-dynamic)
+  `apk` | Path to the APK file to upload | SUPPLY_<wbr>APK | [*](#parameters-legend-dynamic)
+  `app_title` | App Title | SUPPLY_<wbr>APP_<wbr>TITLE | 
+  `language` | Default app language (e.g. 'en_US') | SUPPLY_<wbr>LANGUAGE | `en_US`
+  `root_url` | Root URL for the Google Play API. The provided URL will be used for API calls in place of https://www.googleapis.com/ | SUPPLY_<wbr>ROOT_<wbr>URL | 
+  `timeout` | Timeout for read, open, and send (in seconds) | SUPPLY_<wbr>TIMEOUT | `300`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

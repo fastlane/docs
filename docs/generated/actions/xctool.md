@@ -21,7 +21,7 @@ Author | @KrauseFx
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 xctool(:test)

@@ -21,7 +21,7 @@ Author | @joshdholtz
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 spaceship_stats
@@ -33,9 +33,9 @@ spaceship_stats
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `print_request_logs` | Print all URLs requested | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `print_request_logs` | Print all URLs requested |  | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

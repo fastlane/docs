@@ -28,7 +28,7 @@ Author | @bartoszj
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 setup_jenkins
@@ -40,19 +40,19 @@ setup_jenkins
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `force` | Force setup, even if not executed by Jenkins | `false`
-  `unlock_keychain` | Unlocks keychain | `true`
-  `add_keychain_to_search_list` | Add to keychain search list, valid values are true, false, :add, and :replace | `:replace`
-  `set_default_keychain` | Set keychain as default | `true`
-  `keychain_path` | Path to keychain | 
-  `keychain_password` | Keychain password | `''`
-  `set_code_signing_identity` | Set code signing identity from CODE_SIGNING_IDENTITY environment | `true`
-  `code_signing_identity` | Code signing identity | 
-  `output_directory` | The directory in which the ipa file should be stored in | `./output`
-  `derived_data_path` | The directory where built products and other derived data will go | `./derivedData`
-  `result_bundle` | Produce the result bundle describing what occurred will be placed | `true`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `force` | Force setup, even if not executed by Jenkins | FL_<wbr>SETUP_<wbr>JENKINS_<wbr>FORCE | `false`
+  `unlock_keychain` | Unlocks keychain | FL_<wbr>SETUP_<wbr>JENKINS_<wbr>UNLOCK_<wbr>KEYCHAIN | `true`
+  `add_keychain_to_search_list` | Add to keychain search list, valid values are true, false, :add, and :replace | FL_<wbr>SETUP_<wbr>JENKINS_<wbr>ADD_<wbr>KEYCHAIN_<wbr>TO_<wbr>SEARCH_<wbr>LIST | `:replace`
+  `set_default_keychain` | Set keychain as default | FL_<wbr>SETUP_<wbr>JENKINS_<wbr>SET_<wbr>DEFAULT_<wbr>KEYCHAIN | `true`
+  `keychain_path` | Path to keychain | KEYCHAIN_<wbr>PATH | 
+  `keychain_password` | Keychain password | KEYCHAIN_<wbr>PASSWORD | `''`
+  `set_code_signing_identity` | Set code signing identity from CODE_SIGNING_IDENTITY environment | FL_<wbr>SETUP_<wbr>JENKINS_<wbr>SET_<wbr>CODE_<wbr>SIGNING_<wbr>IDENTITY | `true`
+  `code_signing_identity` | Code signing identity | CODE_<wbr>SIGNING_<wbr>IDENTITY | 
+  `output_directory` | The directory in which the ipa file should be stored in | FL_<wbr>SETUP_<wbr>JENKINS_<wbr>OUTPUT_<wbr>DIRECTORY | `./output`
+  `derived_data_path` | The directory where built products and other derived data will go | FL_<wbr>SETUP_<wbr>JENKINS_<wbr>DERIVED_<wbr>DATA_<wbr>PATH | `./derivedData`
+  `result_bundle` | Produce the result bundle describing what occurred will be placed | FL_<wbr>SETUP_<wbr>JENKINS_<wbr>RESULT_<wbr>BUNDLE | `true`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

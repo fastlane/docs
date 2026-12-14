@@ -21,7 +21,7 @@ Author | @hjanuschka
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 twitter(
@@ -39,13 +39,13 @@ twitter(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `consumer_key` | Consumer Key | 
-  `consumer_secret` | Consumer Secret | 
-  `access_token` | Access Token | 
-  `access_token_secret` | Access Token Secret | 
-  `message` | The tweet | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `consumer_key` | Consumer Key | FL_<wbr>TW_<wbr>CONSUMER_<wbr>KEY | 
+  `consumer_secret` | Consumer Secret | FL_<wbr>TW_<wbr>CONSUMER_<wbr>SECRET | 
+  `access_token` | Access Token | FL_<wbr>TW_<wbr>ACCESS_<wbr>TOKEN | 
+  `access_token_secret` | Access Token Secret | FL_<wbr>TW_<wbr>ACCESS_<wbr>TOKEN_<wbr>SECRET | 
+  `message` | The tweet | FL_<wbr>TW_<wbr>MESSAGE | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

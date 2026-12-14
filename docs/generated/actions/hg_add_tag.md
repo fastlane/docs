@@ -21,7 +21,7 @@ Author | @sjrmanning
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 hg_add_tag(tag: "1.3")
@@ -33,9 +33,9 @@ hg_add_tag(tag: "1.3")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `tag` | Tag to create | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `tag` | Tag to create | FL_<wbr>HG_<wbr>TAG_<wbr>TAG | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

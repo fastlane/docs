@@ -29,7 +29,7 @@ Author | @lmirosevic, @maschall
 
 
 
-## 3 Examples
+## Examples {#examples}
 
 ```ruby
 add_git_tag # simple tag with default values
@@ -58,18 +58,18 @@ add_git_tag(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `tag` | Define your own tag text. This will replace all other parameters | 
-  `grouping` | Is used to keep your tags organised under one 'folder' | `builds`
-  `includes_lane` | Whether the current lane should be included in the tag and message composition, e.g. '<grouping>/<lane>/<prefix><build_number><postfix>' | `true`
-  `prefix` | Anything you want to put in front of the version number (e.g. 'v') | `''`
-  `postfix` | Anything you want to put at the end of the version number (e.g. '-RC1') | `''`
-  `build_number` | The build number. Defaults to the result of increment_build_number if you're using it | [*](#parameters-legend-dynamic)
-  `message` | The tag message. Defaults to the tag's name | [*](#parameters-legend-dynamic)
-  `commit` | The commit or object where the tag will be set. Defaults to the current HEAD | [*](#parameters-legend-dynamic)
-  `force` | Force adding the tag | `false`
-  `sign` | Make a GPG-signed tag, using the default e-mail address's key | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `tag` | Define your own tag text. This will replace all other parameters | FL_<wbr>GIT_<wbr>TAG_<wbr>TAG | 
+  `grouping` | Is used to keep your tags organised under one 'folder' | FL_<wbr>GIT_<wbr>TAG_<wbr>GROUPING | `builds`
+  `includes_lane` | Whether the current lane should be included in the tag and message composition, e.g. '<grouping>/<lane>/<prefix><build_number><postfix>' | FL_<wbr>GIT_<wbr>TAG_<wbr>INCLUDES_<wbr>LANE | `true`
+  `prefix` | Anything you want to put in front of the version number (e.g. 'v') | FL_<wbr>GIT_<wbr>TAG_<wbr>PREFIX | `''`
+  `postfix` | Anything you want to put at the end of the version number (e.g. '-RC1') | FL_<wbr>GIT_<wbr>TAG_<wbr>POSTFIX | `''`
+  `build_number` | The build number. Defaults to the result of increment_build_number if you're using it | FL_<wbr>GIT_<wbr>TAG_<wbr>BUILD_<wbr>NUMBER | [*](#parameters-legend-dynamic)
+  `message` | The tag message. Defaults to the tag's name | FL_<wbr>GIT_<wbr>TAG_<wbr>MESSAGE | [*](#parameters-legend-dynamic)
+  `commit` | The commit or object where the tag will be set. Defaults to the current HEAD | FL_<wbr>GIT_<wbr>TAG_<wbr>COMMIT | [*](#parameters-legend-dynamic)
+  `force` | Force adding the tag | FL_<wbr>GIT_<wbr>TAG_<wbr>FORCE | `false`
+  `sign` | Make a GPG-signed tag, using the default e-mail address's key | FL_<wbr>GIT_<wbr>TAG_<wbr>SIGN | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

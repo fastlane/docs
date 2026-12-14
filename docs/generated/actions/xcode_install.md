@@ -22,7 +22,7 @@ Returns | The path to the newly installed Xcode version
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 xcode_install(version: "7.1")
@@ -34,12 +34,12 @@ xcode_install(version: "7.1")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `version` | The version number of the version of Xcode to install | 
-  `username` | Your Apple ID Username | [*](#parameters-legend-dynamic)
-  `team_id` | The ID of your team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `download_retry_attempts` | Number of times the download will be retried in case of failure | `3`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `version` | The version number of the version of Xcode to install | FL_<wbr>XCODE_<wbr>VERSION | 
+  `username` | Your Apple ID Username | XCODE_<wbr>INSTALL_<wbr>USER | [*](#parameters-legend-dynamic)
+  `team_id` | The ID of your team if you're in multiple teams | XCODE_<wbr>INSTALL_<wbr>TEAM_<wbr>ID | [*](#parameters-legend-dynamic)
+  `download_retry_attempts` | Number of times the download will be retried in case of failure | XCODE_<wbr>INSTALL_<wbr>DOWNLOAD_<wbr>RETRY_<wbr>ATTEMPTS | `3`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

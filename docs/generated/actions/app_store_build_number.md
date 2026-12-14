@@ -21,7 +21,7 @@ Author | @hjanuschka
 
 
 
-## 4 Examples
+## Examples {#examples}
 
 ```ruby
 app_store_build_number
@@ -59,18 +59,18 @@ build_num = app_store_build_number(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | 
-  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) | [*](#parameters-legend-dynamic)
-  `initial_build_number` | sets the build number to given value if no build (upload) is in current train | 
-  `app_identifier` | The bundle identifier of your app | [*](#parameters-legend-dynamic)
-  `username` | Your Apple ID Username | [*](#parameters-legend-dynamic)
-  `team_id` | The ID of your App Store Connect team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `live` | Query the live version (ready-for-sale) | `true`
-  `version` | The version number whose latest build number we want | 
-  `platform` | The platform to use (optional) | `ios`
-  `team_name` | The name of your App Store Connect team if you're in multiple teams | [*](#parameters-legend-dynamic)
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | APPSTORE_<wbr>BUILD_<wbr>NUMBER_<wbr>API_<wbr>KEY_<wbr>PATH,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY_<wbr>PATH | 
+  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) | APPSTORE_<wbr>BUILD_<wbr>NUMBER_<wbr>API_<wbr>KEY,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY | [*](#parameters-legend-dynamic)
+  `initial_build_number` | sets the build number to given value if no build (upload) is in current train | INITIAL_<wbr>BUILD_<wbr>NUMBER | 
+  `app_identifier` | The bundle identifier of your app | FASTLANE_<wbr>APP_<wbr>IDENTIFIER | [*](#parameters-legend-dynamic)
+  `username` | Your Apple ID Username | ITUNESCONNECT_<wbr>USER | [*](#parameters-legend-dynamic)
+  `team_id` | The ID of your App Store Connect team if you're in multiple teams | APPSTORE_<wbr>BUILD_<wbr>NUMBER_<wbr>LIVE_<wbr>TEAM_<wbr>ID | [*](#parameters-legend-dynamic)
+  `live` | Query the live version (ready-for-sale) | APPSTORE_<wbr>BUILD_<wbr>NUMBER_<wbr>LIVE | `true`
+  `version` | The version number whose latest build number we want | LATEST_<wbr>VERSION | 
+  `platform` | The platform to use (optional) | APPSTORE_<wbr>PLATFORM | `ios`
+  `team_name` | The name of your App Store Connect team if you're in multiple teams | LATEST_<wbr>TESTFLIGHT_<wbr>BUILD_<wbr>NUMBER_<wbr>TEAM_<wbr>NAME | [*](#parameters-legend-dynamic)
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

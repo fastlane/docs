@@ -21,7 +21,7 @@ Author | @hjanuschka
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 ssh(
@@ -40,14 +40,14 @@ ssh(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `username` | Username | 
-  `password` | Password | 
-  `host` | Hostname | 
-  `port` | Port | `22`
-  `commands` | Commands | 
-  `log` | Log commands and output | `true`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `username` | Username | FL_<wbr>SSH_<wbr>USERNAME | 
+  `password` | Password | FL_<wbr>SSH_<wbr>PASSWORD | 
+  `host` | Hostname | FL_<wbr>SSH_<wbr>HOST | 
+  `port` | Port | FL_<wbr>SSH_<wbr>PORT | `22`
+  `commands` | Commands | FL_<wbr>SSH_<wbr>COMMANDS | 
+  `log` | Log commands and output | FL_<wbr>SSH_<wbr>LOG | `true`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

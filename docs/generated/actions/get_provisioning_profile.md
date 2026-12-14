@@ -246,7 +246,7 @@ Returns | The UUID of the profile sigh just fetched/generated
 
 
 
-## 3 Examples
+## Examples {#examples}
 
 ```ruby
 get_provisioning_profile
@@ -270,38 +270,38 @@ get_provisioning_profile(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `adhoc` | Setting this flag will generate AdHoc profiles instead of App Store Profiles | `false`
-  `developer_id` | Setting this flag will generate Developer ID profiles instead of App Store Profiles | `false`
-  `development` | Renew the development certificate instead of the production one | `false`
-  `skip_install` | By default, the certificate will be added to your local machine. Setting this flag will skip this action | `false`
-  `force` | Renew provisioning profiles regardless of its state - to automatically add all devices for ad hoc profiles | `false`
-  `include_mac_in_profiles` | Include Apple Silicon Mac devices in provisioning profiles for iOS/iPadOS apps | `false`
-  `app_identifier` | The bundle identifier of your app | [*](#parameters-legend-dynamic)
-  `offline_profile` | Enable profile with 'Offline Support' (7 day validity). Requires Apple ID login, not supported with App Store Connect API key authentication | `false`
-  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | 
-  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) | 
-  `username` | Your Apple ID Username | [*](#parameters-legend-dynamic)
-  `team_id` | The ID of your Developer Portal team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `team_name` | The name of your Developer Portal team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `provisioning_name` | The name of the profile that is used on the Apple Developer Portal | 
-  `ignore_profiles_with_different_name` | Use in combination with :provisioning_name - when true only profiles matching this exact name will be downloaded | `false`
-  `output_path` | Directory in which the profile should be stored | `.`
-  `cert_id` | The ID of the code signing certificate to use (e.g. 78ADL6LVAA)  | 
-  `cert_owner_name` | The certificate name to use for new profiles, or to renew with. (e.g. "Felix Krause") | 
-  `filename` | Filename to use for the generated provisioning profile (must include .mobileprovision) | 
-  `skip_fetch_profiles` | Skips the verification of existing profiles which is useful if you have thousands of profiles | `false`
-  `include_all_certificates` | Include all matching certificates in the provisioning profile. Works only for the 'development' provisioning profile type | `false`
-  `skip_certificate_verification` | Skips the verification of the certificates for every existing profiles. This will make sure the provisioning profile can be used on the local machine | [*](#parameters-legend-dynamic)
-  `platform` | Set the provisioning profile's platform (i.e. ios, tvos, macos, catalyst) | `ios`
-  `readonly` | Only fetch existing profile, don't generate new ones | `false`
-  `template_name` | **DEPRECATED!** Removed since May 2025 on App Store Connect API OpenAPI v3.8.0 - Learn more: https://docs.fastlane.tools/actions/match/#managed-capabilities - The name of provisioning profile template. If the developer account has provisioning profile templates (aka: custom entitlements), the template name can be found by inspecting the Entitlements drop-down while creating/editing a provisioning profile (e.g. "Apple Pay Pass Suppression Development") | 
-  `fail_on_name_taken` | Should the command fail if it was about to create a duplicate of an existing provisioning profile. It can happen due to issues on Apple Developer Portal, when profile to be recreated was not properly deleted first | `false`
-  `cached_certificates` | A list of cached certificates | 
-  `cached_devices` | A list of cached devices | 
-  `cached_bundle_ids` | A list of cached bundle ids | 
-  `cached_profiles` | A list of cached bundle ids | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `adhoc` | Setting this flag will generate AdHoc profiles instead of App Store Profiles | SIGH_<wbr>AD_<wbr>HOC | `false`
+  `developer_id` | Setting this flag will generate Developer ID profiles instead of App Store Profiles | SIGH_<wbr>DEVELOPER_<wbr>ID | `false`
+  `development` | Renew the development certificate instead of the production one | SIGH_<wbr>DEVELOPMENT | `false`
+  `skip_install` | By default, the certificate will be added to your local machine. Setting this flag will skip this action | SIGH_<wbr>SKIP_<wbr>INSTALL | `false`
+  `force` | Renew provisioning profiles regardless of its state - to automatically add all devices for ad hoc profiles | SIGH_<wbr>FORCE | `false`
+  `include_mac_in_profiles` | Include Apple Silicon Mac devices in provisioning profiles for iOS/iPadOS apps | SIGH_<wbr>INCLUDE_<wbr>MAC_<wbr>IN_<wbr>PROFILES | `false`
+  `app_identifier` | The bundle identifier of your app | SIGH_<wbr>APP_<wbr>IDENTIFIER | [*](#parameters-legend-dynamic)
+  `offline_profile` | Enable profile with 'Offline Support' (7 day validity). Requires Apple ID login, not supported with App Store Connect API key authentication | SIGH_<wbr>OFFLINE_<wbr>PROFILE | `false`
+  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | SIGH_<wbr>API_<wbr>KEY_<wbr>PATH,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY_<wbr>PATH | 
+  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) | SIGH_<wbr>API_<wbr>KEY,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY | 
+  `username` | Your Apple ID Username | SIGH_<wbr>USERNAME | [*](#parameters-legend-dynamic)
+  `team_id` | The ID of your Developer Portal team if you're in multiple teams | SIGH_<wbr>TEAM_<wbr>ID | [*](#parameters-legend-dynamic)
+  `team_name` | The name of your Developer Portal team if you're in multiple teams | SIGH_<wbr>TEAM_<wbr>NAME | [*](#parameters-legend-dynamic)
+  `provisioning_name` | The name of the profile that is used on the Apple Developer Portal | SIGH_<wbr>PROVISIONING_<wbr>PROFILE_<wbr>NAME | 
+  `ignore_profiles_with_different_name` | Use in combination with :provisioning_name - when true only profiles matching this exact name will be downloaded | SIGH_<wbr>IGNORE_<wbr>PROFILES_<wbr>WITH_<wbr>DIFFERENT_<wbr>NAME | `false`
+  `output_path` | Directory in which the profile should be stored | SIGH_<wbr>OUTPUT_<wbr>PATH | `.`
+  `cert_id` | The ID of the code signing certificate to use (e.g. 78ADL6LVAA)  | SIGH_<wbr>CERTIFICATE_<wbr>ID | 
+  `cert_owner_name` | The certificate name to use for new profiles, or to renew with. (e.g. "Felix Krause") | SIGH_<wbr>CERTIFICATE | 
+  `filename` | Filename to use for the generated provisioning profile (must include .mobileprovision) | SIGH_<wbr>PROFILE_<wbr>FILE_<wbr>NAME | 
+  `skip_fetch_profiles` | Skips the verification of existing profiles which is useful if you have thousands of profiles | SIGH_<wbr>SKIP_<wbr>FETCH_<wbr>PROFILES | `false`
+  `include_all_certificates` | Include all matching certificates in the provisioning profile. Works only for the 'development' provisioning profile type | SIGH_<wbr>INCLUDE_<wbr>ALL_<wbr>CERTIFICATES | `false`
+  `skip_certificate_verification` | Skips the verification of the certificates for every existing profiles. This will make sure the provisioning profile can be used on the local machine | SIGH_<wbr>SKIP_<wbr>CERTIFICATE_<wbr>VERIFICATION | [*](#parameters-legend-dynamic)
+  `platform` | Set the provisioning profile's platform (i.e. ios, tvos, macos, catalyst) | SIGH_<wbr>PLATFORM | `ios`
+  `readonly` | Only fetch existing profile, don't generate new ones | SIGH_<wbr>READONLY | `false`
+  `template_name` | **DEPRECATED!** Removed since May 2025 on App Store Connect API OpenAPI v3.8.0 - Learn more: https://docs.fastlane.tools/actions/match/#managed-capabilities - The name of provisioning profile template. If the developer account has provisioning profile templates (aka: custom entitlements), the template name can be found by inspecting the Entitlements drop-down while creating/editing a provisioning profile (e.g. "Apple Pay Pass Suppression Development") | SIGH_<wbr>PROVISIONING_<wbr>PROFILE_<wbr>TEMPLATE_<wbr>NAME | 
+  `fail_on_name_taken` | Should the command fail if it was about to create a duplicate of an existing provisioning profile. It can happen due to issues on Apple Developer Portal, when profile to be recreated was not properly deleted first | SIGH_<wbr>FAIL_<wbr>ON_<wbr>NAME_<wbr>TAKEN | `false`
+  `cached_certificates` | A list of cached certificates |  | 
+  `cached_devices` | A list of cached devices |  | 
+  `cached_bundle_ids` | A list of cached bundle ids |  | 
+  `cached_profiles` | A list of cached bundle ids |  | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

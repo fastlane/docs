@@ -21,7 +21,7 @@ Author | @marcelofabri
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 set_pod_key(
@@ -37,12 +37,12 @@ set_pod_key(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `use_bundle_exec` | Use bundle exec when there is a Gemfile presented | `true`
-  `key` | The key to be saved with cocoapods-keys | 
-  `value` | The value to be saved with cocoapods-keys | 
-  `project` | The project name | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `use_bundle_exec` | Use bundle exec when there is a Gemfile presented | FL_<wbr>SET_<wbr>POD_<wbr>KEY_<wbr>USE_<wbr>BUNDLE_<wbr>EXEC | `true`
+  `key` | The key to be saved with cocoapods-keys | FL_<wbr>SET_<wbr>POD_<wbr>KEY_<wbr>ITEM_<wbr>KEY | 
+  `value` | The value to be saved with cocoapods-keys | FL_<wbr>SET_<wbr>POD_<wbr>KEY_<wbr>ITEM_<wbr>VALUE | 
+  `project` | The project name | FL_<wbr>SET_<wbr>POD_<wbr>KEY_<wbr>PROJECT | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

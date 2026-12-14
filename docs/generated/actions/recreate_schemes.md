@@ -21,7 +21,7 @@ Author | @jerolimov
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 recreate_schemes(project: "./path/to/MyApp.xcodeproj")
@@ -33,9 +33,9 @@ recreate_schemes(project: "./path/to/MyApp.xcodeproj")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `project` | The Xcode project | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `project` | The Xcode project | XCODE_<wbr>PROJECT | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -21,7 +21,7 @@ Author | @revolter
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 ensure_env_vars(
@@ -35,9 +35,9 @@ ensure_env_vars(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `env_vars` | The environment variables names that should be checked | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `env_vars` | The environment variables names that should be checked |  | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

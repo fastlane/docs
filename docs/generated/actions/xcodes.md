@@ -22,7 +22,7 @@ Returns | The path to the newly installed Xcode version
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 xcodes(version: "14.1")
@@ -38,13 +38,13 @@ xcodes # When missing, the version value defaults to the value specified in the 
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `version` | The version number of the version of Xcode to install. Defaults to the value specified in the .xcode-version file | [*](#parameters-legend-dynamic)
-  `update_list` | Whether the list of available Xcode versions should be updated before running the install command | `true`
-  `select_for_current_build_only` | When true, it won't attempt to install an Xcode version, just find the installed Xcode version that best matches the passed version argument, and select it for the current build steps. It doesn't change the global Xcode version (e.g. via 'xcrun xcode-select'), which would require sudo permissions — when this option is true, this action doesn't require sudo permissions | `false`
-  `binary_path` | Where the xcodes binary lives on your system (full path) | [*](#parameters-legend-dynamic)
-  `xcodes_args` | Pass in xcodes command line arguments directly. When present, other parameters are ignored and only this parameter is used to build the command to be executed | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `version` | The version number of the version of Xcode to install. Defaults to the value specified in the .xcode-version file | FL_<wbr>XCODE_<wbr>VERSION | [*](#parameters-legend-dynamic)
+  `update_list` | Whether the list of available Xcode versions should be updated before running the install command | FL_<wbr>XCODES_<wbr>UPDATE_<wbr>LIST | `true`
+  `select_for_current_build_only` | When true, it won't attempt to install an Xcode version, just find the installed Xcode version that best matches the passed version argument, and select it for the current build steps. It doesn't change the global Xcode version (e.g. via 'xcrun xcode-select'), which would require sudo permissions — when this option is true, this action doesn't require sudo permissions | FL_<wbr>XCODES_<wbr>SELECT_<wbr>FOR_<wbr>CURRENT_<wbr>BUILD_<wbr>ONLY | `false`
+  `binary_path` | Where the xcodes binary lives on your system (full path) | FL_<wbr>XCODES_<wbr>BINARY_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `xcodes_args` | Pass in xcodes command line arguments directly. When present, other parameters are ignored and only this parameter is used to build the command to be executed | FL_<wbr>XCODES_<wbr>ARGS | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

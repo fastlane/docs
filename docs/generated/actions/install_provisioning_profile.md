@@ -22,7 +22,7 @@ Returns | The absolute path to the installed provisioning profile
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 install_provisioning_profile(path: "profiles/profile.mobileprovision")
@@ -34,9 +34,9 @@ install_provisioning_profile(path: "profiles/profile.mobileprovision")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `path` | Path to provisioning profile | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `path` | Path to provisioning profile | FL_<wbr>INSTALL_<wbr>PROVISIONING_<wbr>PROFILE_<wbr>PATH | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

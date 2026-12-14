@@ -22,7 +22,7 @@ Returns | The output of the adb command
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 adb(
@@ -36,11 +36,11 @@ adb(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `serial` | Android serial of the device to use for this command | `''`
-  `command` | All commands you want to pass to the adb command, e.g. `kill-server` | 
-  `adb_path` | The path to your `adb` binary (can be left blank if the ANDROID_SDK_ROOT, ANDROID_HOME or ANDROID_SDK environment variable is set) | `adb`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `serial` | Android serial of the device to use for this command | FL_<wbr>ANDROID_<wbr>SERIAL | `''`
+  `command` | All commands you want to pass to the adb command, e.g. `kill-server` | FL_<wbr>ADB_<wbr>COMMAND | 
+  `adb_path` | The path to your `adb` binary (can be left blank if the ANDROID_SDK_ROOT, ANDROID_HOME or ANDROID_SDK environment variable is set) | FL_<wbr>ADB_<wbr>PATH | `adb`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

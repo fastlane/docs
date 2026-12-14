@@ -21,7 +21,7 @@ Author | @janpio
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 validate_play_store_json_key(
@@ -35,12 +35,12 @@ validate_play_store_json_key(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `json_key` | The path to a Google credentials JSON file (Application Default, Workload Identity, or Service Account), used to authenticate with Google | [*](#parameters-legend-dynamic)
-  `json_key_data` | The raw content of a Google credentials JSON file (Application Default, Workload Identity, or Service Account), used to authenticate with Google | [*](#parameters-legend-dynamic)
-  `root_url` | Root URL for the Google Play API. The provided URL will be used for API calls in place of https://www.googleapis.com/ | 
-  `timeout` | Timeout for read, open, and send (in seconds) | `300`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `json_key` | The path to a Google credentials JSON file (Application Default, Workload Identity, or Service Account), used to authenticate with Google | SUPPLY_<wbr>JSON_<wbr>KEY | [*](#parameters-legend-dynamic)
+  `json_key_data` | The raw content of a Google credentials JSON file (Application Default, Workload Identity, or Service Account), used to authenticate with Google | SUPPLY_<wbr>JSON_<wbr>KEY_<wbr>DATA | [*](#parameters-legend-dynamic)
+  `root_url` | Root URL for the Google Play API. The provided URL will be used for API calls in place of https://www.googleapis.com/ | SUPPLY_<wbr>ROOT_<wbr>URL | 
+  `timeout` | Timeout for read, open, and send (in seconds) | SUPPLY_<wbr>TIMEOUT | `300`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

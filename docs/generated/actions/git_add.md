@@ -21,7 +21,7 @@ Author | @4brunu, @antondomashnev
 
 
 
-## 8 Examples
+## Examples {#examples}
 
 ```ruby
 git_add
@@ -61,12 +61,12 @@ git_add(path: "./tmp/.keep", force: true)
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `path` | The file(s) and path(s) you want to add | 
-  `shell_escape` | Shell escapes paths (set to false if using wildcards or manually escaping spaces in :path) | `true`
-  `force` | Allow adding otherwise ignored files | `false`
-  `pathspec` | **DEPRECATED!** Use `--path` instead - The pathspec you want to add files from | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `path` | The file(s) and path(s) you want to add |  | 
+  `shell_escape` | Shell escapes paths (set to false if using wildcards or manually escaping spaces in :path) |  | `true`
+  `force` | Allow adding otherwise ignored files |  | `false`
+  `pathspec` | **DEPRECATED!** Use `--path` instead - The pathspec you want to add files from |  | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

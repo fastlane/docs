@@ -21,7 +21,7 @@ Author | @kohtenko
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 identifier = get_info_plist_value(path: "./Info.plist", key: "CFBundleIdentifier")
@@ -33,10 +33,10 @@ identifier = get_info_plist_value(path: "./Info.plist", key: "CFBundleIdentifier
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `key` | Name of parameter | 
-  `path` | Path to plist file you want to read | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `key` | Name of parameter | FL_<wbr>GET_<wbr>INFO_<wbr>PLIST_<wbr>PARAM_<wbr>NAME | 
+  `path` | Path to plist file you want to read | FL_<wbr>GET_<wbr>INFO_<wbr>PLIST_<wbr>PATH | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

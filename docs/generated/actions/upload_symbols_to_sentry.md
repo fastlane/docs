@@ -22,7 +22,7 @@ Returns | The uploaded dSYM path(s)
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 upload_symbols_to_sentry(
@@ -39,15 +39,15 @@ upload_symbols_to_sentry(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `api_host` | API host url for Sentry | `https://app.getsentry.com/api/0`
-  `api_key` | API key for Sentry | 
-  `auth_token` | Authentication token for Sentry | 
-  `org_slug` | Organization slug for Sentry project | 
-  `project_slug` | Project slug for Sentry | 
-  `dsym_path` | Path to your symbols file. For iOS and Mac provide path to app.dSYM.zip | [*](#parameters-legend-dynamic)
-  `dsym_paths` | Path to an array of your symbols file. For iOS and Mac provide path to app.dSYM.zip | [*](#parameters-legend-dynamic)
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `api_host` | API host url for Sentry | SENTRY_<wbr>HOST | `https://app.getsentry.com/api/0`
+  `api_key` | API key for Sentry | SENTRY_<wbr>API_<wbr>KEY | 
+  `auth_token` | Authentication token for Sentry | SENTRY_<wbr>AUTH_<wbr>TOKEN | 
+  `org_slug` | Organization slug for Sentry project | SENTRY_<wbr>ORG_<wbr>SLUG | 
+  `project_slug` | Project slug for Sentry | SENTRY_<wbr>PROJECT_<wbr>SLUG | 
+  `dsym_path` | Path to your symbols file. For iOS and Mac provide path to app.dSYM.zip | SENTRY_<wbr>DSYM_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `dsym_paths` | Path to an array of your symbols file. For iOS and Mac provide path to app.dSYM.zip | SENTRY_<wbr>DSYM_<wbr>PATHS | [*](#parameters-legend-dynamic)
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -21,7 +21,7 @@ Author | @sjrmanning
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 hg_push
@@ -40,10 +40,10 @@ hg_push(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `force` | Force push to remote | `false`
-  `destination` | The destination to push to | `''`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `force` | Force push to remote | FL_<wbr>HG_<wbr>PUSH_<wbr>FORCE | `false`
+  `destination` | The destination to push to | FL_<wbr>HG_<wbr>PUSH_<wbr>DESTINATION | `''`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -21,7 +21,7 @@ Author | @jgongo
 
 
 
-## 4 Examples
+## Examples {#examples}
 
 ```ruby
 create_xcframework(frameworks: ['FrameworkA.framework', 'FrameworkB.framework'], output: 'UniversalFramework.xcframework')
@@ -45,14 +45,14 @@ create_xcframework(libraries_with_headers_or_dsyms: { 'LibraryA.so' => { dsyms: 
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `frameworks` | Frameworks (without dSYMs) to add to the target xcframework | 
-  `frameworks_with_dsyms` | Frameworks (with dSYMs) to add to the target xcframework | 
-  `libraries` | Libraries (without headers or dSYMs) to add to the target xcframework | 
-  `libraries_with_headers_or_dsyms` | Libraries (with headers or dSYMs) to add to the target xcframework | 
-  `output` | The path to write the xcframework to | 
-  `allow_internal_distribution` | Specifies that the created xcframework contains information not suitable for public distribution | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `frameworks` | Frameworks (without dSYMs) to add to the target xcframework | FL_<wbr>CREATE_<wbr>XCFRAMEWORK_<wbr>FRAMEWORKS | 
+  `frameworks_with_dsyms` | Frameworks (with dSYMs) to add to the target xcframework | FL_<wbr>CREATE_<wbr>XCFRAMEWORK_<wbr>FRAMEWORKS_<wbr>WITH_<wbr>DSYMS | 
+  `libraries` | Libraries (without headers or dSYMs) to add to the target xcframework | FL_<wbr>CREATE_<wbr>XCFRAMEWORK_<wbr>LIBRARIES | 
+  `libraries_with_headers_or_dsyms` | Libraries (with headers or dSYMs) to add to the target xcframework | FL_<wbr>CREATE_<wbr>XCFRAMEWORK_<wbr>LIBRARIES_<wbr>WITH_<wbr>HEADERS_<wbr>OR_<wbr>DSYMS | 
+  `output` | The path to write the xcframework to | FL_<wbr>CREATE_<wbr>XCFRAMEWORK_<wbr>OUTPUT | 
+  `allow_internal_distribution` | Specifies that the created xcframework contains information not suitable for public distribution | FL_<wbr>CREATE_<wbr>XCFRAMEWORK_<wbr>ALLOW_<wbr>INTERNAL_<wbr>DISTRIBUTION | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

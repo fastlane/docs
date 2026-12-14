@@ -21,7 +21,7 @@ Author | @JaviSoto, @radex
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 rocket

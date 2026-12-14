@@ -21,7 +21,7 @@ Author | @lmirosevic
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 clean_build_artifacts
@@ -33,9 +33,9 @@ clean_build_artifacts
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `exclude_pattern` | Exclude all files from clearing that match the given Regex pattern: e.g. '.*.mobileprovision' | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `exclude_pattern` | Exclude all files from clearing that match the given Regex pattern: e.g. '.*.mobileprovision' | FL_<wbr>CLEAN_<wbr>BUILD_<wbr>ARTIFACTS_<wbr>EXCLUDE_<wbr>PATTERN | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

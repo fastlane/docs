@@ -267,7 +267,7 @@ Returns | The absolute path to the generated ipa file
 
 
 
-## 5 Examples
+## Examples {#examples}
 
 ```ruby
 build_app(scheme: "MyApp", workspace: "MyApp.xcworkspace")
@@ -304,64 +304,64 @@ build_mac_app    # alias for "build_app (only macOS options)"
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `workspace` | Path to the workspace file | 
-  `project` | Path to the project file | 
-  `scheme` | The project's scheme. Make sure it's marked as `Shared` | 
-  `clean` | Should the project be cleaned before building it? | `false`
-  `output_directory` | The directory in which the ipa file should be stored in | `.`
-  `output_name` | The name of the resulting ipa file | 
-  `app_name` | App name to use in logfile name | 
-  `configuration` | The configuration to use when building the app. Defaults to 'Release' | [*](#parameters-legend-dynamic)
-  `silent` | Hide all information that's not necessary while building | `false`
-  `codesigning_identity` | The name of the code signing identity to use. It has to match the name exactly. e.g. 'iPhone Distribution: SunApps GmbH' | 
-  `skip_package_ipa` | Should we skip packaging the ipa? | `false`
-  `skip_package_pkg` | Should we skip packaging the pkg? | `false`
-  `include_symbols` | Should the ipa file include symbols? | 
-  `include_bitcode` | Should the ipa file include bitcode? | 
-  `export_method` | Method used to export the archive. Valid values are: app-store, validation, ad-hoc, package, enterprise, development, developer-id and mac-application | 
-  `export_options` | Path to an export options plist or a hash with export options. Use 'xcodebuild -help' to print the full set of available options | 
-  `export_xcargs` | Pass additional arguments to xcodebuild for the package phase. Be sure to quote the setting names and values e.g. OTHER_LDFLAGS="-ObjC -lstdc++" | 
-  `skip_build_archive` | Export ipa from previously built xcarchive. Uses archive_path as source | 
-  `skip_archive` | After building, don't archive, effectively not including -archivePath param | 
-  `skip_codesigning` | Build without codesigning | 
-  `catalyst_platform` | Platform to build when using a Catalyst enabled app. Valid values are: ios, macos | 
-  `installer_cert_name` | Full name of 3rd Party Mac Developer Installer or Developer ID Installer certificate. Example: `3rd Party Mac Developer Installer: Your Company (ABC1234XWYZ)` | 
-  `build_path` | The directory in which the archive should be stored in | 
-  `archive_path` | The path to the created archive | 
-  `derived_data_path` | The directory where built products and other derived data will go | 
-  `result_bundle` | Should an Xcode result bundle be generated in the output directory | `false`
-  `result_bundle_path` | Path to the result bundle directory to create. Ignored if `result_bundle` if false | 
-  `buildlog_path` | The directory where to store the build log | [*](#parameters-legend-dynamic)
-  `sdk` | The SDK that should be used for building the application | 
-  `toolchain` | The toolchain that should be used for building the application (e.g. com.apple.dt.toolchain.Swift_2_3, org.swift.30p620160816a) | 
-  `destination` | Use a custom destination for building the app | 
-  `export_team_id` | Optional: Sometimes you need to specify a team id when exporting the ipa file | 
-  `xcargs` | Pass additional arguments to xcodebuild for the build phase. Be sure to quote the setting names and values e.g. OTHER_LDFLAGS="-ObjC -lstdc++" | 
-  `xcconfig` | Use an extra XCCONFIG file to build your app | 
-  `suppress_xcode_output` | Suppress the output of xcodebuild to stdout. Output is still saved in buildlog_path | 
-  `xcodebuild_formatter` | xcodebuild formatter to use (ex: 'xcbeautify', 'xcbeautify --quieter', 'xcpretty', 'xcpretty -test'). Use empty string (ex: '') to disable any formatter (More information: https://docs.fastlane.tools/best-practices/xcodebuild-formatters/) | [*](#parameters-legend-dynamic)
-  `build_timing_summary` | Create a build timing summary | `false`
-  `disable_xcpretty` | **DEPRECATED!** Use `xcodebuild_formatter: ''` instead - Disable xcpretty formatting of build output | 
-  `xcpretty_test_format` | Use the test (RSpec style) format for build output | 
-  `xcpretty_formatter` | A custom xcpretty formatter to use | 
-  `xcpretty_report_junit` | Have xcpretty create a JUnit-style XML report at the provided path | 
-  `xcpretty_report_html` | Have xcpretty create a simple HTML report at the provided path | 
-  `xcpretty_report_json` | Have xcpretty create a JSON compilation database at the provided path | 
-  `xcpretty_utf` | Have xcpretty use unicode encoding when reporting builds | 
-  `analyze_build_time` | Analyze the project build time and store the output in 'culprits.txt' file | 
-  `skip_profile_detection` | Do not try to build a profile mapping from the xcodeproj. Match or a manually provided mapping should be used | `false`
-  `xcodebuild_command` | Allows for override of the default `xcodebuild` command | `xcodebuild`
-  `cloned_source_packages_path` | Sets a custom path for Swift Package Manager dependencies | 
-  `package_cache_path` | Sets a custom package cache path for Swift Package Manager dependencies | 
-  `skip_package_dependencies_resolution` | Skips resolution of Swift Package Manager dependencies | `false`
-  `disallow_xcodebuild_settings_lookup` | Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error names the required build setting, so the corresponding option can be specified manually | `false`
-  `disable_package_automatic_updates` | Prevents packages from automatically being resolved to versions other than those recorded in the `Package.resolved` file. This translates in the option `-disableAutomaticPackageResolution` being passed to xcodebuild | `false`
-  `skip_package_repository_fetches` | Skips updating package dependencies from their remote. This translates in the option `-skipPackageUpdates` being passed to xcodebuild | `false`
-  `use_system_scm` | Lets xcodebuild use system's scm configuration | `false`
-  `package_authorization_provider` | Lets xcodebuild use a specified package authorization provider (keychain\|netrc) | 
-  `generate_appstore_info` | Generate AppStoreInfo.plist using swinfo for app-store exports | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `workspace` | Path to the workspace file | GYM_<wbr>WORKSPACE | 
+  `project` | Path to the project file | GYM_<wbr>PROJECT | 
+  `scheme` | The project's scheme. Make sure it's marked as `Shared` | GYM_<wbr>SCHEME | 
+  `clean` | Should the project be cleaned before building it? | GYM_<wbr>CLEAN | `false`
+  `output_directory` | The directory in which the ipa file should be stored in | GYM_<wbr>OUTPUT_<wbr>DIRECTORY | `.`
+  `output_name` | The name of the resulting ipa file | GYM_<wbr>OUTPUT_<wbr>NAME | 
+  `app_name` | App name to use in logfile name | GYM_<wbr>APP_<wbr>NAME | 
+  `configuration` | The configuration to use when building the app. Defaults to 'Release' | GYM_<wbr>CONFIGURATION | [*](#parameters-legend-dynamic)
+  `silent` | Hide all information that's not necessary while building | GYM_<wbr>SILENT | `false`
+  `codesigning_identity` | The name of the code signing identity to use. It has to match the name exactly. e.g. 'iPhone Distribution: SunApps GmbH' | GYM_<wbr>CODE_<wbr>SIGNING_<wbr>IDENTITY | 
+  `skip_package_ipa` | Should we skip packaging the ipa? | GYM_<wbr>SKIP_<wbr>PACKAGE_<wbr>IPA | `false`
+  `skip_package_pkg` | Should we skip packaging the pkg? | GYM_<wbr>SKIP_<wbr>PACKAGE_<wbr>PKG | `false`
+  `include_symbols` | Should the ipa file include symbols? | GYM_<wbr>INCLUDE_<wbr>SYMBOLS | 
+  `include_bitcode` | Should the ipa file include bitcode? | GYM_<wbr>INCLUDE_<wbr>BITCODE | 
+  `export_method` | Method used to export the archive. Valid values are: app-store, validation, ad-hoc, package, enterprise, development, developer-id and mac-application, and since Xcode 16: app-store-connect, release-testing and debugging | GYM_<wbr>EXPORT_<wbr>METHOD | 
+  `export_options` | Path to an export options plist or a hash with export options. Use 'xcodebuild -help' to print the full set of available options | GYM_<wbr>EXPORT_<wbr>OPTIONS | 
+  `export_xcargs` | Pass additional arguments to xcodebuild for the package phase. Be sure to quote the setting names and values e.g. OTHER_LDFLAGS="-ObjC -lstdc++" | GYM_<wbr>EXPORT_<wbr>XCARGS | 
+  `skip_build_archive` | Export ipa from previously built xcarchive. Uses archive_path as source | GYM_<wbr>SKIP_<wbr>BUILD_<wbr>ARCHIVE | 
+  `skip_archive` | After building, don't archive, effectively not including -archivePath param | GYM_<wbr>SKIP_<wbr>ARCHIVE | 
+  `skip_codesigning` | Build without codesigning | GYM_<wbr>SKIP_<wbr>CODESIGNING | 
+  `catalyst_platform` | Platform to build when using a Catalyst enabled app. Valid values are: ios, macos | GYM_<wbr>CATALYST_<wbr>PLATFORM | 
+  `installer_cert_name` | Full name of 3rd Party Mac Developer Installer or Developer ID Installer certificate. Example: `3rd Party Mac Developer Installer: Your Company (ABC1234XWYZ)` | GYM_<wbr>INSTALLER_<wbr>CERT_<wbr>NAME | 
+  `build_path` | The directory in which the archive should be stored in | GYM_<wbr>BUILD_<wbr>PATH | 
+  `archive_path` | The path to the created archive | GYM_<wbr>ARCHIVE_<wbr>PATH | 
+  `derived_data_path` | The directory where built products and other derived data will go | GYM_<wbr>DERIVED_<wbr>DATA_<wbr>PATH | 
+  `result_bundle` | Should an Xcode result bundle be generated in the output directory | GYM_<wbr>RESULT_<wbr>BUNDLE | `false`
+  `result_bundle_path` | Path to the result bundle directory to create. Ignored if `result_bundle` if false | GYM_<wbr>RESULT_<wbr>BUNDLE_<wbr>PATH | 
+  `buildlog_path` | The directory where to store the build log | GYM_<wbr>BUILDLOG_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `sdk` | The SDK that should be used for building the application | GYM_<wbr>SDK | 
+  `toolchain` | The toolchain that should be used for building the application (e.g. com.apple.dt.toolchain.Swift_2_3, org.swift.30p620160816a) | GYM_<wbr>TOOLCHAIN | 
+  `destination` | Use a custom destination for building the app | GYM_<wbr>DESTINATION | 
+  `export_team_id` | Optional: Sometimes you need to specify a team id when exporting the ipa file | GYM_<wbr>EXPORT_<wbr>TEAM_<wbr>ID | 
+  `xcargs` | Pass additional arguments to xcodebuild for the build phase. Be sure to quote the setting names and values e.g. OTHER_LDFLAGS="-ObjC -lstdc++" | GYM_<wbr>XCARGS | 
+  `xcconfig` | Use an extra XCCONFIG file to build your app | GYM_<wbr>XCCONFIG | 
+  `suppress_xcode_output` | Suppress the output of xcodebuild to stdout. Output is still saved in buildlog_path | SUPPRESS_<wbr>OUTPUT | 
+  `xcodebuild_formatter` | xcodebuild formatter to use (ex: 'xcbeautify', 'xcbeautify --quieter', 'xcpretty', 'xcpretty -test'). Use empty string (ex: '') to disable any formatter (More information: https://docs.fastlane.tools/best-practices/xcodebuild-formatters/) | GYM_<wbr>XCODEBUILD_<wbr>FORMATTER,<br>FASTLANE_<wbr>XCODEBUILD_<wbr>FORMATTER | [*](#parameters-legend-dynamic)
+  `build_timing_summary` | Create a build timing summary | GYM_<wbr>BUILD_<wbr>TIMING_<wbr>SUMMARY | `false`
+  `disable_xcpretty` | **DEPRECATED!** Use `xcodebuild_formatter: ''` instead - Disable xcpretty formatting of build output | DISABLE_<wbr>XCPRETTY | 
+  `xcpretty_test_format` | Use the test (RSpec style) format for build output | XCPRETTY_<wbr>TEST_<wbr>FORMAT | 
+  `xcpretty_formatter` | A custom xcpretty formatter to use | XCPRETTY_<wbr>FORMATTER | 
+  `xcpretty_report_junit` | Have xcpretty create a JUnit-style XML report at the provided path | XCPRETTY_<wbr>REPORT_<wbr>JUNIT | 
+  `xcpretty_report_html` | Have xcpretty create a simple HTML report at the provided path | XCPRETTY_<wbr>REPORT_<wbr>HTML | 
+  `xcpretty_report_json` | Have xcpretty create a JSON compilation database at the provided path | XCPRETTY_<wbr>REPORT_<wbr>JSON | 
+  `xcpretty_utf` | Have xcpretty use unicode encoding when reporting builds | XCPRETTY_<wbr>UTF | 
+  `analyze_build_time` | Analyze the project build time and store the output in 'culprits.txt' file | GYM_<wbr>ANALYZE_<wbr>BUILD_<wbr>TIME | 
+  `skip_profile_detection` | Do not try to build a profile mapping from the xcodeproj. Match or a manually provided mapping should be used | GYM_<wbr>SKIP_<wbr>PROFILE_<wbr>DETECTION | `false`
+  `xcodebuild_command` | Allows for override of the default `xcodebuild` command | GYM_<wbr>XCODE_<wbr>BUILD_<wbr>COMMAND | `xcodebuild`
+  `cloned_source_packages_path` | Sets a custom path for Swift Package Manager dependencies | GYM_<wbr>CLONED_<wbr>SOURCE_<wbr>PACKAGES_<wbr>PATH | 
+  `package_cache_path` | Sets a custom package cache path for Swift Package Manager dependencies | GYM_<wbr>PACKAGE_<wbr>CACHE_<wbr>PATH | 
+  `skip_package_dependencies_resolution` | Skips resolution of Swift Package Manager dependencies | GYM_<wbr>SKIP_<wbr>PACKAGE_<wbr>DEPENDENCIES_<wbr>RESOLUTION | `false`
+  `disallow_xcodebuild_settings_lookup` | Raises an error instead of fetching build settings by running `xcodebuild -showBuildSettings`, which can take a long time on large projects. The error says what to set instead | GYM_<wbr>DISALLOW_<wbr>XCODEBUILD_<wbr>SETTINGS_<wbr>LOOKUP | `false`
+  `disable_package_automatic_updates` | Prevents packages from automatically being resolved to versions other than those recorded in the `Package.resolved` file. This translates in the option `-disableAutomaticPackageResolution` being passed to xcodebuild | GYM_<wbr>DISABLE_<wbr>PACKAGE_<wbr>AUTOMATIC_<wbr>UPDATES | `false`
+  `skip_package_repository_fetches` | Skips updating package dependencies from their remote. This translates in the option `-skipPackageUpdates` being passed to xcodebuild | GYM_<wbr>SKIP_<wbr>PACKAGE_<wbr>REPOSITORY_<wbr>FETCHES | `false`
+  `use_system_scm` | Lets xcodebuild use system's scm configuration | GYM_<wbr>USE_<wbr>SYSTEM_<wbr>SCM | `false`
+  `package_authorization_provider` | Lets xcodebuild use a specified package authorization provider (keychain\|netrc) | GYM_<wbr>PACKAGE_<wbr>AUTHORIZATION_<wbr>PROVIDER | 
+  `generate_appstore_info` | Generate AppStoreInfo.plist using swinfo for app-store exports | GYM_<wbr>GENERATE_<wbr>APPSTORE_<wbr>INFO | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 
@@ -380,6 +380,7 @@ SharedValue | Description
   `SharedValues::PKG_OUTPUT_PATH` | The path to the newly generated pkg file
   `SharedValues::DSYM_OUTPUT_PATH` | The path to the dSYM files
   `SharedValues::XCODEBUILD_ARCHIVE` | The path to the xcodebuild archive
+  `SharedValues::GYM_BUILD_TIME` | The seconds xcodebuild spent archiving or building (nil with skip_build_archive)
 
 To get more information check the [Lanes documentation](https://docs.fastlane.tools/advanced/lanes/#lane-context).
 <hr />

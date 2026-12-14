@@ -21,7 +21,7 @@ Author | @KrauseFx
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 swiftlint(
@@ -45,23 +45,23 @@ swiftlint(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `mode` | SwiftLint mode: :lint, :fix, :autocorrect or :analyze | `:lint`
-  `path` | Specify path to lint | 
-  `output_file` | Path to output SwiftLint result | 
-  `config_file` | Custom configuration file of SwiftLint | 
-  `strict` | Fail on warnings? (true/false) | `false`
-  `files` | List of files to process | 
-  `ignore_exit_status` | Ignore the exit status of the SwiftLint command, so that serious violations                                                     don't fail the build (true/false) | `false`
-  `raise_if_swiftlint_error` | Raises an error if swiftlint fails, so you can fail CI/CD jobs if necessary                                                     (true/false) | `false`
-  `reporter` | Choose output reporter. Available: xcode, json, csv, checkstyle, codeclimate,                                                      junit, html, emoji, sonarqube, markdown, github-actions-logging | 
-  `quiet` | Don't print status logs like 'Linting <file>' & 'Done linting' | `false`
-  `executable` | Path to the `swiftlint` executable on your machine | 
-  `format` | Format code when mode is :autocorrect | `false`
-  `no_cache` | Ignore the cache when mode is :autocorrect or :lint | `false`
-  `compiler_log_path` | Compiler log path when mode is :analyze | 
-  `progress` | Show a live-updating progress bar instead of each file being processed | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `mode` | SwiftLint mode: :lint, :fix, :autocorrect or :analyze | FL_<wbr>SWIFTLINT_<wbr>MODE | `:lint`
+  `path` | Specify path to lint | FL_<wbr>SWIFTLINT_<wbr>PATH | 
+  `output_file` | Path to output SwiftLint result | FL_<wbr>SWIFTLINT_<wbr>OUTPUT_<wbr>FILE | 
+  `config_file` | Custom configuration file of SwiftLint | FL_<wbr>SWIFTLINT_<wbr>CONFIG_<wbr>FILE | 
+  `strict` | Fail on warnings? (true/false) | FL_<wbr>SWIFTLINT_<wbr>STRICT | `false`
+  `files` | List of files to process | FL_<wbr>SWIFTLINT_<wbr>FILES | 
+  `ignore_exit_status` | Ignore the exit status of the SwiftLint command, so that serious violations                                                     don't fail the build (true/false) | FL_<wbr>SWIFTLINT_<wbr>IGNORE_<wbr>EXIT_<wbr>STATUS | `false`
+  `raise_if_swiftlint_error` | Raises an error if swiftlint fails, so you can fail CI/CD jobs if necessary                                                     (true/false) | FL_<wbr>SWIFTLINT_<wbr>RAISE_<wbr>IF_<wbr>SWIFTLINT_<wbr>ERROR | `false`
+  `reporter` | Choose output reporter. Available: xcode, json, csv, checkstyle, codeclimate,                                                      junit, html, emoji, sonarqube, markdown, github-actions-logging | FL_<wbr>SWIFTLINT_<wbr>REPORTER | 
+  `quiet` | Don't print status logs like 'Linting <file>' & 'Done linting' | FL_<wbr>SWIFTLINT_<wbr>QUIET | `false`
+  `executable` | Path to the `swiftlint` executable on your machine | FL_<wbr>SWIFTLINT_<wbr>EXECUTABLE | 
+  `format` | Format code when mode is :autocorrect | FL_<wbr>SWIFTLINT_<wbr>FORMAT | `false`
+  `no_cache` | Ignore the cache when mode is :autocorrect or :lint | FL_<wbr>SWIFTLINT_<wbr>NO_<wbr>CACHE | `false`
+  `compiler_log_path` | Compiler log path when mode is :analyze | FL_<wbr>SWIFTLINT_<wbr>COMPILER_<wbr>LOG_<wbr>PATH | 
+  `progress` | Show a live-updating progress bar instead of each file being processed | FL_<wbr>SWIFTLINT_<wbr>PROGRESS | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

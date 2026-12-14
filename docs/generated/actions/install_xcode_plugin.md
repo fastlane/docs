@@ -21,7 +21,7 @@ Author | @NeoNachoSoto, @tommeier
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 install_xcode_plugin(url: "https://example.com/clubmate/plugin.zip")
@@ -37,10 +37,10 @@ install_xcode_plugin(github: "https://github.com/contentful/ContentfulXcodePlugi
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `url` | URL for Xcode plugin ZIP file | 
-  `github` | GitHub repository URL for Xcode plugin | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `url` | URL for Xcode plugin ZIP file | FL_<wbr>XCODE_<wbr>PLUGIN_<wbr>URL | 
+  `github` | GitHub repository URL for Xcode plugin | FL_<wbr>XCODE_<wbr>PLUGIN_<wbr>GITHUB | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

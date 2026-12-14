@@ -21,7 +21,7 @@ Author | @squarefrog, @tobiasstrebitzer
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 update_app_identifier(
@@ -37,11 +37,11 @@ update_app_identifier(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `xcodeproj` | Path to your Xcode project | [*](#parameters-legend-dynamic)
-  `plist_path` | Path to info plist, relative to your Xcode project | 
-  `app_identifier` | The app Identifier you want to set | [*](#parameters-legend-dynamic)
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `xcodeproj` | Path to your Xcode project | FL_<wbr>UPDATE_<wbr>APP_<wbr>IDENTIFIER_<wbr>PROJECT_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `plist_path` | Path to info plist, relative to your Xcode project | FL_<wbr>UPDATE_<wbr>APP_<wbr>IDENTIFIER_<wbr>PLIST_<wbr>PATH | 
+  `app_identifier` | The app Identifier you want to set | FL_<wbr>UPDATE_<wbr>APP_<wbr>IDENTIFIER | [*](#parameters-legend-dynamic)
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

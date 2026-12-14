@@ -21,7 +21,7 @@ Author | @gin0606, @koenpunt
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 delete_keychain(name: "KeychainName")
@@ -37,10 +37,10 @@ delete_keychain(keychain_path: "/keychains/project.keychain")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `name` | Keychain name | 
-  `keychain_path` | Keychain path | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `name` | Keychain name | KEYCHAIN_<wbr>NAME | 
+  `keychain_path` | Keychain path | KEYCHAIN_<wbr>PATH | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -21,7 +21,7 @@ Author | @ashfurrow
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 verify_pod_keys

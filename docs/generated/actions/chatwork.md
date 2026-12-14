@@ -21,7 +21,7 @@ Author | @astronaughts
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 chatwork(
@@ -38,12 +38,12 @@ chatwork(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `api_token` | ChatWork API Token | 
-  `message` | The message to post on ChatWork | 
-  `roomid` | The room ID | 
-  `success` | Was this build successful? (true/false) | `true`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `api_token` | ChatWork API Token | CHATWORK_<wbr>API_<wbr>TOKEN | 
+  `message` | The message to post on ChatWork | FL_<wbr>CHATWORK_<wbr>MESSAGE | 
+  `roomid` | The room ID | FL_<wbr>CHATWORK_<wbr>ROOMID | 
+  `success` | Was this build successful? (true/false) | FL_<wbr>CHATWORK_<wbr>SUCCESS | `true`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

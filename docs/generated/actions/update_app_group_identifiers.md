@@ -21,7 +21,7 @@ Author | @mathiasAichinger
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 update_app_group_identifiers(
@@ -36,10 +36,10 @@ update_app_group_identifiers(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `entitlements_file` | The path to the entitlement file which contains the app group identifiers | 
-  `app_group_identifiers` | An Array of unique identifiers for the app groups. Eg. ['group.com.test.testapp'] | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `entitlements_file` | The path to the entitlement file which contains the app group identifiers | FL_<wbr>UPDATE_<wbr>APP_<wbr>GROUP_<wbr>IDENTIFIER_<wbr>ENTITLEMENTS_<wbr>FILE_<wbr>PATH | 
+  `app_group_identifiers` | An Array of unique identifiers for the app groups. Eg. ['group.com.test.testapp'] | FL_<wbr>UPDATE_<wbr>APP_<wbr>GROUP_<wbr>IDENTIFIER_<wbr>APP_<wbr>GROUP_<wbr>IDENTIFIERS | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

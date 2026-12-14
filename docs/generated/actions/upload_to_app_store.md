@@ -95,6 +95,12 @@ Download existing metadata from App Store Connect
 fastlane deliver download_metadata
 ```
 
+Download existing metadata from App Store Connect and overwrite local metadata without prompting or when running without a TTY (e.g on CI server).
+
+```no-highlight
+fastlane deliver download_metadata --force
+```
+
 To get a list of available options run
 
 ```no-highlight
@@ -111,7 +117,7 @@ deliver
 deliver(
   submit_for_review: true,
   force: true,
-  metadata_path: "./metadata"
+  metadata_path: "./fastlane/metadata"
 )
 ```
 
@@ -201,6 +207,9 @@ IPHONE_40, IPHONE_47, IPHONE_55, IPHONE_58, IPHONE_61, IPHONE_65, IPHONE_67, IPA
 
 A preview poster frame is set using `preview_frame_time_code`.
 
+##### custom_product_page_id
+Upload the screenshots in `screenshots_path` to a Custom Product Page instead of the app version. When this option is set, _deliver_ only uploads screenshots. See [Custom Product Pages](#custom-product-pages).
+
 ##### metadata_path
 Path to the metadata you want to use. The folder has to be structured like this
 
@@ -221,11 +230,24 @@ force(true)
 If set to `true`, no HTML report will be generated before the actual upload. You can also pass `--force` when calling _deliver_.
 
 
-##### price_tier
-Pass the price tier as number. This will be active from the current day.
-```ruby-skip-tests
-price_tier 0
+##### App pricing
+
+Use one pricing option per upload. Set `price_tier: 0` for free, or pass a decimal string such as `price: "0.99"` for US$0.99 when the base territory is USA. Nonzero legacy tiers are unsupported. The change takes effect immediately. Existing country overrides are retained. Manage changes to a scheduled base price in App Store Connect.
+
+Pricing uses the app's existing base territory. For initial pricing, `price_base_territory` selects the base territory and defaults to USA when Apple supplies none. Storefront availability is configured separately.
+
+If multiple points have the same customer price, choose the app-specific ID with `price_point_id`. To list the points for a US base territory, run the following command.
+
+```no-highlight
+fastlane spaceship api GET "/v1/apps/<app id>/appPricePoints?filter[territory]=USA" --paginate
 ```
+
+##### Initial App Store availability
+
+Set `initial_availability_territories: ["USA"]` (or `--initial_availability_territories USA`) to configure a new app's storefronts before submitting for review. Use App Store Connect's three-letter territory IDs (for example, `USA` for the United States). Only the listed storefronts are enabled, and new territories are not added automatically. Pricing is separate; for a free app use `price_tier: 0`.
+
+If availability already matches, _deliver_ leaves it unchanged. If it differs, manage it in App Store Connect. If an availability request times out or its result cannot be verified, check App Store Connect before retrying.
+
 ##### trade_representative_contact_information
 Trade Representative Contact information for Korean App Store. Available options: `first_name`, `last_name`, `address_line1`, `address_line2`, `address_line3`, `city_name`, `state`, `country`, `postal_code`, `phone_number`, `email_address`, `is_displayed_on_app_store`.
 
@@ -482,6 +504,28 @@ The action button that shows up for the default App Clip experience. The valid o
 
 See the [App Clip docs](#app-clips) for more info.
 </details>
+
+# Custom Product Pages
+
+_deliver_ can upload screenshots to a [Custom Product Page](https://developer.apple.com/app-store/custom-product-pages/) of your app. Pass the page's ID as `custom_product_page_id`:
+
+```no-highlight
+fastlane deliver --custom_product_page_id "2bd9652f-b015-4bbf-87cf-4d3e7f212e40" --screenshots_path "./screenshots/tarot"
+```
+
+```ruby
+deliver(
+  custom_product_page_id: "2bd9652f-b015-4bbf-87cf-4d3e7f212e40",
+  screenshots_path: "./screenshots/tarot",
+  overwrite_screenshots: true
+)
+```
+
+- **The ID**: in App Store Connect, open the page under _Custom Product Pages_. The ID is labeled _Product Page ID_ at the bottom of the page. It is also the `ppid` parameter of the page's URL.
+- **Only screenshots**: with `custom_product_page_id` set, _deliver_ uploads the screenshots to the page and does nothing else. The metadata, app previews, price tier and binary are not uploaded, precheck does not run, and nothing is submitted for review. A Custom Product Page is submitted for review on its own, in App Store Connect.
+- **The version**: the screenshots go to the newest version of the page that can still be changed (_Prepare for Submission_ or _Rejected_). A version that is in a review submission (_Ready for Review_) cannot be changed: remove it from the submission first. To change an approved page, create a new version of it in App Store Connect first.
+- **Languages**: the folder layout is the same as for `screenshots_path`. A language that the page does not have yet is added to it.
+- **Modes**: `overwrite_screenshots` deletes the page's screenshots in each uploaded language first, and `sync_screenshots` (with `FASTLANE_ENABLE_BETA_DELIVER_SYNC_SCREENSHOTS`) uploads and deletes only the screenshots that changed, as for the app version. `edit_live` and `skip_screenshots` cannot be used with `custom_product_page_id`.
 
 # Submit Build
 _deliver_ allows you to promote an existing build to production. Below are examples to select a previously uploaded build and submit it for review.
@@ -770,11 +814,13 @@ Key | Editable While Live | Directory | Filename
 
 - `advertising`
 - `ageAssurance`
+- `datingAndRelationships`
 - `gambling`
 - `healthOrWellnessTopics`
 - `lootBox`
 - `messagingAndChat`
 - `parentalControls`
+- `sharedLocation`
 - `unrestrictedWebAccess`
 - `userGeneratedContent`
 
@@ -867,31 +913,13 @@ DELIVER_ITMSTRANSPORTER_ADDITIONAL_UPLOAD_PARAMETERS="-t DAV" fastlane deliver
 ```
 
 ## HTTP Proxy
-iTunes Transporter is a Java application bundled with Xcode. In addition to utilizing the `DELIVER_ITMSTRANSPORTER_ADDITIONAL_UPLOAD_PARAMETERS="-t DAV"`, you need to configure the transporter application to use the proxy independently from the system proxy or any environment proxy settings. You can find the configuration file within Xcode:
-
-**for Xcode11 and later**
+By default, _deliver_ uploads with altool. If you upload with a separately installed Transporter instead (`FASTLANE_ITUNES_TRANSPORTER_USE_SHELL_SCRIPT` and `FASTLANE_ITUNES_TRANSPORTER_PATH`, as on Linux), it runs on its own Java runtime, which ignores the system proxy settings. Pass the proxy as Java options:
 
 ```no-highlight
-TOOLS_PATH=$( xcode-select -p )
-REL_PATH='../SharedFrameworks/ContentDeliveryServices.framework/Versions/A/itms/java/lib/net.properties'
-echo "$TOOLS_PATH/$REL_PATH"
+DELIVER_ITMSTRANSPORTER_ADDITIONAL_UPLOAD_PARAMETERS="-Dhttps.proxyHost=myproxy.example.com -Dhttps.proxyPort=8080" fastlane deliver
 ```
 
-**for Xcode10 or earlier**
-
-```no-highlight
-TOOLS_PATH=$( xcode-select -p )
-REL_PATH='../Applications/Application Loader.app/Contents/itms/java/lib/net.properties'
-echo "$TOOLS_PATH/$REL_PATH"
-```
-
-Add necessary proxy configuration values to the net.properties according to [Java Proxy Configuration](http://docs.oracle.com/javase/8/docs/technotes/guides/net/proxies.html).
-
-As an alternative to editing the properties files, proxy configuration can be specified on the command line directly:
-
-```no-highlight
-DELIVER_ITMSTRANSPORTER_ADDITIONAL_UPLOAD_PARAMETERS="-t DAV -Dhttp.proxyHost=myproxy.com -Dhttp.proxyPort=8080"
-```
+Its Java runtime turns off Basic authentication to HTTPS proxies (`jdk.http.auth.tunneling.disabledSchemes=Basic` in the Transporter's `java/conf/net.properties`).
 
 ## Limit
 App Store Connect has a limit of 150 binary uploads per day.
@@ -935,6 +963,55 @@ deliver(
 Note that the **default** App Clip experience and the **advanced** App Clip experiences are
 different, [Apple explains this here](https://developer.apple.com/documentation/app_clips/configuring_the_launch_experience_of_your_app_clip/#3671988).
 
+## Creative assets (product page header and search results)
+
+Use `creative_assets` to upload PNG or JPEG images to Apple's App Asset Library and place them on an editable App Store version. Each entry specifies a locale, a file, a placement type, and a placement group. Supported types are `PRODUCT_PAGE_HEADER_ASSET` and `APP_STORE_SEARCH_RESULTS_ASSET` (organic search results).
+
+Placement groups and image requirements come from Apple's current reference data, not from screenshot display types. Authenticate with an App Store Connect API key, then inspect the catalog:
+
+```ruby-skip-tests
+app_store_connect_api_key(key_id: ENV['ASC_KEY_ID'], issuer_id: ENV['ASC_ISSUER_ID'], key_filepath: ENV['ASC_KEY_FILEPATH'])
+reference = Spaceship::ConnectAPI::AppAssetLibraryRefDatum.all.first
+header = reference.placement_types.find { |item| item['placementTypeId'] == 'PRODUCT_PAGE_HEADER_ASSET' }
+puts header['specMappings'] # placementGroupId and accepted image/video specification IDs
+puts reference.image_specs # image dimensions, file formats and other requirements
+puts reference.features # placement policies and limits for APP_STORE_VERSIONS
+```
+
+Choose a supported group from that catalog and export an image matching one of its image specifications:
+
+```ruby-skip-tests
+deliver(
+  skip_binary_upload: true,
+  skip_screenshots: true,
+  creative_assets: [
+    {
+      locale: 'en-US',
+      path: './fastlane/creative-assets/header.png',
+      placement_type: 'PRODUCT_PAGE_HEADER_ASSET',
+      placement_group: ENV.fetch('ASC_HEADER_PLACEMENT_GROUP')
+    },
+    {
+      locale: 'en-US',
+      path: './fastlane/creative-assets/search.png',
+      placement_type: 'APP_STORE_SEARCH_RESULTS_ASSET',
+      placement_group: ENV.fetch('ASC_SEARCH_PLACEMENT_GROUP')
+    }
+  ]
+)
+```
+
+- `skip_screenshots` and `overwrite_screenshots` do not affect creative assets. No creative assets are uploaded unless `creative_assets` is provided.
+- Before uploading metadata or screenshots, _deliver_ checks each target against Apple's catalog and checks existing localizations for occupied placements. Set `overwrite_creative_assets: true` to replace an occupied placement for the configured locale, type, and group. Source assets in Asset Library are retained.
+- The uploader checks all targets against the current catalog, uploads and processes every unique image (waiting up to 300 seconds per image), and checks every target's returned `specId` before deleting or creating any placements. If preparation fails, existing placements are preserved; already uploaded source images remain in Asset Library.
+- Apple requires delete/create to replace a placement; replacement and multi-target runs are not atomic. A later placement failure can leave earlier targets updated or a target without its old placement. On deletion or creation failure, the uploader reads back that target once and stops with its locale/type/group, old placement IDs, new image ID, and observed state. Readback can be stale or fail, so it does not establish whether the failed request took effect. After the API client reports a placement failure, the uploader stops. The API client handles HTTP 429 backoff and can retry a POST if the connection failed before the request was sent. Check the current placements and exact image IDs in App Store Connect before deciding whether to retry or restore a placement. Rerunning uploads new source images and can replace placements again.
+- Use the same path in multiple entries to upload a universal image once and reuse it within that run. Each placement must accept the image's specification. Subsequent runs upload a new asset; there is no checksum-based synchronization.
+- The metadata upload can create missing localizations. Before uploading any creative images, _deliver_ checks the targets again and requires every configured locale to exist. Creative assets require an editable version. Passing `edit_live` or `use_live_version` alongside `creative_assets` as parameters raises a configuration error. Enabling either live option through the environment or a Deliverfile also stops the run before any uploads. The supported version states are `PREPARE_FOR_SUBMISSION`, `DEVELOPER_REJECTED`, `REJECTED`, `METADATA_REJECTED`, and `INVALID_BINARY`.
+- Creative images are not included in the generated HTML screenshot preview. Check their appearance in App Store Connect before submission.
+- Placement submission follows the parent App Store version via `submit_for_review`. Standalone asset review, video creative assets, custom product pages, and product page optimization are not implemented by this option.
+
+See Apple's [asset management guide](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-your-app-store-assets), [image upload workflow](https://developer.apple.com/documentation/appstoreconnectapi/uploading-and-managing-image-assets), and [placement workflow](https://developer.apple.com/documentation/appstoreconnectapi/placing-assets-on-your-app-store-surfaces).
+
 <hr />
 
 
@@ -945,7 +1022,7 @@ Author | @KrauseFx
 
 
 
-## 3 Examples
+## Examples {#examples}
 
 ```ruby
 upload_to_app_store(
@@ -968,84 +1045,91 @@ appstore  # alias for "upload_to_app_store"
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | 
-  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) | 
-  `username` | Your Apple ID Username | [*](#parameters-legend-dynamic)
-  `app_identifier` | The bundle identifier of your app | [*](#parameters-legend-dynamic)
-  `app_version` | The version that should be edited or created | 
-  `ipa` | Path to your ipa file | [*](#parameters-legend-dynamic)
-  `pkg` | Path to your pkg file | [*](#parameters-legend-dynamic)
-  `build_number` | If set the given build number (already uploaded to iTC) will be used instead of the current built one | 
-  `platform` | The platform to use (optional) | `ios`
-  `edit_live` | Modify live metadata, this option disables ipa upload and screenshot upload | `false`
-  `use_live_version` | Force usage of live version rather than edit version | `false`
-  `metadata_path` | Path to the folder containing the metadata files | 
-  `screenshots_path` | Path to the folder containing the screenshots | 
-  `app_clip_header_images_path` | Path to the folder containing the app clip header images | 
-  `app_clip_default_experience_metadata_path` | Path to the folder containing the app clip default experience metadata | 
-  `app_previews_path` | Path to the folder containing localized App Preview videos | 
-  `preview_frame_time_code` | Time code for the App Preview still frame written as hour:minute:second:centisecond (e.g. 00:00:00:01) | `00:00:05:00`
-  `overwrite_preview_videos` | Clear all previously uploaded App Preview videos before uploading the new ones | `false`
-  `skip_binary_upload` | Skip uploading an ipa or pkg to App Store Connect | `false`
-  `skip_screenshots` | Don't upload the screenshots | `false`
-  `skip_metadata` | Don't upload the metadata (e.g. title, description). This will still upload screenshots | `false`
-  `skip_app_version_update` | Don’t create or update the app version that is being prepared for submission | `false`
-  `force` | Skip verification of HTML preview file | `false`
-  `overwrite_screenshots` | Clear all previously uploaded screenshots before uploading the new ones | `false`
-  `screenshot_processing_timeout` | Timeout in seconds to wait before considering screenshot processing as failed, used to handle cases where uploads to the App Store are stuck in processing | `3600`
-  `sync_screenshots` | Sync screenshots with local ones. This is currently beta option so set true to 'FASTLANE_ENABLE_BETA_DELIVER_SYNC_SCREENSHOTS' environment variable as well | `false`
-  `submit_for_review` | Submit the new version for Review after uploading everything | `false`
-  `verify_only` | Verifies archive with App Store Connect without uploading | `false`
-  `reject_if_possible` | Rejects the previously submitted build if it's in a state where it's possible | `false`
-  `version_check_wait_retry_limit` | After submitting a new version, App Store Connect takes some time to recognize the new version and we must wait until it's available before attempting to upload metadata for it. There is a mechanism that will check if it's available and retry with an exponential backoff if it's not available yet. This option specifies how many times we should retry before giving up. Setting this to a value below 5 is not recommended and will likely cause failures. Increase this parameter when Apple servers seem to be degraded or slow | `7`
-  `automatic_release` | Should the app be automatically released once it's approved? (Cannot be used together with `auto_release_date`) | 
-  `auto_release_date` | Date in milliseconds for automatically releasing on pending approval (Cannot be used together with `automatic_release`) | 
-  `phased_release` | Enable the phased release feature of iTC | `false`
-  `reset_ratings` | Reset the summary rating when you release a new version of the application | `false`
-  `price_tier` | The price tier of this application | 
-  `app_rating_config_path` | Path to the app rating's config | 
-  `submission_information` | Extra information for the submission (e.g. compliance specifications) | 
-  `team_id` | The ID of your App Store Connect team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `team_name` | The name of your App Store Connect team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `dev_portal_team_id` | The short ID of your Developer Portal team, if you're in multiple teams. Different from your iTC team ID! | [*](#parameters-legend-dynamic)
-  `dev_portal_team_name` | The name of your Developer Portal team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `itc_provider` | The provider short name to be used with the iTMSTransporter to identify your team. This value will override the automatically detected provider short name. To get provider short name run `xcrun iTMSTransporter -m provider -u 'USERNAME' -p 'PASSWORD' -account_type itunes_connect -v off`. The short names of providers should be listed in the second column | [*](#parameters-legend-dynamic)
-  `provider_public_id` | The provider public ID to be used with altool (--provider-public-id). This value will override the automatically detected provider value for altool uploads. Required after Xcode 26 when your account is associated with multiple providers and using username/app-password authentication | [*](#parameters-legend-dynamic)
-  `run_precheck_before_submit` | Run precheck before submitting to app review | `true`
-  `precheck_default_rule_level` | The default precheck rule level unless otherwise configured | `:warn`
-  `individual_metadata_items` | **DEPRECATED!** Removed after the migration to the new App Store Connect API in June 2020 - An array of localized metadata items to upload individually by language so that errors can be identified. E.g. ['name', 'keywords', 'description']. Note: slow | 
-  `app_icon` | **DEPRECATED!** Removed after the migration to the new App Store Connect API in June 2020 - Metadata: The path to the app icon | 
-  `apple_watch_app_icon` | **DEPRECATED!** Removed after the migration to the new App Store Connect API in June 2020 - Metadata: The path to the Apple Watch app icon | 
-  `copyright` | Metadata: The copyright notice | 
-  `primary_category` | Metadata: The english name of the primary category (e.g. `Business`, `Books`) | 
-  `secondary_category` | Metadata: The english name of the secondary category (e.g. `Business`, `Books`) | 
-  `primary_first_sub_category` | Metadata: The english name of the primary first sub category (e.g. `Educational`, `Puzzle`) | 
-  `primary_second_sub_category` | Metadata: The english name of the primary second sub category (e.g. `Educational`, `Puzzle`) | 
-  `secondary_first_sub_category` | Metadata: The english name of the secondary first sub category (e.g. `Educational`, `Puzzle`) | 
-  `secondary_second_sub_category` | Metadata: The english name of the secondary second sub category (e.g. `Educational`, `Puzzle`) | 
-  `trade_representative_contact_information` | **DEPRECATED!** This is no longer used by App Store Connect - Metadata: A hash containing the trade representative contact information | 
-  `app_review_information` | Metadata: A hash containing the review information | 
-  `app_clip_review_information` | Metadata: A hash containing the app clip review information | 
-  `app_review_attachment_file` | Metadata: Path to the app review attachment file | 
-  `routing_app_coverage_file` | Metadata: Path to the routing app coverage file (`.geojson`) that is required for routing apps | 
-  `description` | Metadata: The localised app description | 
-  `name` | Metadata: The localised app name | 
-  `subtitle` | Metadata: The localised app subtitle | 
-  `keywords` | Metadata: An array of localised keywords | 
-  `promotional_text` | Metadata: An array of localised promotional texts | 
-  `release_notes` | Metadata: Localised release notes for this version | 
-  `privacy_url` | Metadata: Localised privacy url | 
-  `apple_tv_privacy_policy` | Metadata: Localised Apple TV privacy policy text | 
-  `support_url` | Metadata: Localised support url | 
-  `marketing_url` | Metadata: Localised marketing url | 
-  `languages` | Metadata: List of languages to activate | 
-  `ignore_language_directory_validation` | Ignore errors when invalid languages are found in metadata and screenshot directories | `false`
-  `precheck_include_in_app_purchases` | Should precheck check in-app purchases? | `true`
-  `app_clip_default_experience_subtitle` | The localized subtitle for the default app clip experience | 
-  `app_clip_default_experience_action` | Action for the default app clip experience (OPEN, VIEW, PLAY) | 
-  `app` | The (spaceship) app ID of the app you want to use/modify | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | DELIVER_<wbr>API_<wbr>KEY_<wbr>PATH,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY_<wbr>PATH | 
+  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) | DELIVER_<wbr>API_<wbr>KEY,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY | 
+  `username` | Your Apple ID Username | DELIVER_<wbr>USERNAME | [*](#parameters-legend-dynamic)
+  `custom_product_page_id` | The ID of a Custom Product Page ('Product Page ID' in App Store Connect) to upload the screenshots to. Only the screenshots are uploaded: metadata, binary and submission are skipped | DELIVER_<wbr>CUSTOM_<wbr>PRODUCT_<wbr>PAGE_<wbr>ID | 
+  `app_identifier` | The bundle identifier of your app | DELIVER_<wbr>APP_<wbr>IDENTIFIER | [*](#parameters-legend-dynamic)
+  `app_version` | The version that should be edited or created | DELIVER_<wbr>APP_<wbr>VERSION | 
+  `ipa` | Path to your ipa file | DELIVER_<wbr>IPA_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `pkg` | Path to your pkg file | DELIVER_<wbr>PKG_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `build_number` | If set the given build number (already uploaded to iTC) will be used instead of the current built one | DELIVER_<wbr>BUILD_<wbr>NUMBER | 
+  `platform` | The platform to use (optional) | DELIVER_<wbr>PLATFORM | `ios`
+  `edit_live` | Modify live metadata, this option disables ipa upload and screenshot upload | DELIVER_<wbr>EDIT_<wbr>LIVE | `false`
+  `use_live_version` | Force usage of live version rather than edit version | DELIVER_<wbr>USE_<wbr>LIVE_<wbr>VERSION | `false`
+  `metadata_path` | Path to the folder containing the metadata files | DELIVER_<wbr>METADATA_<wbr>PATH | 
+  `screenshots_path` | Path to the folder containing the screenshots | DELIVER_<wbr>SCREENSHOTS_<wbr>PATH | 
+  `app_clip_header_images_path` | Path to the folder containing the app clip header images | DELIVER_<wbr>APP_<wbr>CLIP_<wbr>HEADER_<wbr>IMAGES_<wbr>PATH | 
+  `app_clip_default_experience_metadata_path` | Path to the folder containing the app clip default experience metadata | DELIVER_<wbr>APP_<wbr>CLIP_<wbr>DEFAULT_<wbr>EXPERIENCE_<wbr>METADATA_<wbr>PATH | 
+  `creative_assets` | Creative image placements, each with locale, path, placement_type and placement_group |  | 
+  `overwrite_creative_assets` | Replace existing creative asset placements for the explicitly configured targets |  | `false`
+  `app_previews_path` | Path to the folder containing localized App Preview videos | DELIVER_<wbr>APP_<wbr>PREVIEWS_<wbr>PATH | 
+  `preview_frame_time_code` | Time code for the App Preview still frame written as hour:minute:second:centisecond (e.g. 00:00:00:01) | DELIVER_<wbr>PREVIEW_<wbr>FRAME_<wbr>TIME_<wbr>CODE | `00:00:05:00`
+  `overwrite_preview_videos` | Clear all previously uploaded App Preview videos before uploading the new ones | DELIVER_<wbr>OVERWRITE_<wbr>PREVIEW_<wbr>VIDEOS | `false`
+  `skip_binary_upload` | Skip uploading an ipa or pkg to App Store Connect | DELIVER_<wbr>SKIP_<wbr>BINARY_<wbr>UPLOAD | `false`
+  `skip_screenshots` | Don't upload the screenshots | DELIVER_<wbr>SKIP_<wbr>SCREENSHOTS | `false`
+  `skip_metadata` | Don't upload the metadata (e.g. title, description). This will still upload screenshots | DELIVER_<wbr>SKIP_<wbr>METADATA | `false`
+  `skip_app_version_update` | Don’t create or update the app version that is being prepared for submission | DELIVER_<wbr>SKIP_<wbr>APP_<wbr>VERSION_<wbr>UPDATE | `false`
+  `force` | Skip verification of HTML preview file or overwrite existing metadata without prompt (download_metadata) | DELIVER_<wbr>FORCE | `false`
+  `overwrite_screenshots` | Clear all previously uploaded screenshots before uploading the new ones | DELIVER_<wbr>OVERWRITE_<wbr>SCREENSHOTS | `false`
+  `screenshot_processing_timeout` | Timeout in seconds to wait before considering screenshot processing as failed, used to handle cases where uploads to the App Store are stuck in processing | DELIVER_<wbr>SCREENSHOT_<wbr>PROCESSING_<wbr>TIMEOUT | `3600`
+  `sync_screenshots` | Sync screenshots with local ones. This is currently beta option so set true to 'FASTLANE_ENABLE_BETA_DELIVER_SYNC_SCREENSHOTS' environment variable as well | DELIVER_<wbr>SYNC_<wbr>SCREENSHOTS | `false`
+  `submit_for_review` | Submit the new version for Review after uploading everything | DELIVER_<wbr>SUBMIT_<wbr>FOR_<wbr>REVIEW | `false`
+  `verify_only` | Verifies archive with App Store Connect without uploading | DELIVER_<wbr>VERIFY_<wbr>ONLY | `false`
+  `reject_if_possible` | Rejects the previously submitted build if it's in a state where it's possible | DELIVER_<wbr>REJECT_<wbr>IF_<wbr>POSSIBLE | `false`
+  `version_check_wait_retry_limit` | After submitting a new version, App Store Connect takes some time to recognize the new version and we must wait until it's available before attempting to upload metadata for it. There is a mechanism that will check if it's available and retry with an exponential backoff if it's not available yet. This option specifies how many times we should retry before giving up. Setting this to a value below 5 is not recommended and will likely cause failures. Increase this parameter when Apple servers seem to be degraded or slow | DELIVER_<wbr>VERSION_<wbr>CHECK_<wbr>WAIT_<wbr>RETRY_<wbr>LIMIT | `7`
+  `automatic_release` | Should the app be automatically released once it's approved? (Cannot be used together with `auto_release_date`) | DELIVER_<wbr>AUTOMATIC_<wbr>RELEASE | 
+  `auto_release_date` | Date in milliseconds for automatically releasing on pending approval (Cannot be used together with `automatic_release`) | DELIVER_<wbr>AUTO_<wbr>RELEASE_<wbr>DATE | 
+  `phased_release` | Enable the phased release feature of iTC | DELIVER_<wbr>PHASED_<wbr>RELEASE | `false`
+  `reset_ratings` | Reset the summary rating when you release a new version of the application | DELIVER_<wbr>RESET_<wbr>RATINGS | `false`
+  `price_tier` | Set 0 for a free app. For paid apps use price or price_point_id | DELIVER_<wbr>PRICE_<wbr>TIER | 
+  `price` | Immediate customer price as a decimal string in the base territory's currency, such as '0.99' for USA | DELIVER_<wbr>PRICE | 
+  `price_point_id` | App-specific App Store Connect price point ID in the base territory | DELIVER_<wbr>PRICE_<wbr>POINT_<wbr>ID | 
+  `price_base_territory` | Pricing base territory ID, such as USA. Uses the existing base territory, or USA for initial pricing | DELIVER_<wbr>PRICE_<wbr>BASE_<wbr>TERRITORY | 
+  `initial_availability_territories` | Storefront IDs (such as USA) to enable on an app with no availability configured. Does not edit existing availability | DELIVER_<wbr>INITIAL_<wbr>AVAILABILITY_<wbr>TERRITORIES | 
+  `app_rating_config_path` | Path to the app rating's config | DELIVER_<wbr>APP_<wbr>RATING_<wbr>CONFIG_<wbr>PATH | 
+  `submission_information` | Extra information for the submission (e.g. compliance specifications) |  | 
+  `team_id` | The ID of your App Store Connect team if you're in multiple teams | DELIVER_<wbr>TEAM_<wbr>ID | [*](#parameters-legend-dynamic)
+  `team_name` | The name of your App Store Connect team if you're in multiple teams | DELIVER_<wbr>TEAM_<wbr>NAME | [*](#parameters-legend-dynamic)
+  `dev_portal_team_id` | The short ID of your Developer Portal team, if you're in multiple teams. Different from your iTC team ID! | DELIVER_<wbr>DEV_<wbr>PORTAL_<wbr>TEAM_<wbr>ID | [*](#parameters-legend-dynamic)
+  `dev_portal_team_name` | The name of your Developer Portal team if you're in multiple teams | DELIVER_<wbr>DEV_<wbr>PORTAL_<wbr>TEAM_<wbr>NAME | [*](#parameters-legend-dynamic)
+  `itc_provider` | The provider short name to be used with the iTMSTransporter to identify your team. This value will override the automatically detected provider short name. To get provider short name run `xcrun iTMSTransporter -m provider -u 'USERNAME' -p 'PASSWORD' -account_type itunes_connect -v off`. The short names of providers should be listed in the second column | DELIVER_<wbr>ITC_<wbr>PROVIDER | [*](#parameters-legend-dynamic)
+  `provider_public_id` | The provider public ID to be used with altool (--provider-public-id). This value will override the automatically detected provider value for altool uploads. Required after Xcode 26 when your account is associated with multiple providers and using username/app-password authentication | DELIVER_<wbr>PROVIDER_<wbr>PUBLIC_<wbr>ID | [*](#parameters-legend-dynamic)
+  `run_precheck_before_submit` | Run precheck before submitting to app review | DELIVER_<wbr>RUN_<wbr>PRECHECK_<wbr>BEFORE_<wbr>SUBMIT | `true`
+  `precheck_default_rule_level` | The default precheck rule level unless otherwise configured | DELIVER_<wbr>PRECHECK_<wbr>DEFAULT_<wbr>RULE_<wbr>LEVEL | `:warn`
+  `individual_metadata_items` | **DEPRECATED!** Removed after the migration to the new App Store Connect API in June 2020 - An array of localized metadata items to upload individually by language so that errors can be identified. E.g. ['name', 'keywords', 'description']. Note: slow | DELIVER_<wbr>INDIVUDAL_<wbr>METADATA_<wbr>ITEMS,<br>DELIVER_<wbr>INDIVIDUAL_<wbr>METADATA_<wbr>ITEMS | 
+  `app_icon` | **DEPRECATED!** Removed after the migration to the new App Store Connect API in June 2020 - Metadata: The path to the app icon | DELIVER_<wbr>APP_<wbr>ICON_<wbr>PATH | 
+  `apple_watch_app_icon` | **DEPRECATED!** Removed after the migration to the new App Store Connect API in June 2020 - Metadata: The path to the Apple Watch app icon | DELIVER_<wbr>APPLE_<wbr>WATCH_<wbr>APP_<wbr>ICON_<wbr>PATH | 
+  `copyright` | Metadata: The copyright notice | DELIVER_<wbr>COPYRIGHT | 
+  `primary_category` | Metadata: The english name of the primary category (e.g. `Business`, `Books`) | DELIVER_<wbr>PRIMARY_<wbr>CATEGORY | 
+  `secondary_category` | Metadata: The english name of the secondary category (e.g. `Business`, `Books`) | DELIVER_<wbr>SECONDARY_<wbr>CATEGORY | 
+  `primary_first_sub_category` | Metadata: The english name of the primary first sub category (e.g. `Educational`, `Puzzle`) | DELIVER_<wbr>PRIMARY_<wbr>FIRST_<wbr>SUB_<wbr>CATEGORY | 
+  `primary_second_sub_category` | Metadata: The english name of the primary second sub category (e.g. `Educational`, `Puzzle`) | DELIVER_<wbr>PRIMARY_<wbr>SECOND_<wbr>SUB_<wbr>CATEGORY | 
+  `secondary_first_sub_category` | Metadata: The english name of the secondary first sub category (e.g. `Educational`, `Puzzle`) | DELIVER_<wbr>SECONDARY_<wbr>FIRST_<wbr>SUB_<wbr>CATEGORY | 
+  `secondary_second_sub_category` | Metadata: The english name of the secondary second sub category (e.g. `Educational`, `Puzzle`) | DELIVER_<wbr>SECONDARY_<wbr>SECOND_<wbr>SUB_<wbr>CATEGORY | 
+  `trade_representative_contact_information` | **DEPRECATED!** This is no longer used by App Store Connect - Metadata: A hash containing the trade representative contact information |  | 
+  `app_review_information` | Metadata: A hash containing the review information |  | 
+  `app_clip_review_information` | Metadata: A hash containing the app clip review information |  | 
+  `app_review_attachment_file` | Metadata: Path to the app review attachment file | DELIVER_<wbr>APP_<wbr>REVIEW_<wbr>ATTACHMENT_<wbr>FILE | 
+  `routing_app_coverage_file` | Metadata: Path to the routing app coverage file (`.geojson`) that is required for routing apps | DELIVER_<wbr>ROUTING_<wbr>APP_<wbr>COVERAGE_<wbr>FILE | 
+  `description` | Metadata: The localised app description |  | 
+  `name` | Metadata: The localised app name |  | 
+  `subtitle` | Metadata: The localised app subtitle |  | 
+  `keywords` | Metadata: An array of localised keywords |  | 
+  `promotional_text` | Metadata: An array of localised promotional texts |  | 
+  `release_notes` | Metadata: Localised release notes for this version |  | 
+  `privacy_url` | Metadata: Localised privacy url |  | 
+  `apple_tv_privacy_policy` | Metadata: Localised Apple TV privacy policy text |  | 
+  `support_url` | Metadata: Localised support url |  | 
+  `marketing_url` | Metadata: Localised marketing url |  | 
+  `languages` | Metadata: List of languages to activate | DELIVER_<wbr>LANGUAGES | 
+  `ignore_language_directory_validation` | Ignore errors when invalid languages are found in metadata and screenshot directories | DELIVER_<wbr>IGNORE_<wbr>LANGUAGE_<wbr>DIRECTORY_<wbr>VALIDATION | `false`
+  `precheck_include_in_app_purchases` | Should precheck check in-app purchases? | PRECHECK_<wbr>INCLUDE_<wbr>IN_<wbr>APP_<wbr>PURCHASES | `true`
+  `app_clip_default_experience_subtitle` | The localized subtitle for the default app clip experience | DELIVER_<wbr>APP_<wbr>CLIP_<wbr>DEFAULT_<wbr>EXPERIENCE_<wbr>SUBTITLE | 
+  `app_clip_default_experience_action` | Action for the default app clip experience (OPEN, VIEW, PLAY) | DELIVER_<wbr>APP_<wbr>CLIP_<wbr>DEFAULT_<wbr>EXPERIENCE_<wbr>ACTION | 
+  `app` | The (spaceship) app ID of the app you want to use/modify | DELIVER_<wbr>APP_<wbr>ID | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

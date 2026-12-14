@@ -21,7 +21,7 @@ Author | @dral3x
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 backup_xcarchive(
@@ -39,13 +39,13 @@ backup_xcarchive(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `xcarchive` | Path to your xcarchive file. Optional if you use the `xcodebuild` action | [*](#parameters-legend-dynamic)
-  `destination` | Where your archive will be placed | 
-  `zip` | Enable compression of the archive | `true`
-  `zip_filename` | Filename of the compressed archive. Will be appended by `.xcarchive.zip`. Default value is the output xcarchive filename | [*](#parameters-legend-dynamic)
-  `versioned` | Create a versioned (date and app version) subfolder where to put the archive | `true`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `xcarchive` | Path to your xcarchive file. Optional if you use the `xcodebuild` action | BACKUP_<wbr>XCARCHIVE_<wbr>ARCHIVE | [*](#parameters-legend-dynamic)
+  `destination` | Where your archive will be placed | BACKUP_<wbr>XCARCHIVE_<wbr>DESTINATION | 
+  `zip` | Enable compression of the archive | BACKUP_<wbr>XCARCHIVE_<wbr>ZIP | `true`
+  `zip_filename` | Filename of the compressed archive. Will be appended by `.xcarchive.zip`. Default value is the output xcarchive filename | BACKUP_<wbr>XCARCHIVE_<wbr>ZIP_<wbr>FILENAME | [*](#parameters-legend-dynamic)
+  `versioned` | Create a versioned (date and app version) subfolder where to put the archive | BACKUP_<wbr>XCARCHIVE_<wbr>VERSIONED | `true`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

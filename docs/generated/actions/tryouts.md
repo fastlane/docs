@@ -21,7 +21,7 @@ Author | @alicertel
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 tryouts(
@@ -37,15 +37,15 @@ tryouts(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `app_id` | Tryouts application hash | 
-  `api_token` | API Token (api_key:api_secret) for Tryouts Access | 
-  `build_file` | Path to your IPA or APK file. Optional if you use the _gym_ or _xcodebuild_ action | [*](#parameters-legend-dynamic)
-  `notes` | Release notes | 
-  `notes_path` | Release notes text file path. Overrides the :notes parameter | 
-  `notify` | Notify testers? 0 for no | `1`
-  `status` | 2 to make your release public. Release will be distributed to available testers. 1 to make your release private. Release won't be distributed to testers. This also prevents release from showing up for SDK update | `2`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `app_id` | Tryouts application hash | TRYOUTS_<wbr>APP_<wbr>ID | 
+  `api_token` | API Token (api_key:api_secret) for Tryouts Access | TRYOUTS_<wbr>API_<wbr>TOKEN | 
+  `build_file` | Path to your IPA or APK file. Optional if you use the _gym_ or _xcodebuild_ action | TRYOUTS_<wbr>BUILD_<wbr>FILE | [*](#parameters-legend-dynamic)
+  `notes` | Release notes | TRYOUTS_<wbr>NOTES | 
+  `notes_path` | Release notes text file path. Overrides the :notes parameter | TRYOUTS_<wbr>NOTES_<wbr>PATH | 
+  `notify` | Notify testers? 0 for no | TRYOUTS_<wbr>NOTIFY | `1`
+  `status` | 2 to make your release public. Release will be distributed to available testers. 1 to make your release private. Release won't be distributed to testers. This also prevents release from showing up for SDK update | TRYOUTS_<wbr>STATUS | `2`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

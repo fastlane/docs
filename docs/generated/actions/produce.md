@@ -154,6 +154,8 @@ fastlane produce enable_services --help
 --custom-network-protocol             Enable Custom Network Protocol
 --data-protection STRING              Enable Data Protection, suitable values are "complete", "unlessopen" and "untilfirstauth"
 --extended-virtual-address-space      Enable Extended Virtual Address Space
+--increased-memory-limit              Enable Increased Memory Limit
+--increased-memory-limit-debugging    Enable Increased Debugging Memory Limit
 --declared-age-range                  Enable Declared Age Range capability
 --game-center STRING                  Enable Game Center, suitable values are "ios" and "macos
 --health-kit                          Enable Health Kit
@@ -218,6 +220,8 @@ fastlane produce disable_services --help
 --custom-network-protocol             Disable Custom Network Protocol
 --data-protection STRING              Disable Data Protection
 --extended-virtual-address-space      Disable Extended Virtual Address Space
+--increased-memory-limit              Disable Increased Memory Limit
+--increased-memory-limit-debugging    Disable Increased Debugging Memory Limit
 --declared-age-range                  Disable Declared Age Range capability
 --game-center STRING                  Disable Game Center
 --health-kit                          Disable Health Kit
@@ -337,6 +341,8 @@ lane :release do
       custom_network_protocol: "on",            # Valid values: "on", "off"
       data_protection: "complete",              # Valid values: "complete", "unlessopen", "untilfirstauth", "off"
       extended_virtual_address_space: "on",     # Valid values: "on", "off"
+      increased_memory_limit: "on",             # Valid values: "on", "off"
+      increased_memory_limit_debugging: "on",   # Valid values: "on", "off"
       file_provider_testing_mode: "on",         # Valid values: "on", "off"
       fonts: "on",                              # Valid values: "on", "off"
       game_center: "ios",                       # Valid values: "ios", "macos", off"
@@ -386,13 +392,7 @@ lane :release do
 end
 ```
 
-To use the newly generated app in _deliver_, you need to add this line to your `Deliverfile`:
-
-```ruby-skip-tests
-apple_id(ENV['PRODUCE_APPLE_ID'])
-```
-
-This will tell _deliver_, which `App ID` to use, since the app is not yet available in the App Store.
+_deliver_ finds the newly created app by its bundle identifier (`app_identifier`), so no extra configuration is needed, even though the app is not yet available in the App Store.
 
 You'll still have to fill out the remaining information (like screenshots, app description and pricing). You can use [_deliver_](https://docs.fastlane.tools/actions/deliver/) to upload your app metadata using a CLI
 
@@ -410,7 +410,7 @@ Author | @KrauseFx
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 create_app_online(
@@ -434,27 +434,29 @@ produce   # alias for "create_app_online"
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `username` | Your Apple ID Username | [*](#parameters-legend-dynamic)
-  `app_identifier` | App Identifier (Bundle ID, e.g. com.krausefx.app) | [*](#parameters-legend-dynamic)
-  `bundle_identifier_suffix` | App Identifier Suffix (Ignored if App Identifier does not end with .*) | 
-  `app_name` | App Name | 
-  `app_version` | Initial version number (e.g. '1.0') | 
-  `sku` | SKU Number (e.g. '1234') | [*](#parameters-legend-dynamic)
-  `platform` | The platform to use (optional) | `ios`
-  `platforms` | The platforms to use (optional) | 
-  `language` | Primary Language (e.g. 'en-US', 'fr-FR') | `English`
-  `company_name` | The name of your company. It's used to set company name on App Store Connect team's app pages. Only required if it's the first app you create | 
-  `skip_itc` | Skip the creation of the app on App Store Connect | `false`
-  `itc_users` | Array of App Store Connect users. If provided, you can limit access to this newly created app for users with the App Manager, Developer, Marketer or Sales roles | 
-  `enabled_features` | **DEPRECATED!** Please use `enable_services` instead - Array with Spaceship App Services | `{}`
-  `enable_services` | Array with Spaceship App Services (e.g. access_wifi: (on\|off), app_attest: (on\|off), app_group: (on\|off), apple_pay: (on\|off), associated_domains: (on\|off), auto_fill_credential: (on\|off), class_kit: (on\|off), declared_age_range: (on\|off), icloud: (legacy\|cloudkit), custom_network_protocol: (on\|off), data_protection: (complete\|unlessopen\|untilfirstauth), extended_virtual_address_space: (on\|off), family_controls: (on\|off), file_provider_testing_mode: (on\|off), fonts: (on\|off), game_center: (ios\|mac), health_kit: (on\|off), hls_interstitial_preview: (on\|off), home_kit: (on\|off), hotspot: (on\|off), in_app_purchase: (on\|off), inter_app_audio: (on\|off), low_latency_hls: (on\|off), managed_associated_domains: (on\|off), maps: (on\|off), multipath: (on\|off), network_extension: (on\|off), nfc_tag_reading: (on\|off), personal_vpn: (on\|off), passbook: (on\|off), push_notification: (on\|off), sign_in_with_apple: (on), siri_kit: (on\|off), system_extension: (on\|off), user_management: (on\|off), vpn_configuration: (on\|off), wallet: (on\|off), wireless_accessory: (on\|off), car_play_audio_app: (on\|off), car_play_messaging_app: (on\|off), car_play_navigation_app: (on\|off), car_play_voip_calling_app: (on\|off), critical_alerts: (on\|off), hotspot_helper: (on\|off), driver_kit: (on\|off), driver_kit_endpoint_security: (on\|off), driver_kit_family_hid_device: (on\|off), driver_kit_family_networking: (on\|off), driver_kit_family_serial: (on\|off), driver_kit_hid_event_service: (on\|off), driver_kit_transport_hid: (on\|off), multitasking_camera_access: (on\|off), sf_universal_link_api: (on\|off), vp9_decoder: (on\|off), music_kit: (on\|off), shazam_kit: (on\|off), communication_notifications: (on\|off), group_activities: (on\|off), health_kit_estimate_recalibration: (on\|off), time_sensitive_notifications: (on\|off)) | `{}`
-  `skip_devcenter` | Skip the creation of the app on the Apple Developer Portal | `false`
-  `team_id` | The ID of your Developer Portal team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `team_name` | The name of your Developer Portal team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `itc_team_id` | The ID of your App Store Connect team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `itc_team_name` | The name of your App Store Connect team if you're in multiple teams | [*](#parameters-legend-dynamic)
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `username` | Your Apple ID Username | PRODUCE_<wbr>USERNAME | [*](#parameters-legend-dynamic)
+  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | PRODUCE_<wbr>API_<wbr>KEY_<wbr>PATH,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY_<wbr>PATH | 
+  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) | PRODUCE_<wbr>API_<wbr>KEY,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY | 
+  `app_identifier` | App Identifier (Bundle ID, e.g. com.krausefx.app) | PRODUCE_<wbr>APP_<wbr>IDENTIFIER | [*](#parameters-legend-dynamic)
+  `bundle_identifier_suffix` | App Identifier Suffix (Ignored if App Identifier does not end with .*) | PRODUCE_<wbr>APP_<wbr>IDENTIFIER_<wbr>SUFFIX | 
+  `app_name` | App Name | PRODUCE_<wbr>APP_<wbr>NAME | 
+  `app_version` | Initial version number (e.g. '1.0') | PRODUCE_<wbr>VERSION | 
+  `sku` | SKU Number (e.g. '1234') | PRODUCE_<wbr>SKU | [*](#parameters-legend-dynamic)
+  `platform` | The platform to use (optional) | PRODUCE_<wbr>PLATFORM | `ios`
+  `platforms` | The platforms to use (optional) | PRODUCE_<wbr>PLATFORMS | 
+  `language` | Primary Language (e.g. 'en-US', 'fr-FR') | PRODUCE_<wbr>LANGUAGE | `English`
+  `company_name` | The name of your company. It's used to set company name on App Store Connect team's app pages. Only required if it's the first app you create | PRODUCE_<wbr>COMPANY_<wbr>NAME | 
+  `skip_itc` | Skip the creation of the app on App Store Connect | PRODUCE_<wbr>SKIP_<wbr>ITC | `false`
+  `itc_users` | Array of App Store Connect users. If provided, you can limit access to this newly created app for users with the App Manager, Developer, Marketer or Sales roles | ITC_<wbr>USERS | 
+  `enabled_features` | **DEPRECATED!** Please use `enable_services` instead - Array with Spaceship App Services | PRODUCE_<wbr>ENABLED_<wbr>FEATURES | `{}`
+  `enable_services` | Array with Spaceship App Services (e.g. access_wifi: (on\|off), app_attest: (on\|off), app_group: (on\|off), apple_pay: (on\|off), associated_domains: (on\|off), auto_fill_credential: (on\|off), class_kit: (on\|off), declared_age_range: (on\|off), icloud: (legacy\|cloudkit), custom_network_protocol: (on\|off), data_protection: (complete\|unlessopen\|untilfirstauth), extended_virtual_address_space: (on\|off), increased_memory_limit: (on\|off), increased_memory_limit_debugging: (on\|off), family_controls: (on\|off), file_provider_testing_mode: (on\|off), fonts: (on\|off), game_center: (ios\|mac), health_kit: (on\|off), hls_interstitial_preview: (on\|off), home_kit: (on\|off), hotspot: (on\|off), in_app_purchase: (on\|off), inter_app_audio: (on\|off), low_latency_hls: (on\|off), managed_associated_domains: (on\|off), maps: (on\|off), multipath: (on\|off), network_extension: (on\|off), nfc_tag_reading: (on\|off), personal_vpn: (on\|off), passbook: (on\|off), push_notification: (on\|off), sign_in_with_apple: (on), siri_kit: (on\|off), system_extension: (on\|off), user_management: (on\|off), vpn_configuration: (on\|off), wallet: (on\|off), wireless_accessory: (on\|off), car_play_audio_app: (on\|off), car_play_messaging_app: (on\|off), car_play_navigation_app: (on\|off), car_play_voip_calling_app: (on\|off), critical_alerts: (on\|off), hotspot_helper: (on\|off), driver_kit: (on\|off), driver_kit_endpoint_security: (on\|off), driver_kit_family_hid_device: (on\|off), driver_kit_family_networking: (on\|off), driver_kit_family_serial: (on\|off), driver_kit_hid_event_service: (on\|off), driver_kit_transport_hid: (on\|off), multitasking_camera_access: (on\|off), sf_universal_link_api: (on\|off), vp9_decoder: (on\|off), music_kit: (on\|off), shazam_kit: (on\|off), communication_notifications: (on\|off), group_activities: (on\|off), health_kit_estimate_recalibration: (on\|off), time_sensitive_notifications: (on\|off)) | PRODUCE_<wbr>ENABLE_<wbr>SERVICES | `{}`
+  `skip_devcenter` | Skip the creation of the app on the Apple Developer Portal | PRODUCE_<wbr>SKIP_<wbr>DEVCENTER | `false`
+  `team_id` | The ID of your Developer Portal team if you're in multiple teams | PRODUCE_<wbr>TEAM_<wbr>ID | [*](#parameters-legend-dynamic)
+  `team_name` | The name of your Developer Portal team if you're in multiple teams | PRODUCE_<wbr>TEAM_<wbr>NAME | [*](#parameters-legend-dynamic)
+  `itc_team_id` | The ID of your App Store Connect team if you're in multiple teams | PRODUCE_<wbr>ITC_<wbr>TEAM_<wbr>ID | [*](#parameters-legend-dynamic)
+  `itc_team_name` | The name of your App Store Connect team if you're in multiple teams | PRODUCE_<wbr>ITC_<wbr>TEAM_<wbr>NAME | [*](#parameters-legend-dynamic)
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

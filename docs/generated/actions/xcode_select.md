@@ -21,7 +21,7 @@ Author | @dtrenz
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 xcode_select("/Applications/Xcode-8.3.2.app")

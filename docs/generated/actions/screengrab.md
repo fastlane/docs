@@ -122,6 +122,8 @@ Ensure that the following permissions exist in your **src/debug/AndroidManifest.
 - Once complete run `fastlane screengrab` in your app project directory to generate screenshots
   - You will be prompted to provide any required parameters which are not in your **Screengrabfile** or provided as command line arguments
 - Your screenshots will be saved to `fastlane/metadata/android` in the directory where you ran _screengrab_
+- When `device_type` is not explicitly set, _screengrab_ reads `adb shell wm size` and `adb shell wm density` to calculate the smallest width in dp: below 600dp is `phone`, 600dp or more but below 720dp is `sevenInch`, and 720dp and up is `tenInch`. If either value is unavailable or malformed, _screengrab_ keeps the default `phone` device type
+- `fastlane screengrab --report_only` (or `report_only: true` in your lane) regenerates `screenshots.html` from the screenshots already there, without running the tests
 
 ## Improved screenshot capture with UI Automator
 
@@ -371,7 +373,7 @@ Author | @asfalcone, @i2amsam, @mfurtak
 
 
 
-## 3 Examples
+## Examples {#examples}
 
 ```ruby
 capture_android_screenshots
@@ -396,30 +398,31 @@ capture_android_screenshots(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `android_home` | Path to the root of your Android SDK installation, e.g. ~/tools/android-sdk-macosx | [*](#parameters-legend-dynamic)
-  `build_tools_version` | **DEPRECATED!** The Android build tools version to use, e.g. '23.0.2' | 
-  `locales` | A list of locales which should be used | `["en-US"]`
-  `clear_previous_screenshots` | Enabling this option will automatically clear previously generated screenshots before running screengrab | `false`
-  `output_directory` | The directory where to store the screenshots | `fastlane/metadata/android`
-  `skip_open_summary` | Don't open the summary after running _screengrab_ | [*](#parameters-legend-dynamic)
-  `app_package_name` | The package name of the app under test (e.g. com.yourcompany.yourapp) | [*](#parameters-legend-dynamic)
-  `tests_package_name` | The package name of the tests bundle (e.g. com.yourcompany.yourapp.test) | 
-  `use_tests_in_packages` | Only run tests in these Java packages | 
-  `use_tests_in_classes` | Only run tests in these Java classes | 
-  `launch_arguments` | Additional launch arguments | 
-  `test_instrumentation_runner` | The fully qualified class name of your test instrumentation runner | `androidx.test.runner.AndroidJUnitRunner`
-  `ending_locale` | **DEPRECATED!** Return the device to this locale after running tests | `en-US`
-  `use_adb_root` | **DEPRECATED!** Restarts the adb daemon using `adb root` to allow access to screenshots directories on device. Use if getting 'Permission denied' errors | `false`
-  `app_apk_path` | The path to the APK for the app under test | [*](#parameters-legend-dynamic)
-  `tests_apk_path` | The path to the APK for the tests bundle | [*](#parameters-legend-dynamic)
-  `specific_device` | Use the device or emulator with the given serial number or qualifier | 
-  `device_type` | Type of device used for screenshots. Matches Google Play Types (phone, sevenInch, tenInch, tv, wear) | `phone`
-  `exit_on_test_failure` | Whether or not to exit Screengrab on test failure. Exiting on failure will not copy screenshots to local machine nor open screenshots summary | `true`
-  `reinstall_app` | Enabling this option will automatically uninstall the application before running it | `false`
-  `use_timestamp_suffix` | Add timestamp suffix to screenshot filename | `true`
-  `adb_host` | Configure the host used by adb to connect, allows running on remote devices farm | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `android_home` | Path to the root of your Android SDK installation, e.g. ~/tools/android-sdk-macosx |  | [*](#parameters-legend-dynamic)
+  `build_tools_version` | **DEPRECATED!** The Android build tools version to use, e.g. '23.0.2' |  | 
+  `locales` | A list of locales which should be used |  | `["en-US"]`
+  `clear_previous_screenshots` | Enabling this option will automatically clear previously generated screenshots before running screengrab | SCREENGRAB_<wbr>CLEAR_<wbr>PREVIOUS_<wbr>SCREENSHOTS | `false`
+  `output_directory` | The directory where to store the screenshots | SCREENGRAB_<wbr>OUTPUT_<wbr>DIRECTORY | `fastlane/metadata/android`
+  `skip_open_summary` | Don't open the summary after running _screengrab_ | SCREENGRAB_<wbr>SKIP_<wbr>OPEN_<wbr>SUMMARY | [*](#parameters-legend-dynamic)
+  `report_only` | Only generate the HTML summary from the screenshots in output_directory, without running the tests | SCREENGRAB_<wbr>REPORT_<wbr>ONLY | `false`
+  `app_package_name` | The package name of the app under test (e.g. com.yourcompany.yourapp) | SCREENGRAB_<wbr>APP_<wbr>PACKAGE_<wbr>NAME | [*](#parameters-legend-dynamic)
+  `tests_package_name` | The package name of the tests bundle (e.g. com.yourcompany.yourapp.test) | SCREENGRAB_<wbr>TESTS_<wbr>PACKAGE_<wbr>NAME | 
+  `use_tests_in_packages` | Only run tests in these Java packages | SCREENGRAB_<wbr>USE_<wbr>TESTS_<wbr>IN_<wbr>PACKAGES | 
+  `use_tests_in_classes` | Only run tests in these Java classes | SCREENGRAB_<wbr>USE_<wbr>TESTS_<wbr>IN_<wbr>CLASSES | 
+  `launch_arguments` | Additional launch arguments | SCREENGRAB_<wbr>LAUNCH_<wbr>ARGUMENTS | 
+  `test_instrumentation_runner` | The fully qualified class name of your test instrumentation runner | SCREENGRAB_<wbr>TEST_<wbr>INSTRUMENTATION_<wbr>RUNNER | `androidx.test.runner.AndroidJUnitRunner`
+  `ending_locale` | **DEPRECATED!** Return the device to this locale after running tests | SCREENGRAB_<wbr>ENDING_<wbr>LOCALE | `en-US`
+  `use_adb_root` | **DEPRECATED!** Restarts the adb daemon using `adb root` to allow access to screenshots directories on device. Use if getting 'Permission denied' errors | SCREENGRAB_<wbr>USE_<wbr>ADB_<wbr>ROOT | `false`
+  `app_apk_path` | The path to the APK for the app under test | SCREENGRAB_<wbr>APP_<wbr>APK_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `tests_apk_path` | The path to the APK for the tests bundle | SCREENGRAB_<wbr>TESTS_<wbr>APK_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `specific_device` | Use the device or emulator with the given serial number or qualifier | SCREENGRAB_<wbr>SPECIFIC_<wbr>DEVICE | 
+  `device_type` | Type of device used for screenshots. Matches Google Play Types (phone, sevenInch, tenInch, tv, wear); inferred from the device when not explicitly set | SCREENGRAB_<wbr>DEVICE_<wbr>TYPE | `phone`
+  `exit_on_test_failure` | Whether or not to exit Screengrab on test failure. Exiting on failure will not copy screenshots to local machine nor open screenshots summary | EXIT_<wbr>ON_<wbr>TEST_<wbr>FAILURE | `true`
+  `reinstall_app` | Enabling this option will automatically uninstall the application before running it | SCREENGRAB_<wbr>REINSTALL_<wbr>APP | `false`
+  `use_timestamp_suffix` | Add timestamp suffix to screenshot filename | SCREENGRAB_<wbr>USE_<wbr>TIMESTAMP_<wbr>SUFFIX | `true`
+  `adb_host` | Configure the host used by adb to connect, allows running on remote devices farm | SCREENGRAB_<wbr>ADB_<wbr>HOST | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -21,7 +21,7 @@ Author | @Manav
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 flock(
@@ -36,11 +36,11 @@ flock(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `message` | Message text | 
-  `token` | Token for the Flock incoming webhook | 
-  `base_url` | Base URL of the Flock incoming message webhook | `https://api.flock.co/hooks/sendMessage`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `message` | Message text | FL_<wbr>FLOCK_<wbr>MESSAGE | 
+  `token` | Token for the Flock incoming webhook | FL_<wbr>FLOCK_<wbr>TOKEN | 
+  `base_url` | Base URL of the Flock incoming message webhook | FL_<wbr>FLOCK_<wbr>BASE_<wbr>URL | `https://api.flock.co/hooks/sendMessage`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -21,7 +21,7 @@ Author | @rishabhtayal, @matthiaszarzecki
 
 
 
-## 6 Examples
+## Examples {#examples}
 
 ```ruby
 update_plist( # Updates the CLIENT_ID and GOOGLE_APP_ID string entries in the plist-file
@@ -89,10 +89,10 @@ update_plist( # Advanced processing: find URL scheme for particular key and repl
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `plist_path` | Path to plist file | 
-  `block` | A block to process plist with custom logic | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `plist_path` | Path to plist file | FL_<wbr>UPDATE_<wbr>PLIST_<wbr>PATH | 
+  `block` | A block to process plist with custom logic |  | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

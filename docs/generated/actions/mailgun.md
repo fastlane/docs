@@ -21,7 +21,7 @@ Author | @thiagolioy
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 mailgun(
@@ -57,24 +57,24 @@ mailgun(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `mailgun_sandbox_domain` | Mailgun sandbox domain postmaster for your mail. Please use postmaster instead | 
-  `mailgun_sandbox_postmaster` | Mailgun sandbox domain postmaster for your mail. Please use postmaster instead | 
-  `mailgun_apikey` | Mailgun apikey for your mail. Please use postmaster instead | 
-  `postmaster` | Mailgun sandbox domain postmaster for your mail | 
-  `apikey` | Mailgun apikey for your mail | 
-  `to` | Destination of your mail | 
-  `from` | Mailgun sender name | `Mailgun Sandbox`
-  `message` | Message of your mail | 
-  `subject` | Subject of your mail | `fastlane build`
-  `success` | Was this build successful? (true/false) | `true`
-  `app_link` | App Release link | 
-  `ci_build_link` | CI Build Link | 
-  `template_path` | Mail HTML template | 
-  `reply_to` | Mail Reply to | 
-  `attachment` | Mail Attachment filenames, either an array or just one string | 
-  `custom_placeholders` | Placeholders for template given as a hash | `{}`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `mailgun_sandbox_domain` | Mailgun sandbox domain postmaster for your mail. Please use postmaster instead | MAILGUN_<wbr>SANDBOX_<wbr>POSTMASTER | 
+  `mailgun_sandbox_postmaster` | Mailgun sandbox domain postmaster for your mail. Please use postmaster instead | MAILGUN_<wbr>SANDBOX_<wbr>POSTMASTER | 
+  `mailgun_apikey` | Mailgun apikey for your mail. Please use postmaster instead | MAILGUN_<wbr>APIKEY | 
+  `postmaster` | Mailgun sandbox domain postmaster for your mail | MAILGUN_<wbr>SANDBOX_<wbr>POSTMASTER | 
+  `apikey` | Mailgun apikey for your mail | MAILGUN_<wbr>APIKEY | 
+  `to` | Destination of your mail | MAILGUN_<wbr>TO | 
+  `from` | Mailgun sender name | MAILGUN_<wbr>FROM | `Mailgun Sandbox`
+  `message` | Message of your mail | MAILGUN_<wbr>MESSAGE | 
+  `subject` | Subject of your mail | MAILGUN_<wbr>SUBJECT | `fastlane build`
+  `success` | Was this build successful? (true/false) | MAILGUN_<wbr>SUCCESS | `true`
+  `app_link` | App Release link | MAILGUN_<wbr>APP_<wbr>LINK | 
+  `ci_build_link` | CI Build Link | MAILGUN_<wbr>CI_<wbr>BUILD_<wbr>LINK | 
+  `template_path` | Mail HTML template | MAILGUN_<wbr>TEMPLATE_<wbr>PATH | 
+  `reply_to` | Mail Reply to | MAILGUN_<wbr>REPLY_<wbr>TO | 
+  `attachment` | Mail Attachment filenames, either an array or just one string | MAILGUN_<wbr>ATTACHMENT | 
+  `custom_placeholders` | Placeholders for template given as a hash | MAILGUN_<wbr>CUSTOM_<wbr>PLACEHOLDERS | `{}`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

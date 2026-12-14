@@ -21,7 +21,7 @@ Author | @dbachrach, @Liquidsoul
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 ensure_git_branch # defaults to `master` branch
@@ -39,9 +39,9 @@ ensure_git_branch(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `branch` | The branch that should be checked for. String that can be either the full name of the branch or a regex e.g. `^feature/.*$` to match | `master`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `branch` | The branch that should be checked for. String that can be either the full name of the branch or a regex e.g. `^feature/.*$` to match | FL_<wbr>ENSURE_<wbr>GIT_<wbr>BRANCH_<wbr>NAME | `master`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

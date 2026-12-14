@@ -25,11 +25,11 @@ Author | @taquitos
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `set` | Set the environment variables named | 
-  `get` | Get the environment variable named | 
-  `remove` | Remove the environment variable named | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `set` | Set the environment variables named | FL_<wbr>ENVIRONMENT_<wbr>VARIABLE_<wbr>SET | 
+  `get` | Get the environment variable named | FL_<wbr>ENVIRONMENT_<wbr>VARIABLE_<wbr>GET | 
+  `remove` | Remove the environment variable named | FL_<wbr>ENVIRONMENT_<wbr>VARIABLE_<wbr>REMOVE | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

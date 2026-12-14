@@ -30,7 +30,7 @@ Author | @KrauseFx
 
 
 
-## 6 Examples
+## Examples {#examples}
 
 ```ruby
 download_dsyms
@@ -62,22 +62,22 @@ download_dsyms(after_uploaded_date: "2020-09-11T19:00:00+01:00")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | 
-  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#use-return-value-and-pass-in-as-an-option) | [*](#parameters-legend-dynamic)
-  `username` | Your Apple ID Username for App Store Connect | [*](#parameters-legend-dynamic)
-  `app_identifier` | The bundle identifier of your app | [*](#parameters-legend-dynamic)
-  `team_id` | The ID of your App Store Connect team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `team_name` | The name of your App Store Connect team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `platform` | The app platform for dSYMs you wish to download (ios, xros, appletvos) | `:ios`
-  `version` | The app version for dSYMs you wish to download, pass in 'latest' to download only the latest build's dSYMs or 'live' to download only the live version dSYMs | 
-  `build_number` | The app build_number for dSYMs you wish to download | 
-  `min_version` | The minimum app version for dSYMs you wish to download | 
-  `after_uploaded_date` | The uploaded date after which you wish to download dSYMs | 
-  `output_directory` | Where to save the download dSYMs, defaults to the current path | 
-  `wait_for_dsym_processing` | Wait for dSYMs to process | `false`
-  `wait_timeout` | Number of seconds to wait for dSYMs to process | `300`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | DOWNLOAD_<wbr>DSYMS_<wbr>API_<wbr>KEY_<wbr>PATH,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY_<wbr>PATH | 
+  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#use-return-value-and-pass-in-as-an-option) | DOWNLOAD_<wbr>DSYMS_<wbr>API_<wbr>KEY,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY | [*](#parameters-legend-dynamic)
+  `username` | Your Apple ID Username for App Store Connect | DOWNLOAD_<wbr>DSYMS_<wbr>USERNAME | [*](#parameters-legend-dynamic)
+  `app_identifier` | The bundle identifier of your app | DOWNLOAD_<wbr>DSYMS_<wbr>APP_<wbr>IDENTIFIER | [*](#parameters-legend-dynamic)
+  `team_id` | The ID of your App Store Connect team if you're in multiple teams | DOWNLOAD_<wbr>DSYMS_<wbr>TEAM_<wbr>ID | [*](#parameters-legend-dynamic)
+  `team_name` | The name of your App Store Connect team if you're in multiple teams | DOWNLOAD_<wbr>DSYMS_<wbr>TEAM_<wbr>NAME | [*](#parameters-legend-dynamic)
+  `platform` | The app platform for dSYMs you wish to download (ios, xros, appletvos) | DOWNLOAD_<wbr>DSYMS_<wbr>PLATFORM | `:ios`
+  `version` | The app version for dSYMs you wish to download, pass in 'latest' to download only the latest build's dSYMs or 'live' to download only the live version dSYMs | DOWNLOAD_<wbr>DSYMS_<wbr>VERSION | 
+  `build_number` | The app build_number for dSYMs you wish to download | DOWNLOAD_<wbr>DSYMS_<wbr>BUILD_<wbr>NUMBER | 
+  `min_version` | The minimum app version for dSYMs you wish to download | DOWNLOAD_<wbr>DSYMS_<wbr>MIN_<wbr>VERSION | 
+  `after_uploaded_date` | The uploaded date after which you wish to download dSYMs | DOWNLOAD_<wbr>DSYMS_<wbr>AFTER_<wbr>UPLOADED_<wbr>DATE | 
+  `output_directory` | Where to save the download dSYMs, defaults to the current path | DOWNLOAD_<wbr>DSYMS_<wbr>OUTPUT_<wbr>DIRECTORY | 
+  `wait_for_dsym_processing` | Wait for dSYMs to process | DOWNLOAD_<wbr>DSYMS_<wbr>WAIT_<wbr>FOR_<wbr>DSYM_<wbr>PROCESSING | `false`
+  `wait_timeout` | Number of seconds to wait for dSYMs to process | DOWNLOAD_<wbr>DSYMS_<wbr>WAIT_<wbr>TIMEOUT | `300`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

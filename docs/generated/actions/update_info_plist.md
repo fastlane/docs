@@ -21,7 +21,7 @@ Author | @tobiasstrebitzer
 
 
 
-## 4 Examples
+## Examples {#examples}
 
 ```ruby
 update_info_plist( # update app identifier string
@@ -62,14 +62,14 @@ update_info_plist( # Advanced processing: find URL scheme for particular key and
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `xcodeproj` | Path to your Xcode project | 
-  `plist_path` | Path to info plist | 
-  `scheme` | Scheme of info plist | 
-  `app_identifier` | The App Identifier of your app | [*](#parameters-legend-dynamic)
-  `display_name` | The Display Name of your app | 
-  `block` | A block to process plist with custom logic | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `xcodeproj` | Path to your Xcode project | FL_<wbr>UPDATE_<wbr>PLIST_<wbr>PROJECT_<wbr>PATH | 
+  `plist_path` | Path to info plist | FL_<wbr>UPDATE_<wbr>PLIST_<wbr>PATH | 
+  `scheme` | Scheme of info plist | FL_<wbr>UPDATE_<wbr>PLIST_<wbr>APP_<wbr>SCHEME | 
+  `app_identifier` | The App Identifier of your app | FL_<wbr>UPDATE_<wbr>PLIST_<wbr>APP_<wbr>IDENTIFIER | [*](#parameters-legend-dynamic)
+  `display_name` | The Display Name of your app | FL_<wbr>UPDATE_<wbr>PLIST_<wbr>DISPLAY_<wbr>NAME | 
+  `block` | A block to process plist with custom logic |  | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

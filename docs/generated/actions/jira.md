@@ -22,7 +22,7 @@ Returns | A hash containing all relevant information of the Jira comment<br>Acce
 
 
 
-## 3 Examples
+## Examples {#examples}
 
 ```ruby
 jira(
@@ -59,15 +59,15 @@ jira(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `url` | URL for Jira instance | 
-  `context_path` | Appends to the url (ex: "/jira") | `''`
-  `username` | Username for Jira instance | 
-  `password` | Password or API token for Jira | 
-  `ticket_id` | Ticket ID for Jira, i.e. IOS-123 | 
-  `comment_text` | Text to add to the ticket as a comment | 
-  `fail_on_error` | Should an error adding the Jira comment cause a failure? | `true`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `url` | URL for Jira instance | FL_<wbr>JIRA_<wbr>SITE | 
+  `context_path` | Appends to the url (ex: "/jira") | FL_<wbr>JIRA_<wbr>CONTEXT_<wbr>PATH | `''`
+  `username` | Username for Jira instance | FL_<wbr>JIRA_<wbr>USERNAME | 
+  `password` | Password or API token for Jira | FL_<wbr>JIRA_<wbr>PASSWORD | 
+  `ticket_id` | Ticket ID for Jira, i.e. IOS-123 | FL_<wbr>JIRA_<wbr>TICKET_<wbr>ID | 
+  `comment_text` | Text to add to the ticket as a comment | FL_<wbr>JIRA_<wbr>COMMENT_<wbr>TEXT | 
+  `fail_on_error` | Should an error adding the Jira comment cause a failure? | FL_<wbr>JIRA_<wbr>FAIL_<wbr>ON_<wbr>ERROR | `true`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

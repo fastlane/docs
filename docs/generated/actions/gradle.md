@@ -22,7 +22,7 @@ Returns | The output of running the gradle task
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 gradle(
@@ -127,20 +127,20 @@ gradle(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `task` | The gradle task you want to execute, e.g. `assemble`, `bundle` or `test`. For tasks such as `assembleMyFlavorRelease` you should use gradle(task: 'assemble', flavor: 'Myflavor', build_type: 'Release') | 
-  `flavor` | The flavor that you want the task for, e.g. `MyFlavor`. If you are running the `assemble` task in a multi-flavor project, and you rely on Actions.lane_context[SharedValues::GRADLE_APK_OUTPUT_PATH] then you must specify a flavor here or else this value will be undefined | 
-  `build_type` | The build type that you want the task for, e.g. `Release`. Useful for some tasks such as `assemble` | 
-  `tasks` | The multiple gradle tasks that you want to execute, e.g. `[assembleDebug, bundleDebug]` | 
-  `flags` | All parameter flags you want to pass to the gradle command, e.g. `--exitcode --xml file.xml` | 
-  `project_dir` | The root directory of the gradle project | `.`
-  `gradle_path` | The path to your `gradlew`. If you specify a relative path, it is assumed to be relative to the `project_dir` | 
-  `properties` | Gradle properties to be exposed to the gradle script | 
-  `system_properties` | Gradle system properties to be exposed to the gradle script | 
-  `serial` | Android serial, which device should be used for this command | `''`
-  `print_command` | Control whether the generated Gradle command is printed as output before running it (true/false) | `true`
-  `print_command_output` | Control whether the output produced by given Gradle command is printed while running (true/false) | `true`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `task` | The gradle task you want to execute, e.g. `assemble`, `bundle` or `test`. For tasks such as `assembleMyFlavorRelease` you should use gradle(task: 'assemble', flavor: 'Myflavor', build_type: 'Release') | FL_<wbr>GRADLE_<wbr>TASK | 
+  `flavor` | The flavor that you want the task for, e.g. `MyFlavor`. If you are running the `assemble` task in a multi-flavor project, and you rely on Actions.lane_context[SharedValues::GRADLE_APK_OUTPUT_PATH] then you must specify a flavor here or else this value will be undefined | FL_<wbr>GRADLE_<wbr>FLAVOR | 
+  `build_type` | The build type that you want the task for, e.g. `Release`. Useful for some tasks such as `assemble` | FL_<wbr>GRADLE_<wbr>BUILD_<wbr>TYPE | 
+  `tasks` | The multiple gradle tasks that you want to execute, e.g. `[assembleDebug, bundleDebug]` | FL_<wbr>GRADLE_<wbr>TASKS | 
+  `flags` | All parameter flags you want to pass to the gradle command, e.g. `--exitcode --xml file.xml` | FL_<wbr>GRADLE_<wbr>FLAGS | 
+  `project_dir` | The root directory of the gradle project | FL_<wbr>GRADLE_<wbr>PROJECT_<wbr>DIR | `.`
+  `gradle_path` | The path to your `gradlew`. If you specify a relative path, it is assumed to be relative to the `project_dir` | FL_<wbr>GRADLE_<wbr>PATH | 
+  `properties` | Gradle properties to be exposed to the gradle script | FL_<wbr>GRADLE_<wbr>PROPERTIES | 
+  `system_properties` | Gradle system properties to be exposed to the gradle script | FL_<wbr>GRADLE_<wbr>SYSTEM_<wbr>PROPERTIES | 
+  `serial` | Android serial, which device should be used for this command | FL_<wbr>ANDROID_<wbr>SERIAL | `''`
+  `print_command` | Control whether the generated Gradle command is printed as output before running it (true/false) | FL_<wbr>GRADLE_<wbr>PRINT_<wbr>COMMAND | `true`
+  `print_command_output` | Control whether the output produced by given Gradle command is printed while running (true/false) | FL_<wbr>GRADLE_<wbr>PRINT_<wbr>COMMAND_<wbr>OUTPUT | `true`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

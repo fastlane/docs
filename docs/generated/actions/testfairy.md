@@ -21,7 +21,7 @@ Author | @taka0125, @tcurdt, @vijaysharm, @cdm2012
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 testfairy(
@@ -39,32 +39,41 @@ testfairy(
  )
 ```
 
+```ruby
+testfairy(
+  api_key: "...",
+  aab: lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH],
+  comment: "Build #{lane_context[SharedValues::BUILD_NUMBER]}",
+)
+```
+
 
 
 
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `api_key` | API Key for TestFairy | 
-  `ipa` | Path to your IPA file for iOS | [*](#parameters-legend-dynamic)
-  `apk` | Path to your APK file for Android | [*](#parameters-legend-dynamic)
-  `symbols_file` | Symbols mapping file | [*](#parameters-legend-dynamic)
-  `upload_url` | API URL for TestFairy | `https://upload.testfairy.com`
-  `testers_groups` | Array of tester groups to be notified | `[]`
-  `metrics` | Array of metrics to record (cpu,memory,network,phone_signal,gps,battery,mic,wifi) | `[]`
-  `comment` | Additional release notes for this upload. This text will be added to email notifications | `No comment provided`
-  `auto_update` | Allows an easy upgrade of all users to the current version. To enable set to 'on' | `off`
-  `notify` | Send email to testers | `off`
-  `options` | Array of options (shake,video_only_wifi,anonymous) | `[]`
-  `custom` | Array of custom options. Contact support for more information | `''`
-  `timeout` | Request timeout in seconds | 
-  `tags` | Custom tags that can be used to organize your builds | `[]`
-  `folder_name` | Name of the dashboard folder that contains this app | `''`
-  `landing_page_mode` | Visibility of build landing after upload. Can be 'open' or 'closed' | `open`
-  `upload_to_saucelabs` | Upload file directly to Sauce Labs. It can be 'on' or 'off' | `off`
-  `platform` | Use if upload build is not iOS or Android. Contact support for more information | `''`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `api_key` | API Key for TestFairy | FL_<wbr>TESTFAIRY_<wbr>API_<wbr>KEY | 
+  `ipa` | Path to your IPA file for iOS | TESTFAIRY_<wbr>IPA_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `apk` | Path to your APK file for Android | TESTFAIRY_<wbr>APK_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `aab` | Path to your AAB file for Android | TESTFAIRY_<wbr>AAB_<wbr>PATH | 
+  `symbols_file` | Symbols mapping file | FL_<wbr>TESTFAIRY_<wbr>SYMBOLS_<wbr>FILE | [*](#parameters-legend-dynamic)
+  `upload_url` | API URL for TestFairy | FL_<wbr>TESTFAIRY_<wbr>UPLOAD_<wbr>URL | `https://upload.testfairy.com`
+  `testers_groups` | Array of tester groups to be notified | FL_<wbr>TESTFAIRY_<wbr>TESTERS_<wbr>GROUPS | `[]`
+  `metrics` | Array of metrics to record (cpu,memory,network,phone_signal,gps,battery,mic,wifi) | FL_<wbr>TESTFAIRY_<wbr>METRICS | `[]`
+  `comment` | Additional release notes for this upload. This text will be added to email notifications | FL_<wbr>TESTFAIRY_<wbr>COMMENT | `No comment provided`
+  `auto_update` | Allows an easy upgrade of all users to the current version. To enable set to 'on' | FL_<wbr>TESTFAIRY_<wbr>AUTO_<wbr>UPDATE | `off`
+  `notify` | Send email to testers | FL_<wbr>TESTFAIRY_<wbr>NOTIFY | `off`
+  `options` | Array of options (shake,video_only_wifi,anonymous) | FL_<wbr>TESTFAIRY_<wbr>OPTIONS | `[]`
+  `custom` | Array of custom options. Contact support for more information | FL_<wbr>TESTFAIRY_<wbr>CUSTOM | `''`
+  `timeout` | Request timeout in seconds | FL_<wbr>TESTFAIRY_<wbr>TIMEOUT | 
+  `tags` | Custom tags that can be used to organize your builds | FL_<wbr>TESTFAIRY_<wbr>TAGS | `[]`
+  `folder_name` | Name of the dashboard folder that contains this app | FL_<wbr>TESTFAIRY_<wbr>FOLDER_<wbr>NAME | `''`
+  `landing_page_mode` | Visibility of build landing after upload. Can be 'open' or 'closed' | FL_<wbr>TESTFAIRY_<wbr>LANDING_<wbr>PAGE_<wbr>MODE | `open`
+  `upload_to_saucelabs` | Upload file directly to Sauce Labs. It can be 'on' or 'off' | FL_<wbr>TESTFAIRY_<wbr>UPLOAD_<wbr>TO_<wbr>SAUCELABS | `off`
+  `platform` | Use if upload build is not iOS or Android. Contact support for more information | FL_<wbr>TESTFAIRY_<wbr>PLATFORM | `''`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

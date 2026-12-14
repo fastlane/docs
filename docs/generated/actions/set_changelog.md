@@ -21,7 +21,7 @@ Author | @KrauseFx
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 set_changelog(changelog: "Changelog for all Languages")
@@ -37,17 +37,17 @@ set_changelog(app_identifier: "com.krausefx.app", version: "1.0", changelog: "Ch
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | 
-  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) | [*](#parameters-legend-dynamic)
-  `app_identifier` | The bundle identifier of your app | [*](#parameters-legend-dynamic)
-  `username` | Your Apple ID Username | [*](#parameters-legend-dynamic)
-  `version` | The version number to create/update | 
-  `changelog` | Changelog text that should be uploaded to App Store Connect | 
-  `team_id` | The ID of your App Store Connect team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `team_name` | The name of your App Store Connect team if you're in multiple teams | [*](#parameters-legend-dynamic)
-  `platform` | The platform of the app (ios, appletvos, xros, mac) | `ios`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `api_key_path` | Path to your App Store Connect API Key JSON file (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-json-file) | FL_<wbr>SET_<wbr>CHANGELOG_<wbr>API_<wbr>KEY_<wbr>PATH,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY_<wbr>PATH | 
+  `api_key` | Your App Store Connect API Key information (https://docs.fastlane.tools/app-store-connect-api/#using-fastlane-api-key-hash-option) | FL_<wbr>SET_<wbr>CHANGELOG_<wbr>API_<wbr>KEY,<br>APP_<wbr>STORE_<wbr>CONNECT_<wbr>API_<wbr>KEY | [*](#parameters-legend-dynamic)
+  `app_identifier` | The bundle identifier of your app | FASTLANE_<wbr>APP_<wbr>IDENTIFIER | [*](#parameters-legend-dynamic)
+  `username` | Your Apple ID Username | FASTLANE_<wbr>USERNAME | [*](#parameters-legend-dynamic)
+  `version` | The version number to create/update | FL_<wbr>SET_<wbr>CHANGELOG_<wbr>VERSION | 
+  `changelog` | Changelog text that should be uploaded to App Store Connect | FL_<wbr>SET_<wbr>CHANGELOG_<wbr>CHANGELOG | 
+  `team_id` | The ID of your App Store Connect team if you're in multiple teams | FL_<wbr>SET_<wbr>CHANGELOG_<wbr>TEAM_<wbr>ID | [*](#parameters-legend-dynamic)
+  `team_name` | The name of your App Store Connect team if you're in multiple teams | FL_<wbr>SET_<wbr>CHANGELOG_<wbr>TEAM_<wbr>NAME | [*](#parameters-legend-dynamic)
+  `platform` | The platform of the app (ios, appletvos, xros, mac) | FL_<wbr>SET_<wbr>CHANGELOG_<wbr>PLATFORM | `ios`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

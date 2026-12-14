@@ -22,7 +22,7 @@ Returns | The build number from the current repository
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 get_build_number_repository
@@ -34,9 +34,9 @@ get_build_number_repository
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `use_hg_revision_number` | Use hg revision number instead of hash (ignored for non-hg repos) | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `use_hg_revision_number` | Use hg revision number instead of hash (ignored for non-hg repos) | USE_<wbr>HG_<wbr>REVISION_<wbr>NUMBER | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

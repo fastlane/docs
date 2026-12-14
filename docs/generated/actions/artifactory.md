@@ -21,7 +21,7 @@ Author | @koglinjg, @tommeier
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 artifactory(
@@ -50,23 +50,23 @@ artifactory(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `file` | File to be uploaded to artifactory | 
-  `repo` | Artifactory repo to put the file in | 
-  `repo_path` | Path to deploy within the repo, including filename | 
-  `endpoint` | Artifactory endpoint | 
-  `username` | Artifactory username | 
-  `password` | Artifactory password | 
-  `api_key` | Artifactory API key | 
-  `properties` | Artifact properties hash | `{}`
-  `ssl_pem_file` | Location of pem file to use for ssl verification | 
-  `ssl_verify` | Verify SSL | `true`
-  `proxy_username` | Proxy username | 
-  `proxy_password` | Proxy password | 
-  `proxy_address` | Proxy address | 
-  `proxy_port` | Proxy port | 
-  `read_timeout` | Read timeout | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `file` | File to be uploaded to artifactory | FL_<wbr>ARTIFACTORY_<wbr>FILE | 
+  `repo` | Artifactory repo to put the file in | FL_<wbr>ARTIFACTORY_<wbr>REPO | 
+  `repo_path` | Path to deploy within the repo, including filename | FL_<wbr>ARTIFACTORY_<wbr>REPO_<wbr>PATH | 
+  `endpoint` | Artifactory endpoint | FL_<wbr>ARTIFACTORY_<wbr>ENDPOINT | 
+  `username` | Artifactory username | FL_<wbr>ARTIFACTORY_<wbr>USERNAME | 
+  `password` | Artifactory password | FL_<wbr>ARTIFACTORY_<wbr>PASSWORD | 
+  `api_key` | Artifactory API key | FL_<wbr>ARTIFACTORY_<wbr>API_<wbr>KEY | 
+  `properties` | Artifact properties hash | FL_<wbr>ARTIFACTORY_<wbr>PROPERTIES | `{}`
+  `ssl_pem_file` | Location of pem file to use for ssl verification | FL_<wbr>ARTIFACTORY_<wbr>SSL_<wbr>PEM_<wbr>FILE | 
+  `ssl_verify` | Verify SSL | FL_<wbr>ARTIFACTORY_<wbr>SSL_<wbr>VERIFY | `true`
+  `proxy_username` | Proxy username | FL_<wbr>ARTIFACTORY_<wbr>PROXY_<wbr>USERNAME | 
+  `proxy_password` | Proxy password | FL_<wbr>ARTIFACTORY_<wbr>PROXY_<wbr>PASSWORD | 
+  `proxy_address` | Proxy address | FL_<wbr>ARTIFACTORY_<wbr>PROXY_<wbr>ADDRESS | 
+  `proxy_port` | Proxy port | FL_<wbr>ARTIFACTORY_<wbr>PROXY_<wbr>PORT | 
+  `read_timeout` | Read timeout | FL_<wbr>ARTIFACTORY_<wbr>READ_<wbr>TIMEOUT | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

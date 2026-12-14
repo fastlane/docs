@@ -22,7 +22,7 @@ Returns | Returns the value in the .ipa's Info.plist corresponding to the passed
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 get_ipa_info_plist_value(ipa: "path.ipa", key: "KEY_YOU_READ")
@@ -34,10 +34,10 @@ get_ipa_info_plist_value(ipa: "path.ipa", key: "KEY_YOU_READ")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `key` | Name of parameter | 
-  `ipa` | Path to IPA | [*](#parameters-legend-dynamic)
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `key` | Name of parameter | FL_<wbr>GET_<wbr>IPA_<wbr>INFO_<wbr>PLIST_<wbr>VALUE_<wbr>KEY | 
+  `ipa` | Path to IPA | FL_<wbr>GET_<wbr>IPA_<wbr>INFO_<wbr>PLIST_<wbr>VALUE_<wbr>IPA | [*](#parameters-legend-dynamic)
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -21,7 +21,7 @@ Author | @mandrizzle
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 make_changelog_from_jenkins(
@@ -36,10 +36,10 @@ make_changelog_from_jenkins(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `fallback_changelog` | Fallback changelog if there is not one on Jenkins, or it couldn't be read | `''`
-  `include_commit_body` | Include the commit body along with the summary | `true`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `fallback_changelog` | Fallback changelog if there is not one on Jenkins, or it couldn't be read |  | `''`
+  `include_commit_body` | Include the commit body along with the summary |  | `true`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -11,7 +11,7 @@ Get the build number of your project
 
 
 
-> This action will return the current build number set on your project.<br>You first have to set up your Xcode project, if you haven't done it already: [https://developer.apple.com/library/ios/qa/qa1827/_index.html](https://developer.apple.com/library/ios/qa/qa1827/_index.html).
+> This action will return the current build number set on your project.<br>Set up your Xcode project first, if you haven't already: in your target's Build Settings, set _Current Project Version_ to a number, such as `1`. Apple's setup also sets _Versioning System_ to _Apple Generic_, which this action doesn't need. Run `man agvtool` for details on the tool this action uses. Apple's guide, [QA1827](https://developer.apple.com/library/archive/qa/qa1827/_index.html), is archived and shows older versions of Xcode.
 
 
 get_build_number ||
@@ -21,7 +21,7 @@ Author | @Liquidsoul
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 build_number = get_build_number(xcodeproj: "Project.xcodeproj")
@@ -33,10 +33,10 @@ build_number = get_build_number(xcodeproj: "Project.xcodeproj")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `xcodeproj` | optional, you must specify the path to your main Xcode project if it is not in the project root directory | 
-  `hide_error_when_versioning_disabled` | Used during `fastlane init` to hide the error message | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `xcodeproj` | optional, you must specify the path to your main Xcode project if it is not in the project root directory | FL_<wbr>BUILD_<wbr>NUMBER_<wbr>PROJECT | 
+  `hide_error_when_versioning_disabled` | Used during `fastlane init` to hide the error message | FL_<wbr>BUILD_<wbr>NUMBER_<wbr>HIDE_<wbr>ERROR_<wbr>WHEN_<wbr>VERSIONING_<wbr>DISABLED | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

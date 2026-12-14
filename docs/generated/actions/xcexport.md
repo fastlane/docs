@@ -21,7 +21,7 @@ Author | @dtrenz
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 xcexport
@@ -29,6 +29,26 @@ xcexport
 
 
 
+
+
+## Parameters
+
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `archive` | Set to true to build archive |  |
+  `archive_path` | The path to archive the to. Must contain `.xcarchive` |  |
+  `workspace` | The workspace to use |  |
+  `scheme` | The scheme to build |  |
+  `build_settings` | Hash of additional build information |  |
+  `xcargs` | Pass additional xcodebuild options |  |
+  `output_style` | Set the output format to one of: :standard (Colored UTF8 output, default), :basic (black & white ASCII output) |  |
+  `xcodebuild_architecture` | Allows to set the architecture that `xcodebuild` is run with, for example to force it to run under Rosetta on an Apple Silicon mac |  |
+  `buildlog_path` | The path where the xcodebuild.log will be created, by default it is created in ~/Library/Logs/fastlane/xcbuild |  |
+  `raw_buildlog` | Set to true to see xcodebuild raw output. Default value is false |  |
+  `xcpretty_output` | specifies the output type for xcpretty. eg. 'test', or 'simple' |  |
+  `xcpretty_utf` | Specifies xcpretty should use utf8 when reporting builds. This has no effect when raw_buildlog is specified. |  |
+
+<em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 
 
 <hr />

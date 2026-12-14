@@ -21,7 +21,7 @@ Author | @klundberg, @giginet, @steprescott
 
 
 
-## 2 Examples
+## Examples {#examples}
 
 ```ruby
 appetize(
@@ -46,16 +46,16 @@ appetize(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `api_host` | Appetize API host | `api.appetize.io`
-  `api_token` | Appetize.io API Token | 
-  `url` | URL from which the ipa file can be fetched. Alternative to :path | 
-  `platform` | Platform. Either `ios` or `android` | `ios`
-  `path` | Path to zipped build on the local filesystem. Either this or `url` must be specified | 
-  `public_key` | If not provided, a new app will be created. If provided, the existing build will be overwritten | 
-  `note` | Notes you wish to add to the uploaded app | 
-  `timeout` | The number of seconds to wait until automatically ending the session due to user inactivity. Must be 30, 60, 90, 120, 180, 300, 600, 1800, 3600 or 7200. Default is 120 | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `api_host` | Appetize API host | APPETIZE_<wbr>API_<wbr>HOST | `api.appetize.io`
+  `api_token` | Appetize.io API Token | APPETIZE_<wbr>API_<wbr>TOKEN | 
+  `url` | URL from which the ipa file can be fetched. Alternative to :path | APPETIZE_<wbr>URL | 
+  `platform` | Platform. Either `ios` or `android` | APPETIZE_<wbr>PLATFORM | `ios`
+  `path` | Path to zipped build on the local filesystem. Either this or `url` must be specified | APPETIZE_<wbr>FILE_<wbr>PATH | 
+  `public_key` | If not provided, a new app will be created. If provided, the existing build will be overwritten | APPETIZE_<wbr>PUBLICKEY | 
+  `note` | Notes you wish to add to the uploaded app | APPETIZE_<wbr>NOTE | 
+  `timeout` | The number of seconds to wait until automatically ending the session due to user inactivity. Must be 30, 60, 90, 120, 180, 300, 600, 1800, 3600 or 7200. Default is 120 | APPETIZE_<wbr>TIMEOUT | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

@@ -21,7 +21,7 @@ Author | @scottrhoyt
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 installr(
@@ -39,13 +39,13 @@ installr(
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `api_token` | API Token for Installr Access | 
-  `ipa` | Path to your IPA file. Optional if you use the _gym_ or _xcodebuild_ action | [*](#parameters-legend-dynamic)
-  `notes` | Release notes | 
-  `notify` | Groups to notify (e.g. 'dev,qa') | 
-  `add` | Groups to add (e.g. 'exec,ops') | 
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `api_token` | API Token for Installr Access | INSTALLR_<wbr>API_<wbr>TOKEN | 
+  `ipa` | Path to your IPA file. Optional if you use the _gym_ or _xcodebuild_ action | INSTALLR_<wbr>IPA_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `notes` | Release notes | INSTALLR_<wbr>NOTES | 
+  `notify` | Groups to notify (e.g. 'dev,qa') | INSTALLR_<wbr>NOTIFY | 
+  `add` | Groups to add (e.g. 'exec,ops') | INSTALLR_<wbr>ADD | 
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 

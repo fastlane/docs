@@ -21,7 +21,7 @@ Author | @KrauseFx
 
 
 
-## 1 Example
+## Example {#examples}
 
 ```ruby
 upload_symbols_to_crashlytics(dsym_path: "./App.dSYM.zip")
@@ -33,18 +33,19 @@ upload_symbols_to_crashlytics(dsym_path: "./App.dSYM.zip")
 
 ## Parameters
 
-Key | Description | Default
-----|-------------|--------
-  `dsym_path` | Path to the DSYM file or zip to upload. Defaults to the dSYM of the last build_app, or else the most recent .dSYM or .dSYM.zip under the current directory | [*](#parameters-legend-dynamic)
-  `dsym_paths` | Paths to the DSYM files or zips to upload | 
-  `api_token` | Crashlytics API Key | 
-  `gsp_path` | Path to GoogleService-Info.plist | 
-  `app_id` | Firebase Crashlytics APP ID | 
-  `binary_path` | The path to the upload-symbols file of the Fabric app | 
-  `platform` | The platform of the app (ios, appletvos, mac) | `ios`
-  `dsym_worker_threads` | The number of threads to use for simultaneous dSYM upload | `1`
-  `fail_on_error` | Should the action fail when an upload fails? | `false`
-  `debug` | Enable debug mode for upload-symbols | `false`
+Key | Description | Env Var(s) | Default
+----|-------------|------------|--------
+  `dsym_path` | Path to the DSYM file or zip to upload. Defaults to the dSYM of the last build_app, or else the most recent .dSYM or .dSYM.zip under the current directory | FL_<wbr>UPLOAD_<wbr>SYMBOLS_<wbr>TO_<wbr>CRASHLYTICS_<wbr>DSYM_<wbr>PATH | [*](#parameters-legend-dynamic)
+  `dsym_paths` | Paths to the DSYM files or zips to upload | FL_<wbr>UPLOAD_<wbr>SYMBOLS_<wbr>TO_<wbr>CRASHLYTICS_<wbr>DSYM_<wbr>PATHS | 
+  `api_token` | Crashlytics API Key | CRASHLYTICS_<wbr>API_<wbr>TOKEN | 
+  `gsp_path` | Path to GoogleService-Info.plist | GOOGLE_<wbr>SERVICES_<wbr>INFO_<wbr>PLIST_<wbr>PATH | 
+  `app_id` | Firebase Crashlytics APP ID | CRASHLYTICS_<wbr>APP_<wbr>ID | 
+  `binary_path` | The path to the upload-symbols file of the Fabric app | FL_<wbr>UPLOAD_<wbr>SYMBOLS_<wbr>TO_<wbr>CRASHLYTICS_<wbr>BINARY_<wbr>PATH | 
+  `derived_data_path` | The derived data folder to look for upload-symbols in when Crashlytics comes from Swift Package Manager, if not Xcode's | FL_<wbr>UPLOAD_<wbr>SYMBOLS_<wbr>TO_<wbr>CRASHLYTICS_<wbr>DERIVED_<wbr>DATA_<wbr>PATH | 
+  `platform` | The platform of the app (ios, appletvos, mac) | FL_<wbr>UPLOAD_<wbr>SYMBOLS_<wbr>TO_<wbr>CRASHLYTICS_<wbr>PLATFORM | `ios`
+  `dsym_worker_threads` | The number of threads to use for simultaneous dSYM upload | FL_<wbr>UPLOAD_<wbr>SYMBOLS_<wbr>TO_<wbr>CRASHLYTICS_<wbr>DSYM_<wbr>WORKER_<wbr>THREADS | `1`
+  `fail_on_error` | Should the action fail when an upload fails? | FL_<wbr>UPLOAD_<wbr>SYMBOLS_<wbr>TO_<wbr>CRASHLYTICS_<wbr>FAIL_<wbr>ON_<wbr>ERROR | `false`
+  `debug` | Enable debug mode for upload-symbols | FL_<wbr>UPLOAD_<wbr>SYMBOLS_<wbr>TO_<wbr>CRASHLYTICS_<wbr>DEBUG | `false`
 
 <em id="parameters-legend-dynamic">* = default value is dependent on the user's system</em>
 
