@@ -307,9 +307,9 @@ fastlane-plugin-tpa:
   :public_github_repo: true
 fastlane-plugin-sentry:
   :initial_commit: 2016-06-01
-  :age_in_days: 3848
+  :age_in_days: 3853
   :readme_score: 100
-  :tests: 156
+  :tests: 170
   :actions:
   - !ruby/object:Fastlane::Internal::Docs::PluginScores::FastlanePluginAction
     name: sentry_check_cli_installed
@@ -364,13 +364,13 @@ fastlane-plugin-sentry:
     category:
     description: Upload one or more sourcemap(s) to a release of a project on Sentry
     details: " "
-  :sha: c7145f0a64e364c98c31cd7dc91ba11c702d8f127247afb89669efb234bbf01d
+  :sha: 7868c98614e78ff64549260ea68d5daf01bebe3accc088796db39a4990f1274f
   :github_stars: 153
   :github_subscribers: 40
-  :github_issues: 6
+  :github_issues: 4
   :github_forks: 55
   :github_contributors: 50
-  :last_commit: 2026-12-14
+  :last_commit: 2026-12-16
   :cache_version: 2
   :github_archived: false
   :public_github_repo: true
@@ -1688,7 +1688,7 @@ fastlane-plugin-aws_sns:
   :public_github_repo: true
 fastlane-plugin-branch:
   :initial_commit: 2017-04-14
-  :age_in_days: 3531
+  :age_in_days: 3536
   :readme_score: 100
   :tests: 28
   :actions:
@@ -1721,12 +1721,15 @@ fastlane-plugin-branch:
     description: Validates Universal Link configuration for an Xcode project.
     details: validate_description
   :sha: 896f6bc2490fd575c445470c965ad43dd4a6b895886aa365831c7c6bfdefc21d
-  :github_stars: 8
-  :github_subscribers: 8
+  :github_stars: 10
+  :github_subscribers: 1
   :github_issues: 0
-  :github_forks: 1
+  :github_forks: 2
   :github_contributors: 1
   :last_commit: 2020-03-25
+  :cache_version: 2
+  :github_archived: true
+  :public_github_repo: true
 fastlane-plugin-xcpretty_report:
   :initial_commit: 2016-12-22
   :age_in_days: 3644
@@ -14430,7 +14433,7 @@ fastlane-plugin-easy_deploy:
   :public_github_repo: false
 fastlane-plugin-sonarcloud_metric_kit:
   :initial_commit: 2022-04-22
-  :age_in_days: 1697
+  :age_in_days: 1702
   :readme_score: 100
   :tests: 8
   :actions:
@@ -14441,11 +14444,14 @@ fastlane-plugin-sonarcloud_metric_kit:
     details:
   :sha: 83234cef2f2c5ef08d8ced2c11565552fc6708e56f07fdd3c652ef80cb59c4ed
   :github_stars: 0
-  :github_subscribers: 21
+  :github_subscribers: 33
   :github_issues: 0
   :github_forks: 0
-  :github_contributors: 0
+  :github_contributors: 4
   :last_commit: 2026-07-27
+  :cache_version: 2
+  :github_archived: false
+  :public_github_repo: true
 fastlane-plugin-better_semantic_release:
   :initial_commit: 2019-03-17
   :age_in_days: 2829
@@ -14871,7 +14877,7 @@ fastlane-plugin-get_last_circleci_build_number_bitbucket:
   :public_github_repo: true
 fastlane-plugin-stream_actions:
   :initial_commit: 2022-10-27
-  :age_in_days: 1509
+  :age_in_days: 1514
   :readme_score: 100
   :tests: 161
   :actions:
@@ -15074,12 +15080,15 @@ fastlane-plugin-stream_actions:
     description:
     details:
   :sha: 540e22a525ab813face079968bca8b64c8c68dfc7e7fe93d24cf3b2397700a71
-  :github_stars: 0
-  :github_subscribers: 0
-  :github_issues: 0
+  :github_stars: 2
+  :github_subscribers: 23
+  :github_issues: 2
   :github_forks: 0
-  :github_contributors: 3
+  :github_contributors: 11
   :last_commit: 2026-12-14
+  :cache_version: 2
+  :github_archived: false
+  :public_github_repo: true
 fastlane-plugin-installonair:
   :initial_commit: 2022-10-06
   :age_in_days: 1530
@@ -17291,23 +17300,22 @@ fastlane-plugin-infisical:
   :public_github_repo: false
 fastlane-plugin-saucelabs_appdist:
   :initial_commit: 2026-02-17
-  :age_in_days: 300
+  :age_in_days: 305
   :readme_score: 100
-  :tests: 52
+  :tests: 111
   :actions:
   - !ruby/object:Fastlane::Internal::Docs::PluginScores::FastlanePluginAction
     name: saucelabs_appdist
-    category: beta
-    description: Upload a new build to Sauce Labs App Distribution
-    details: A Sauce Labs fastlane plugin for uploading iOS and Android builds to
-      Mobile App Distribution (MAD).
-  :sha: f37d3043139d89f8766f3df2f535a1cac4fd98c599a2a897333e2b4501310026
+    category:
+    description:
+    details:
+  :sha: 9ed9210b61e374145f28b44b71faea50bbc1d980944bfdecf7ec753f7df1424e
   :github_stars: 0
   :github_subscribers: 0
   :github_issues: 0
   :github_forks: 0
-  :github_contributors: 3
-  :last_commit: 2026-12-09
+  :github_contributors: 4
+  :last_commit: 2026-12-18
   :cache_version: 2
   :github_archived: false
   :public_github_repo: true
@@ -17552,12 +17560,40 @@ fastlane-plugin-luciq_agent_release_tracking:
   :public_github_repo: true
 fastlane-plugin-plist_surgeon:
   :github_stars: 0
-  :github_subscribers: 0
+  :github_subscribers: 2
   :github_issues: 0
   :github_forks: 0
-  :github_contributors: 0
+  :github_contributors: 2
   :github_archived: false
-  :public_github_repo: false
+  :public_github_repo: true
+  :initial_commit: 2026-04-27
+  :age_in_days: 236
+  :last_commit: 2026-06-26
+  :readme_score: 100
+  :tests: 18
+  :actions:
+  - !ruby/object:Fastlane::Internal::Docs::PluginScores::FastlanePluginAction
+    name: entitlements_surgeon
+    category:
+    description: Edit an .entitlements file.
+    details:
+  - !ruby/object:Fastlane::Internal::Docs::PluginScores::FastlanePluginAction
+    name: plist_surgeon
+    category:
+    description: Edit a .plist file.
+    details:
+  - !ruby/object:Fastlane::Internal::Docs::PluginScores::FastlanePluginAction
+    name: plist_surgeon_delete
+    category:
+    description: Delete a key from a .plist file.
+    details:
+  - !ruby/object:Fastlane::Internal::Docs::PluginScores::FastlanePluginAction
+    name: privacy_surgeon
+    category:
+    description: Edit an .xcprivacy file.
+    details:
+  :sha: 6b316152f51865148200ddb162acd39ecaeeb47629ff360c1c955c8d78100cd0
+  :cache_version: 2
 fastlane-plugin-rustored:
   :initial_commit: 2026-06-03
   :age_in_days: 194
@@ -17730,7 +17766,7 @@ fastlane-plugin-testingbot:
   :public_github_repo: true
 fastlane-plugin-google_data_safety:
   :initial_commit: 2024-12-13
-  :age_in_days: 731
+  :age_in_days: 736
   :readme_score: 100
   :tests: 12
   :actions:
@@ -17745,13 +17781,13 @@ fastlane-plugin-google_data_safety:
     category:
     description: Google safety data sheet for automation of safety form
     details: Uploads and update any data safety sheet on Google Play Console API.
-  :sha: 715c69f6762dfbe1aecc37cd6b39a7c964eedbf9f299bfd8f17aa111a7eeb700
+  :sha: b430692292c8fd28319bc9c2edecb6655f33787a313610591d0b71a137f6af89
   :github_stars: 3
   :github_subscribers: 1
   :github_issues: 0
   :github_forks: 1
   :github_contributors: 2
-  :last_commit: 2026-12-01
+  :last_commit: 2026-12-15
   :cache_version: 2
   :github_archived: false
   :public_github_repo: true
