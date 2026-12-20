@@ -16,7 +16,7 @@ Display a macOS notification with custom message and title
 
 notification ||
 ---|---
-Supported platforms | 
+Supported platforms | ios, android, mac
 Author | @champo, @cbowns, @KrauseFx, @amarcadet, @dusek
 
 
