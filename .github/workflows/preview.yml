@@ -1,0 +1,36 @@
+name: Preview
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup_ruby
+      - uses: ./.github/actions/setup_uv
+
+      # Same build as deploy.yml, so the preview shows what would be published
+      - name: Restore Ruby code fences
+        run: find ./docs/generated/actions/ -type f | xargs sed -i 's/```ruby-skip-tests/```ruby/g'
+
+      - name: Build site
+        run: uv run properdocs build
+
+      - name: Generate redirects
+        run: cd site && ruby ../scripts/ci/generate_redirects.rb
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: docs-preview-pr-${{ github.event.pull_request.number }}
+          path: site/
+          retention-days: 14
+
+      - name: Link the preview
+        run: |
+          echo "Download **docs-preview-pr-${{ github.event.pull_request.number }}** from the run's Artifacts, unzip it and run \`python3 -m http.server -d <folder>\`, then open http://localhost:8000" >> "$GITHUB_STEP_SUMMARY"
