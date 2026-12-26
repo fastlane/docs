@@ -26,6 +26,7 @@ Multiple CI products and services offer integrations with _fastlane_:
 - [Jenkins](continuous-integration/jenkins.md)
 - [Semaphore](continuous-integration/semaphore.md)
 - [Travis](continuous-integration/travis.md)
+- [XenoBox](continuous-integration/xenobox.md)
 - [AWS CodeBuild](continuous-integration/codebuild.md)
   
 ## Authenticating with Apple services
