@@ -16,7 +16,7 @@ Copies a given string into the clipboard. Works only on macOS
 
 clipboard ||
 ---|---
-Supported platforms | 
+Supported platforms | ios, android, mac
 Author | @KrauseFx, @joshdholtz, @rogerluan
 
 
