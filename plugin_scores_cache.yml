@@ -1688,7 +1688,7 @@ fastlane-plugin-aws_sns:
   :public_github_repo: true
 fastlane-plugin-branch:
   :initial_commit: 2017-04-14
-  :age_in_days: 3537
+  :age_in_days: 3546
   :readme_score: 100
   :tests: 28
   :actions:
@@ -14430,7 +14430,7 @@ fastlane-plugin-easy_deploy:
   :public_github_repo: false
 fastlane-plugin-sonarcloud_metric_kit:
   :initial_commit: 2022-04-22
-  :age_in_days: 1703
+  :age_in_days: 1712
   :readme_score: 100
   :tests: 8
   :actions:
@@ -14871,7 +14871,7 @@ fastlane-plugin-get_last_circleci_build_number_bitbucket:
   :public_github_repo: true
 fastlane-plugin-stream_actions:
   :initial_commit: 2022-10-27
-  :age_in_days: 1515
+  :age_in_days: 1524
   :readme_score: 100
   :tests: 161
   :actions:
@@ -18212,5 +18212,95 @@ fastlane-plugin-store_screenshot_check:
   :github_contributors: 1
   :last_commit: 2026-10-17
   :cache_version: 2
+  :github_archived: false
+  :public_github_repo: true
+fastlane-plugin-secure_keys:
+  :initial_commit: 2026-12-21
+  :age_in_days: 8
+  :last_commit: 2026-12-22
+  :readme_score: 100
+  :tests: 41
+  :actions:
+  - !ruby/object:Fastlane::Internal::Docs::PluginScores::FastlanePluginAction
+    name: copy_playground_app
+    category:
+    description: Copy the playground app to playground/.work, without the secure-keys
+      build phase
+    details:
+  - !ruby/object:Fastlane::Internal::Docs::PluginScores::FastlanePluginAction
+    name: delete_playground_copy
+    category:
+    description: Delete the playground app's working copy, playground/.work
+    details:
+  - !ruby/object:Fastlane::Internal::Docs::PluginScores::FastlanePluginAction
+    name: provide_playground_secrets
+    category:
+    description: Provide the playground app's secrets, as demo environment variables
+      or from the Keychain
+    details:
+  - !ruby/object:Fastlane::Internal::Docs::PluginScores::FastlanePluginAction
+    name: verify_generated_secrets
+    category:
+    description: Check the SecureKeys.swift the build phase generated
+    details:
+  - !ruby/object:Fastlane::Internal::Docs::PluginScores::FastlanePluginAction
+    name: secure_keys
+    category: building
+    description: Point the Xcode build phase at secure-keys, and check the secrets
+      before the build
+    details: build phase when it is missing, and asks you to commit the project.
+  - !ruby/object:Fastlane::Internal::Docs::PluginScores::FastlanePluginAction
+    name: secure_keys_install
+    category: project
+    description: Add the secure-keys build phase to an app target
+    details: Xcode project, so run it once (`bundle exec fastlane run secure_keys_install
+      target:MyApp`) and commit the result.
+  - !ruby/object:Fastlane::Internal::Docs::PluginScores::FastlanePluginAction
+    name: secure_keys_validate
+    category: misc
+    description: Scan the source for credentials, or lint it for secrets passed to
+      print and logging calls
+    details: output can be uploaded to GitHub code scanning. .secure-keys-baseline.json
+      is read when it exists.
+  :sha: e8003bdeb2476814a80b7328171379a34d56d69b0870a0b12c73ea3a40fef73f
+  :cache_version: 2
+  :github_stars: 0
+  :github_subscribers: 0
+  :github_issues: 0
+  :github_forks: 0
+  :github_contributors: 1
+  :github_archived: false
+  :public_github_repo: true
+fastlane-plugin-app_store_screenshots:
+  :initial_commit: 2026-12-25
+  :age_in_days: 4
+  :last_commit: 2026-12-27
+  :readme_score: 100
+  :tests: 0
+  :actions:
+  - !ruby/object:Fastlane::Internal::Docs::PluginScores::FastlanePluginAction
+    name: app_store_screenshots
+    category: screenshots
+    description: Makes the whole set of App Store and Google Play pictures from raw
+      screenshots, in every size and language
+    details: Reads store-pictures.json (made once with `npx app-store-screenshots
+      init`), draws every picture on this computer, checks each file against both
+      stores' rules and writes them where deliver and supply upload from. Free with
+      a preview mark; a key ($19 once per app) takes it off. Needs Node.js 20 or newer.
+  - !ruby/object:Fastlane::Internal::Docs::PluginScores::FastlanePluginAction
+    name: check_app_store_screenshots
+    category: screenshots
+    description: Judges any App Store and Google Play pictures by both stores' rules
+      before you upload them
+    details: Sizes, transparency, file type, weight and how many there are. Works
+      for pictures made with any tool, free, and stops the lane when a store would
+      refuse one.
+  :sha: 5842495c7a357c8b48d778e61cb363683ee2428c2f06b6fe90732f19b6a61117
+  :cache_version: 2
+  :github_stars: 0
+  :github_subscribers: 0
+  :github_issues: 1
+  :github_forks: 1
+  :github_contributors: 2
   :github_archived: false
   :public_github_repo: true
