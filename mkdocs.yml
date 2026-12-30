@@ -326,6 +326,7 @@ nav:
     - Capawesome Cloud: best-practices/continuous-integration/capawesome-cloud.md
     - CircleCI: best-practices/continuous-integration/circle-ci.md
     - Codemagic: best-practices/continuous-integration/codemagic.md
+    - Depot: best-practices/continuous-integration/depot.md
     - GitHub Actions: best-practices/continuous-integration/github.md
     - GitLab CI: best-practices/continuous-integration/gitlab.md
     - Jenkins: best-practices/continuous-integration/jenkins.md

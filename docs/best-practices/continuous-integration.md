@@ -21,6 +21,7 @@ Multiple CI products and services offer integrations with _fastlane_:
 - [Capawesome Cloud](continuous-integration/capawesome-cloud.md)
 - [CircleCI](continuous-integration/circle-ci.md)
 - [Codemagic](continuous-integration/codemagic.md)
+- [Depot](continuous-integration/depot.md)
 - [GitHub Actions](continuous-integration/github.md)
 - [GitLab CI](continuous-integration/gitlab.md)
 - [Jenkins](continuous-integration/jenkins.md)
